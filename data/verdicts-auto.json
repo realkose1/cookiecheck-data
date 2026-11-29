@@ -529,9 +529,9 @@
   "status": "unknown"
  },
  "330081": {
-  "attempts": 4,
-  "checkedAt": "2026-11-29",
-  "reason": "검색 도구가 한도를 넘겨 중단됐다. 쿠키 영상의 유무를 말해 주는 문장을 하나도 읽지 못했으므로 yes/no 어느 쪽으로도 판정하지 않는다.",
+  "attempts": 5,
+  "checkedAt": "2026-11-30",
+  "reason": "'yes' 로 답했으나 근거 부족 — 검증을 통과한 출처가 없음",
   "status": "unknown"
  },
  "379088": {
@@ -552,9 +552,9 @@
   "tip": ""
  },
  "38": {
-  "attempts": 1,
-  "checkedAt": "2026-11-28",
-  "reason": "'없음'을 명시한 글은 parentguiding.com 과 fascinatingspain.com 두 곳에서 봤지만, 둘 다 검색 결과 요약으로만 봤고 web_fetch 로 열어 확인하지 못했다. 열어 확인할 수 있었던 신뢰 출처(나무위키, aftercredits, mediastinger, 언론)는 없었다. 두 곳은 독립된 후기·블로그 성격이라 2건 일치 규",
+  "attempts": 2,
+  "checkedAt": "2026-11-30",
+  "reason": "'없음'을 명시한 출처는 parentguiding.com 한 곳뿐이다. AI가 쓴 듯한 저품질 사이트라 신뢰하기 어렵고, 독립된 두 번째 출처도 없다. 나무위키는 열리지 않았고 aftercredits나 mediastinger 같은 신뢰할 만한 출처에서는 확인하지 못했다. 그래서 판정을 보류한다.",
   "status": "unknown"
  },
  "42360": {
