@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3169493,
+    "audience": 3169487,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 802915,
+    "audience": 802931,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -85,11 +85,11 @@ const MOVIES = [
     "id": "hexed",
     "tmdbId": 1538497,
     "title": "헥스: 마녀왕국",
-    "meta": "애니메이션 · 판타지 · 가족",
+    "meta": "모험 · 애니메이션 · 판타지",
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 162533,
+    "audience": 162559,
     "boRank": 2,
     "status": "yes",
     "creditsLen": null,
@@ -112,14 +112,14 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 153641,
+    "audience": 153644,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/"
+    "source": "slashfilm.com (자동 조사)",
+    "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
   },
   {
     "id": "tmdb-1317410",
@@ -129,7 +129,7 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 133547,
+    "audience": 133550,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -139,22 +139,6 @@ const MOVIES = [
     "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
   },
   {
-    "id": "tmdb-330081",
-    "tmdbId": 330081,
-    "title": "진격의 거인: 자유의 날개",
-    "meta": "애니메이션 · 액션 · 판타지",
-    "meta2": "121분",
-    "posterPath": "/ZV2aFuwOb7zfvNwXTcQrQrfvEU.jpg",
-    "releaseDate": "2015-12-10",
-    "audience": 25162,
-    "boRank": 9,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "focker-in-law",
     "tmdbId": 1400336,
     "title": "미트 페어런츠 4",
@@ -162,14 +146,20 @@ const MOVIES = [
     "meta2": "106분",
     "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 24122,
+    "audience": 24118,
     "boRank": 10,
-    "status": "no",
+    "status": "yes",
     "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
+    "cookies": [
+      {
+        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
+        "len": "",
+        "pos": "크레딧 중간"
+      }
+    ],
+    "tip": "",
+    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
+    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
   },
   {
     "id": "la-bataille-de-gaulle-j-cris-ton",
@@ -421,10 +411,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "tmdb-1317410": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-330081": {
     "up": 0,
     "down": 0
   },
