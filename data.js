@@ -1,13 +1,30 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-11-30)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261129)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-01)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261130)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-11-30';
-const BOXOFFICE_DATE = "20261129";
+const DATA_UPDATED = '2026-12-01';
+const BOXOFFICE_DATE = "20261130";
 
 const MOVIES = [
+  {
+    "id": "la-la-land",
+    "tmdbId": 313369,
+    "title": "라라랜드",
+    "meta": "코미디 · 드라마 · 로맨스",
+    "meta2": "127분",
+    "posterPath": "/ad9ndytwOckyShSc0A6tx1rZRkW.jpg",
+    "releaseDate": "2016-12-07",
+    "audience": 3924885,
+    "boRank": 10,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com (자동 조사)",
+    "sourceUrl": "https://aftercredits.com/2016/12/la-la-land-2016/"
+  },
   {
     "id": "tmdb-1586876",
     "tmdbId": 1586876,
@@ -16,8 +33,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3169486,
-    "boRank": 3,
+    "audience": 3173941,
+    "boRank": 5,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -39,7 +56,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 802913,
+    "audience": 838937,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -56,8 +73,8 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/aey9NejbFuliqjxwoRpQDT3XIHg.jpg",
     "releaseDate": "2005-11-10",
-    "audience": 614784,
-    "boRank": 8,
+    "audience": 616495,
+    "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -72,7 +89,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/9fhPxF6clLRoQfpmgn5jGpL6BTA.jpg",
     "releaseDate": "2026-11-11",
-    "audience": 276693,
+    "audience": 279586,
     "boRank": 6,
     "status": "no",
     "creditsLen": null,
@@ -85,12 +102,12 @@ const MOVIES = [
     "id": "hexed",
     "tmdbId": 1538497,
     "title": "헥스: 마녀왕국",
-    "meta": "모험 · 애니메이션 · 판타지",
+    "meta": "애니메이션 · 모험 · 판타지",
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 162559,
-    "boRank": 2,
+    "audience": 170778,
+    "boRank": 3,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -112,8 +129,8 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 153644,
-    "boRank": 5,
+    "audience": 158327,
+    "boRank": 4,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -129,8 +146,8 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 133550,
-    "boRank": 4,
+    "audience": 144279,
+    "boRank": 2,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -146,20 +163,14 @@ const MOVIES = [
     "meta2": "106분",
     "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 24116,
-    "boRank": 10,
-    "status": "yes",
+    "audience": 25924,
+    "boRank": 8,
+    "status": "no",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
   },
   {
     "id": "la-bataille-de-gaulle-j-cris-ton",
@@ -386,6 +397,10 @@ const MOVIES = [
 ];
 
 const INITIAL_VOTES = {
+  "la-la-land": {
+    "up": 0,
+    "down": 0
+  },
   "tmdb-1586876": {
     "up": 0,
     "down": 0
