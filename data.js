@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "127분",
     "posterPath": "/ad9ndytwOckyShSc0A6tx1rZRkW.jpg",
     "releaseDate": "2016-12-07",
-    "audience": 3924885,
+    "audience": 3924884,
     "boRank": 10,
     "status": "no",
     "creditsLen": null,
@@ -135,8 +135,8 @@ const MOVIES = [
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/"
   },
   {
     "id": "tmdb-1317410",
@@ -146,7 +146,7 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 144279,
+    "audience": 144280,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -163,20 +163,14 @@ const MOVIES = [
     "meta2": "106분",
     "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 25924,
+    "audience": 25925,
     "boRank": 8,
-    "status": "yes",
+    "status": "no",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
   },
   {
     "id": "la-bataille-de-gaulle-j-cris-ton",
