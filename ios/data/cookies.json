@@ -50,7 +50,7 @@
    "meta2": "89분",
    "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
    "releaseDate": "2026-11-18",
-   "audience": 867610,
+   "audience": 867620,
    "boRank": 1,
    "status": "no",
    "creditsLen": null,
@@ -123,7 +123,7 @@
    "meta2": "159분",
    "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
    "releaseDate": "2026-11-18",
-   "audience": 162475,
+   "audience": 162477,
    "boRank": 4,
    "status": "no",
    "creditsLen": null,
@@ -140,7 +140,7 @@
    "meta2": "108분",
    "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
    "releaseDate": "2026-11-25",
-   "audience": 156306,
+   "audience": 156313,
    "boRank": 2,
    "status": "no",
    "creditsLen": null,
@@ -159,12 +159,18 @@
    "releaseDate": "2026-11-25",
    "audience": 27796,
    "boRank": 8,
-   "status": "no",
+   "status": "yes",
    "creditsLen": null,
-   "cookies": [],
-   "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-   "source": "aftercredits.com",
-   "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
+   "cookies": [
+    {
+     "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
+     "len": "",
+     "pos": "크레딧 중간"
+    }
+   ],
+   "tip": "",
+   "source": "sacredwall.com · clutchpoints.com (자동 조사)",
+   "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
   },
   {
    "id": "the-invite",
@@ -200,6 +206,22 @@
    "source": ""
   },
   {
+   "id": "ray-gunn",
+   "tmdbId": 940009,
+   "title": "레이 건",
+   "meta": "애니메이션 · SF · 범죄",
+   "meta2": "120분",
+   "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
+   "releaseDate": "2026-12-02",
+   "audience": null,
+   "boRank": null,
+   "status": "unknown",
+   "creditsLen": null,
+   "cookies": [],
+   "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+   "source": ""
+  },
+  {
    "id": "nuremberg",
    "tmdbId": 1214931,
    "title": "뉘른베르크",
@@ -215,22 +237,6 @@
    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
    "source": "aftercredits.com",
    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
-  },
-  {
-   "id": "ray-gunn",
-   "tmdbId": 940009,
-   "title": "레이 건",
-   "meta": "애니메이션 · SF · 범죄",
-   "meta2": "120분",
-   "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-   "releaseDate": "2026-12-02",
-   "audience": null,
-   "boRank": null,
-   "status": "unknown",
-   "creditsLen": null,
-   "cookies": [],
-   "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-   "source": ""
   },
   {
    "id": "histoires-parall-les",
@@ -249,12 +255,12 @@
    "source": ""
   },
   {
-   "id": "la-bataille-de-gaulle-j-cris-ton",
-   "tmdbId": 1165369,
-   "title": "드골2: 자유의 시대",
-   "meta": "드라마 · 전쟁 · 역사",
-   "meta2": "160분",
-   "posterPath": "/3wxvG7GIs3PTExEjhF4fvB0KbBO.jpg",
+   "id": "lilo-scratch",
+   "tmdbId": 1720486,
+   "title": "Lilo & Scratch",
+   "meta": "애니메이션 · 코미디 · 가족",
+   "meta2": "6분",
+   "posterPath": "/tbGwR0B0HDPTwX9BbQEIuIHDk3z.jpg",
    "releaseDate": "2026-11-25",
    "audience": null,
    "boRank": null,
@@ -265,12 +271,12 @@
    "source": ""
   },
   {
-   "id": "lilo-scratch",
-   "tmdbId": 1720486,
-   "title": "Lilo & Scratch",
-   "meta": "애니메이션 · 코미디 · 가족",
-   "meta2": "6분",
-   "posterPath": "/tbGwR0B0HDPTwX9BbQEIuIHDk3z.jpg",
+   "id": "la-bataille-de-gaulle-j-cris-ton",
+   "tmdbId": 1165369,
+   "title": "드골2: 자유의 시대",
+   "meta": "드라마 · 전쟁 · 역사",
+   "meta2": "160분",
+   "posterPath": "/3wxvG7GIs3PTExEjhF4fvB0KbBO.jpg",
    "releaseDate": "2026-11-25",
    "audience": null,
    "boRank": null,
