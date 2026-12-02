@@ -1,10 +1,10 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-02)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-03)
    관객수: KOBIS 일별 박스오피스 (기준일 20261201)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-02';
+const DATA_UPDATED = '2026-12-03';
 const BOXOFFICE_DATE = "20261201";
 
 const MOVIES = [
@@ -179,6 +179,29 @@ const MOVIES = [
     "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
   },
   {
+    "id": "tmdb-1598766",
+    "tmdbId": 1598766,
+    "title": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
+    "meta": "모험 · 애니메이션 · 코미디",
+    "meta2": "101분",
+    "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
+    "releaseDate": "2026-12-03",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "위치 미확인",
+        "len": "",
+        "desc": "쿠키 영상이 있습니다. 자세한 내용은 출처를 확인하세요."
+      }
+    ],
+    "tip": "",
+    "source": "나무위키",
+    "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
+  },
+  {
     "id": "the-invite",
     "tmdbId": 950028,
     "title": "완벽한 초대",
@@ -250,7 +273,7 @@ const MOVIES = [
     "title": "패러렐 테일즈: 데칼로그",
     "meta": "드라마 · 스릴러 · 미스터리",
     "meta2": "141분",
-    "posterPath": "/2piO8xynLPRT5uBnPNHqsnFfqz2.jpg",
+    "posterPath": "/Ae26G61dCgJnuvEaMy2fRL3vdX0.jpg",
     "releaseDate": "2026-12-02",
     "audience": null,
     "boRank": null,
@@ -365,23 +388,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/11/ebenezer-2026/"
-  },
-  {
-    "id": "pressure",
-    "tmdbId": 1318413,
-    "title": "프레셔",
-    "meta": "스릴러 · 역사 · 전쟁",
-    "meta2": "100분",
-    "posterPath": "/uwqjK4bKEWLfdJX2Oc7odnChH7Y.jpg",
-    "releaseDate": "2026-11-11",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/05/pressure-2026/"
   }
 ];
 
@@ -419,6 +425,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "focker-in-law": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1598766": {
     "up": 0,
     "down": 0
   },
@@ -463,10 +473,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "ebenezer": {
-    "up": 0,
-    "down": 0
-  },
-  "pressure": {
     "up": 0,
     "down": 0
   }
