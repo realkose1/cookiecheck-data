@@ -1,30 +1,13 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
    작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-03)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261201)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261202)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
 const DATA_UPDATED = '2026-12-03';
-const BOXOFFICE_DATE = "20261201";
+const BOXOFFICE_DATE = "20261202";
 
 const MOVIES = [
-  {
-    "id": "la-la-land",
-    "tmdbId": 313369,
-    "title": "라라랜드",
-    "meta": "코미디 · 드라마 · 로맨스",
-    "meta2": "127분",
-    "posterPath": "/ad9ndytwOckyShSc0A6tx1rZRkW.jpg",
-    "releaseDate": "2016-12-07",
-    "audience": 3926384,
-    "boRank": 9,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com (자동 조사)",
-    "sourceUrl": "https://aftercredits.com/2016/12/la-la-land-2016/"
-  },
   {
     "id": "tmdb-1586876",
     "tmdbId": 1586876,
@@ -33,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3177914,
+    "audience": 3183302,
     "boRank": 5,
     "status": "yes",
     "creditsLen": null,
@@ -49,6 +32,23 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
   },
   {
+    "id": "dune",
+    "tmdbId": 438631,
+    "title": "듄",
+    "meta": "SF · 모험",
+    "meta2": "155분",
+    "posterPath": "/7zV8FTYofAORGm0Umgh1mNNCym8.jpg",
+    "releaseDate": "2021-10-20",
+    "audience": 1701837,
+    "boRank": 10,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2021/10/dune-2021/"
+  },
+  {
     "id": "tmdb-1244809",
     "tmdbId": 1244809,
     "title": "폭설",
@@ -56,7 +56,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 867620,
+    "audience": 899479,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -66,22 +66,6 @@ const MOVIES = [
     "sourceUrl": "https://www.ggilbo.com/news/articleView.html?idxno=1193922"
   },
   {
-    "id": "eternal-sunshine-of-the-spotless",
-    "tmdbId": 38,
-    "title": "이터널 선샤인",
-    "meta": "SF · 드라마 · 로맨스",
-    "meta2": "108분",
-    "posterPath": "/aey9NejbFuliqjxwoRpQDT3XIHg.jpg",
-    "releaseDate": "2005-11-10",
-    "audience": 617911,
-    "boRank": 10,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "fall-2-deadpoint",
     "tmdbId": 1101412,
     "title": "폴2: 데드포인트",
@@ -89,8 +73,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/9fhPxF6clLRoQfpmgn5jGpL6BTA.jpg",
     "releaseDate": "2026-11-11",
-    "audience": 282163,
-    "boRank": 7,
+    "audience": 285462,
+    "boRank": 9,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -106,8 +90,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 179438,
-    "boRank": 3,
+    "audience": 190211,
+    "boRank": 2,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -129,8 +113,8 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 162477,
-    "boRank": 4,
+    "audience": 166242,
+    "boRank": 8,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -146,8 +130,8 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 156313,
-    "boRank": 2,
+    "audience": 164537,
+    "boRank": 3,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -156,27 +140,36 @@ const MOVIES = [
     "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
   },
   {
-    "id": "focker-in-law",
-    "tmdbId": 1400336,
-    "title": "미트 페어런츠 4",
-    "meta": "코미디 · 로맨스",
-    "meta2": "106분",
-    "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": 27796,
-    "boRank": 8,
-    "status": "yes",
+    "id": "tmdb-1802305",
+    "tmdbId": 1802305,
+    "title": "러브 와이파이 궁",
+    "meta": "로맨스 · 코미디 · 판타지",
+    "meta2": "110분",
+    "posterPath": "/6PatzGpxgk8uB4feFeBBugICt9Q.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": 7778,
+    "boRank": 7,
+    "status": "unknown",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "tmdb-1559123",
+    "tmdbId": 1559123,
+    "title": "머지않아, 이별입니다",
+    "meta": "드라마",
+    "meta2": "125분",
+    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": 6675,
+    "boRank": 4,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "tmdb-1598766",
@@ -284,12 +277,35 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "lilo-scratch",
-    "tmdbId": 1720486,
-    "title": "Lilo & Scratch",
-    "meta": "애니메이션 · 코미디 · 가족",
-    "meta2": "6분",
-    "posterPath": "/tbGwR0B0HDPTwX9BbQEIuIHDk3z.jpg",
+    "id": "focker-in-law",
+    "tmdbId": 1400336,
+    "title": "미트 페어런츠 4",
+    "meta": "코미디 · 로맨스",
+    "meta2": "106분",
+    "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
+    "releaseDate": "2026-11-25",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
+        "len": "",
+        "pos": "크레딧 중간"
+      }
+    ],
+    "tip": "",
+    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
+    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+  },
+  {
+    "id": "la-bataille-de-gaulle-j-cris-ton",
+    "tmdbId": 1165369,
+    "title": "드골2: 자유의 시대",
+    "meta": "드라마 · 전쟁 · 역사",
+    "meta2": "160분",
+    "posterPath": "/3wxvG7GIs3PTExEjhF4fvB0KbBO.jpg",
     "releaseDate": "2026-11-25",
     "audience": null,
     "boRank": null,
@@ -300,12 +316,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "la-bataille-de-gaulle-j-cris-ton",
-    "tmdbId": 1165369,
-    "title": "드골2: 자유의 시대",
-    "meta": "드라마 · 전쟁 · 역사",
-    "meta2": "160분",
-    "posterPath": "/3wxvG7GIs3PTExEjhF4fvB0KbBO.jpg",
+    "id": "lilo-scratch",
+    "tmdbId": 1720486,
+    "title": "Lilo & Scratch",
+    "meta": "애니메이션 · 코미디 · 가족",
+    "meta2": "6분",
+    "posterPath": "/tbGwR0B0HDPTwX9BbQEIuIHDk3z.jpg",
     "releaseDate": "2026-11-25",
     "audience": null,
     "boRank": null,
@@ -371,40 +387,19 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/08/mutiny-2026/"
-  },
-  {
-    "id": "ebenezer",
-    "tmdbId": 1567605,
-    "title": "스크루지: 크리스마스 캐럴",
-    "meta": "판타지 · 코미디",
-    "meta2": "116분",
-    "posterPath": "/mgWk3zPFLKisvKNtJGf6zxDX5gA.jpg",
-    "releaseDate": "2026-11-11",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/11/ebenezer-2026/"
   }
 ];
 
 const INITIAL_VOTES = {
-  "la-la-land": {
-    "up": 0,
-    "down": 0
-  },
   "tmdb-1586876": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1244809": {
+  "dune": {
     "up": 0,
     "down": 0
   },
-  "eternal-sunshine-of-the-spotless": {
+  "tmdb-1244809": {
     "up": 0,
     "down": 0
   },
@@ -424,7 +419,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "focker-in-law": {
+  "tmdb-1802305": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1559123": {
     "up": 0,
     "down": 0
   },
@@ -452,11 +451,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "lilo-scratch": {
+  "focker-in-law": {
     "up": 0,
     "down": 0
   },
   "la-bataille-de-gaulle-j-cris-ton": {
+    "up": 0,
+    "down": 0
+  },
+  "lilo-scratch": {
     "up": 0,
     "down": 0
   },
@@ -469,10 +472,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "mutiny": {
-    "up": 0,
-    "down": 0
-  },
-  "ebenezer": {
     "up": 0,
     "down": 0
   }
