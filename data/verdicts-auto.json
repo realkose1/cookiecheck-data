@@ -552,9 +552,9 @@
   "tip": ""
  },
  "38": {
-  "attempts": 3,
-  "checkedAt": "2026-12-01",
-  "reason": "'없음'을 명시한 신뢰할 만한 출처를 찾지 못했다. aftercredits.com, mediastinger.com, 나무위키, 언론 기사는 모두 확인하지 못했다. 나무위키는 열리지 않았다. parentguiding.com은 쿠키 없음이라고 적었지만 저품질 단일 출처다. cinephilemagazine.com은 쿠키가 있다고 주장했지만 내용이 사실 같지 않다",
+  "attempts": 4,
+  "checkedAt": "2026-12-02",
+  "reason": "'없음'이라고 적은 출처가 신뢰하기 어려운 블로그(parentguiding.com) 1건뿐입니다. 이 글은 존재하지 않는 속편까지 언급합니다. cinephilemagazine 은 반대로 크레딧 이후 장면이 있다고 주장하지만 지어낸 낚시성 글로 보입니다. 두 글이 서로 충돌합니다. 나무위키는 열리지 않아 확인하지 못했고, aftercredits·mediast",
   "status": "unknown"
  },
  "42360": {
