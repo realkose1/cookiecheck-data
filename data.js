@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-03)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261202)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-04)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261203)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-03';
-const BOXOFFICE_DATE = "20261202";
+const DATA_UPDATED = '2026-12-04';
+const BOXOFFICE_DATE = "20261203";
 
 const MOVIES = [
   {
@@ -16,8 +16,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3183302,
-    "boRank": 5,
+    "audience": 3186399,
+    "boRank": 7,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -32,23 +32,6 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
   },
   {
-    "id": "dune",
-    "tmdbId": 438631,
-    "title": "듄",
-    "meta": "SF · 모험",
-    "meta2": "155분",
-    "posterPath": "/7zV8FTYofAORGm0Umgh1mNNCym8.jpg",
-    "releaseDate": "2021-10-20",
-    "audience": 1701838,
-    "boRank": 10,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2021/10/dune-2021/"
-  },
-  {
     "id": "tmdb-1244809",
     "tmdbId": 1244809,
     "title": "폭설",
@@ -56,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 899475,
+    "audience": 926670,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -66,23 +49,6 @@ const MOVIES = [
     "sourceUrl": "https://www.ggilbo.com/news/articleView.html?idxno=1193922"
   },
   {
-    "id": "fall-2-deadpoint",
-    "tmdbId": 1101412,
-    "title": "폴2: 데드포인트",
-    "meta": "스릴러",
-    "meta2": "99분",
-    "posterPath": "/9fhPxF6clLRoQfpmgn5jGpL6BTA.jpg",
-    "releaseDate": "2026-11-11",
-    "audience": 285462,
-    "boRank": 9,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/09/fall-2-deadpoint-2026/"
-  },
-  {
     "id": "hexed",
     "tmdbId": 1538497,
     "title": "헥스: 마녀왕국",
@@ -90,8 +56,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 190209,
-    "boRank": 2,
+    "audience": 199313,
+    "boRank": 3,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -106,23 +72,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/11/hexed-2026/"
   },
   {
-    "id": "the-hunger-games-sunrise-on-the",
-    "tmdbId": 1300968,
-    "title": "헝거게임 50번째 추첨의 날",
-    "meta": "SF · 액션 · 모험",
-    "meta2": "159분",
-    "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
-    "releaseDate": "2026-11-18",
-    "audience": 166242,
-    "boRank": 8,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
-  },
-  {
     "id": "tmdb-1317410",
     "tmdbId": 1317410,
     "title": "슬픈 열대",
@@ -130,8 +79,8 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 164537,
-    "boRank": 3,
+    "audience": 171061,
+    "boRank": 4,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -140,38 +89,21 @@ const MOVIES = [
     "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
   },
   {
-    "id": "tmdb-1802305",
-    "tmdbId": 1802305,
-    "title": "러브 와이파이 궁",
-    "meta": "로맨스 · 코미디 · 판타지",
-    "meta2": "110분",
-    "posterPath": "/6PatzGpxgk8uB4feFeBBugICt9Q.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": 7778,
-    "boRank": 7,
+    "id": "the-hunger-games-sunrise-on-the",
+    "tmdbId": 1300968,
+    "title": "헝거게임 50번째 추첨의 날",
+    "meta": "SF · 액션 · 모험",
+    "meta2": "159분",
+    "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
+    "releaseDate": "2026-11-18",
+    "audience": 168876,
+    "boRank": 8,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291571"
-  },
-  {
-    "id": "tmdb-1559123",
-    "tmdbId": 1559123,
-    "title": "머지않아, 이별입니다",
-    "meta": "드라마",
-    "meta2": "125분",
-    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": 6673,
-    "boRank": 4,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/"
   },
   {
     "id": "tmdb-1598766",
@@ -181,8 +113,8 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": null,
-    "boRank": null,
+    "audience": 30871,
+    "boRank": 2,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -195,6 +127,39 @@ const MOVIES = [
     "tip": "",
     "source": "나무위키",
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
+  },
+  {
+    "id": "tmdb-1559123",
+    "tmdbId": 1559123,
+    "title": "머지않아, 이별입니다",
+    "meta": "드라마",
+    "meta2": "125분",
+    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": 10145,
+    "boRank": 6,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "topstarnews.net (자동 조사)",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
+  },
+  {
+    "id": "tmdb-1600554",
+    "tmdbId": 1600554,
+    "title": "서울의 밤",
+    "meta": "다큐멘터리",
+    "meta2": "73분",
+    "posterPath": "/yhSBz1am9tsgUvXoptLs5nbvr2U.jpg",
+    "releaseDate": "2026-12-03",
+    "audience": 3051,
+    "boRank": 10,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "the-invite",
@@ -397,15 +362,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "dune": {
-    "up": 0,
-    "down": 0
-  },
   "tmdb-1244809": {
-    "up": 0,
-    "down": 0
-  },
-  "fall-2-deadpoint": {
     "up": 0,
     "down": 0
   },
@@ -413,15 +370,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "the-hunger-games-sunrise-on-the": {
-    "up": 0,
-    "down": 0
-  },
   "tmdb-1317410": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1802305": {
+  "the-hunger-games-sunrise-on-the": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1598766": {
     "up": 0,
     "down": 0
   },
@@ -429,7 +386,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1598766": {
+  "tmdb-1600554": {
     "up": 0,
     "down": 0
   },
