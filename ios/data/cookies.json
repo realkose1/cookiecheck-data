@@ -143,11 +143,12 @@
    "releaseDate": "2026-12-02",
    "audience": 7778,
    "boRank": 7,
-   "status": "unknown",
+   "status": "no",
    "creditsLen": null,
    "cookies": [],
-   "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-   "source": ""
+   "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+   "source": "topstarnews.net (자동 조사)",
+   "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291571"
   },
   {
    "id": "tmdb-1559123",
@@ -159,11 +160,12 @@
    "releaseDate": "2026-12-02",
    "audience": 6673,
    "boRank": 4,
-   "status": "unknown",
+   "status": "no",
    "creditsLen": null,
    "cookies": [],
-   "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-   "source": ""
+   "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+   "source": "topstarnews.net (자동 조사)",
+   "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
   },
   {
    "id": "tmdb-1598766",
