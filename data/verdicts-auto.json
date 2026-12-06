@@ -138,6 +138,12 @@
   "reason": "모델 응답을 해석하지 못함",
   "status": "unknown"
  },
+ "1313587": {
+  "attempts": 1,
+  "checkedAt": "2026-12-06",
+  "reason": "원제, 감독 Atsushi Nishigori, 2026년으로 동일 작품(CloverWorks 옴니버스 애니)임은 확인했습니다. 하지만 쿠키 영상이 있다거나 없다고 적힌 문장은 열어 본 페이지에서 찾지 못했습니다. ANN 리뷰는 크레딧 장면을 언급하지만 페이지가 열리지 않아 문장을 확인하지 못했고, 열린 Wikipedia 문서에도 쿠키 관련 서술이 없습니다.",
+  "status": "unknown"
+ },
  "1317410": {
   "checkedAt": "2026-11-26",
   "cookies": [],
