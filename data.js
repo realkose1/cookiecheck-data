@@ -227,23 +227,6 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "tmdb-1559123",
-    "tmdbId": 1559123,
-    "title": "머지않아, 이별입니다",
-    "meta": "드라마",
-    "meta2": "125분",
-    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
-  },
-  {
     "id": "grotesqqque",
     "tmdbId": 1313587,
     "title": "그로테스크",
@@ -353,6 +336,23 @@ const MOVIES = [
     "tip": "",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/other-mommy-2026/"
+  },
+  {
+    "id": "mutiny",
+    "tmdbId": 1288445,
+    "title": "뮤티니",
+    "meta": "액션 · 스릴러",
+    "meta2": "95분",
+    "posterPath": "/qTXUI63I9pbsZbBRvn1gIXIcwKQ.jpg",
+    "releaseDate": "2026-11-12",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/08/mutiny-2026/"
   }
 ];
 
@@ -405,10 +405,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1559123": {
-    "up": 0,
-    "down": 0
-  },
   "grotesqqque": {
     "up": 0,
     "down": 0
@@ -430,6 +426,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "other-mommy": {
+    "up": 0,
+    "down": 0
+  },
+  "mutiny": {
     "up": 0,
     "down": 0
   }
