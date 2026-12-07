@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1085570,
+    "audience": 1085539,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
