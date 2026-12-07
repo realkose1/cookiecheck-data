@@ -196,22 +196,6 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "behemoth",
-    "tmdbId": 1452168,
-    "title": "베헤모스!",
-    "meta": "음악 · 드라마",
-    "meta2": "127분",
-    "posterPath": "/2PNzqkepAbSOmFYidPpkCWLvWL8.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "the-invite",
     "tmdbId": 950028,
     "title": "완벽한 초대",
@@ -227,6 +211,22 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
+  },
+  {
+    "id": "behemoth",
+    "tmdbId": 1452168,
+    "title": "베헤모스!",
+    "meta": "음악 · 드라마",
+    "meta2": "127분",
+    "posterPath": "/2PNzqkepAbSOmFYidPpkCWLvWL8.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "histoires-parall-les",
@@ -409,11 +409,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "behemoth": {
+  "the-invite": {
     "up": 0,
     "down": 0
   },
-  "the-invite": {
+  "behemoth": {
     "up": 0,
     "down": 0
   },
