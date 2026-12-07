@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3227728,
+    "audience": 3227729,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1085556,
+    "audience": 1085572,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -56,7 +56,7 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 270530,
+    "audience": 270557,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -79,7 +79,7 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 195050,
+    "audience": 195051,
     "boRank": 6,
     "status": "no",
     "creditsLen": null,
@@ -96,7 +96,7 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 184627,
+    "audience": 184624,
     "boRank": 8,
     "status": "no",
     "creditsLen": null,
@@ -113,7 +113,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 179940,
+    "audience": 179963,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -152,7 +152,7 @@ const MOVIES = [
     "meta2": "149분",
     "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
     "releaseDate": "2026-12-02",
-    "audience": 14035,
+    "audience": 14036,
     "boRank": 10,
     "status": "no",
     "creditsLen": null,
@@ -160,6 +160,22 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+  },
+  {
+    "id": "ray-gunn",
+    "tmdbId": 940009,
+    "title": "레이 건",
+    "meta": "애니메이션 · SF · 범죄",
+    "meta2": "120분",
+    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "behemoth",
@@ -193,22 +209,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
-  },
-  {
-    "id": "ray-gunn",
-    "tmdbId": 940009,
-    "title": "레이 건",
-    "meta": "애니메이션 · SF · 범죄",
-    "meta2": "120분",
-    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "histoires-parall-les",
@@ -389,15 +389,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "ray-gunn": {
+    "up": 0,
+    "down": 0
+  },
   "behemoth": {
     "up": 0,
     "down": 0
   },
   "the-invite": {
-    "up": 0,
-    "down": 0
-  },
-  "ray-gunn": {
     "up": 0,
     "down": 0
   },
