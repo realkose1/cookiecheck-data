@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-08)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261207)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-09)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261208)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-08';
-const BOXOFFICE_DATE = "20261207";
+const DATA_UPDATED = '2026-12-09';
+const BOXOFFICE_DATE = "20261208";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3230658,
+    "audience": 3233625,
     "boRank": 6,
     "status": "yes",
     "creditsLen": null,
@@ -32,6 +32,23 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
   },
   {
+    "id": "dune",
+    "tmdbId": 438631,
+    "title": "듄",
+    "meta": "SF · 모험",
+    "meta2": "155분",
+    "posterPath": "/7zV8FTYofAORGm0Umgh1mNNCym8.jpg",
+    "releaseDate": "2021-10-20",
+    "audience": 1715933,
+    "boRank": 9,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2021/10/dune-2021/"
+  },
+  {
     "id": "tmdb-1244809",
     "tmdbId": 1244809,
     "title": "폭설",
@@ -39,7 +56,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1113116,
+    "audience": 1138200,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -56,8 +73,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/9fhPxF6clLRoQfpmgn5jGpL6BTA.jpg",
     "releaseDate": "2026-11-11",
-    "audience": 297385,
-    "boRank": 7,
+    "audience": 299341,
+    "boRank": 10,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -73,7 +90,7 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 275866,
+    "audience": 283956,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -89,23 +106,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/11/hexed-2026/"
   },
   {
-    "id": "tmdb-1317410",
-    "tmdbId": 1317410,
-    "title": "슬픈 열대",
-    "meta": "액션 · 스릴러 · 범죄",
-    "meta2": "108분",
-    "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": 198659,
-    "boRank": 4,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
-  },
-  {
     "id": "tmdb-1598766",
     "tmdbId": 1598766,
     "title": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
@@ -113,7 +113,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 193922,
+    "audience": 208454,
     "boRank": 2,
     "status": "yes",
     "creditsLen": null,
@@ -129,6 +129,23 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
   },
   {
+    "id": "tmdb-1317410",
+    "tmdbId": 1317410,
+    "title": "슬픈 열대",
+    "meta": "액션 · 스릴러 · 범죄",
+    "meta2": "108분",
+    "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
+    "releaseDate": "2026-11-25",
+    "audience": 203965,
+    "boRank": 4,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "topstarnews.net (자동 조사)",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
+  },
+  {
     "id": "the-hunger-games-sunrise-on-the",
     "tmdbId": 1300968,
     "title": "헝거게임 50번째 추첨의 날",
@@ -136,14 +153,30 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 187894,
+    "audience": 190943,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/"
+  },
+  {
+    "id": "tmdb-1791250",
+    "tmdbId": 1791250,
+    "title": "아기상어 크리스마스 스페셜: 산타 선발 대회",
+    "meta": "애니메이션 · 가족",
+    "meta2": "51분",
+    "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
+    "releaseDate": "2026-12-05",
+    "audience": 38536,
+    "boRank": 7,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "tmdb-1559123",
@@ -153,7 +186,7 @@ const MOVIES = [
     "meta2": "125분",
     "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
     "releaseDate": "2026-12-02",
-    "audience": 21538,
+    "audience": 23856,
     "boRank": 8,
     "status": "no",
     "creditsLen": null,
@@ -163,21 +196,37 @@ const MOVIES = [
     "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
   },
   {
-    "id": "nuremberg",
-    "tmdbId": 1214931,
-    "title": "뉘른베르크",
-    "meta": "역사 · 드라마",
-    "meta2": "149분",
-    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": 15592,
-    "boRank": 10,
+    "id": "you-can-see-everything",
+    "tmdbId": 1765072,
+    "title": "유 캔 씨 에브리씽",
+    "meta": "다큐멘터리",
+    "meta2": "175분",
+    "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
+    "releaseDate": "2026-12-09",
+    "audience": null,
+    "boRank": null,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+    "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
+  },
+  {
+    "id": "mission-santa-yoyo-to-the-rescue",
+    "tmdbId": 1455686,
+    "title": "미션산타",
+    "meta": "애니메이션 · 가족 · 모험",
+    "meta2": "71분",
+    "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
+    "releaseDate": "2026-12-09",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "ray-gunn",
@@ -229,6 +278,23 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "nuremberg",
+    "tmdbId": 1214931,
+    "title": "뉘른베르크",
+    "meta": "역사 · 드라마",
+    "meta2": "149분",
+    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+  },
+  {
     "id": "histoires-parall-les",
     "tmdbId": 1157869,
     "title": "패러렐 테일즈: 데칼로그",
@@ -270,18 +336,12 @@ const MOVIES = [
     "releaseDate": "2026-11-25",
     "audience": null,
     "boRank": null,
-    "status": "yes",
+    "status": "no",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
   },
   {
     "id": "la-bataille-de-gaulle-j-cris-ton",
@@ -331,51 +391,15 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/06/death-of-robin-hood-the-2026/"
-  },
-  {
-    "id": "other-mommy",
-    "tmdbId": 1400837,
-    "title": "아더 마미",
-    "meta": "공포",
-    "meta2": "93분",
-    "posterPath": "/2wlzy9T4jsaFAqUtPQNwBj41DYN.jpg",
-    "releaseDate": "2026-11-18",
-    "audience": null,
-    "boRank": null,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "pos": "크레딧 종료 후",
-        "len": "",
-        "desc": "벨 담(다른 엄마)이 카메라를 내려다보며 입술에 손가락을 갖다 대고 \"쉬이이이잇\" 하고 말합니다."
-      }
-    ],
-    "tip": "",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/10/other-mommy-2026/"
-  },
-  {
-    "id": "mutiny",
-    "tmdbId": 1288445,
-    "title": "뮤티니",
-    "meta": "액션 · 스릴러",
-    "meta2": "95분",
-    "posterPath": "/qTXUI63I9pbsZbBRvn1gIXIcwKQ.jpg",
-    "releaseDate": "2026-11-12",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/08/mutiny-2026/"
   }
 ];
 
 const INITIAL_VOTES = {
   "tmdb-1586876": {
+    "up": 0,
+    "down": 0
+  },
+  "dune": {
     "up": 0,
     "down": 0
   },
@@ -391,11 +415,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1317410": {
+  "tmdb-1598766": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1598766": {
+  "tmdb-1317410": {
     "up": 0,
     "down": 0
   },
@@ -403,11 +427,19 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-1791250": {
+    "up": 0,
+    "down": 0
+  },
   "tmdb-1559123": {
     "up": 0,
     "down": 0
   },
-  "nuremberg": {
+  "you-can-see-everything": {
+    "up": 0,
+    "down": 0
+  },
+  "mission-santa-yoyo-to-the-rescue": {
     "up": 0,
     "down": 0
   },
@@ -420,6 +452,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "behemoth": {
+    "up": 0,
+    "down": 0
+  },
+  "nuremberg": {
     "up": 0,
     "down": 0
   },
@@ -444,14 +480,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "the-death-of-robin-hood": {
-    "up": 0,
-    "down": 0
-  },
-  "other-mommy": {
-    "up": 0,
-    "down": 0
-  },
-  "mutiny": {
     "up": 0,
     "down": 0
   }
