@@ -185,6 +185,22 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
   },
   {
+    "id": "picnic-at-hanging-rock",
+    "tmdbId": 11020,
+    "title": "행잉록에서의 소풍: 디렉터스 컷",
+    "meta": "드라마 · 미스터리",
+    "meta2": "108분",
+    "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
+    "releaseDate": "2026-12-09",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "mission-santa-yoyo-to-the-rescue",
     "tmdbId": 1455686,
     "title": "미션산타",
@@ -299,23 +315,6 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
-  },
-  {
-    "id": "tmdb-1559123",
-    "tmdbId": 1559123,
-    "title": "머지않아, 이별입니다",
-    "meta": "드라마",
-    "meta2": "125분",
-    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
   },
   {
     "id": "grotesqqque",
@@ -444,6 +443,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "picnic-at-hanging-rock": {
+    "up": 0,
+    "down": 0
+  },
   "mission-santa-yoyo-to-the-rescue": {
     "up": 0,
     "down": 0
@@ -469,10 +472,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "histoires-parall-les": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1559123": {
     "up": 0,
     "down": 0
   },
