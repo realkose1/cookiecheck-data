@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-10)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261209)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-11)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261210)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-10';
-const BOXOFFICE_DATE = "20261209";
+const DATA_UPDATED = '2026-12-11';
+const BOXOFFICE_DATE = "20261210";
 
 const MOVIES = [
   {
@@ -16,8 +16,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3237375,
-    "boRank": 6,
+    "audience": 3245472,
+    "boRank": 4,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -32,23 +32,6 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
   },
   {
-    "id": "dune-part-two",
-    "tmdbId": 693134,
-    "title": "듄: 파트 2",
-    "meta": "SF · 모험",
-    "meta2": "167분",
-    "posterPath": "/8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg",
-    "releaseDate": "2024-02-28",
-    "audience": 2021924,
-    "boRank": 8,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2024/02/dune-part-two-2024/"
-  },
-  {
     "id": "tmdb-977871",
     "tmdbId": 977871,
     "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
@@ -56,8 +39,8 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1281313,
-    "boRank": 3,
+    "audience": 1287955,
+    "boRank": 5,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -72,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1168138,
+    "audience": 1196288,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -89,8 +72,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 290858,
-    "boRank": 5,
+    "audience": 300041,
+    "boRank": 3,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -112,7 +95,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 224125,
+    "audience": 236773,
     "boRank": 2,
     "status": "yes",
     "creditsLen": null,
@@ -135,7 +118,7 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 207252,
+    "audience": 210884,
     "boRank": 7,
     "status": "no",
     "creditsLen": null,
@@ -152,14 +135,37 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 193315,
-    "boRank": 9,
+    "audience": 196371,
+    "boRank": 8,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "slashfilm.com (자동 조사)",
     "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
+  },
+  {
+    "id": "tmdb-1652642",
+    "tmdbId": 1652642,
+    "title": "여전히 찬란하게",
+    "meta": "드라마",
+    "meta2": "118분",
+    "posterPath": "/t9EUrwCxhppSryjEspwYi5gA7km.jpg",
+    "releaseDate": "2026-10-21",
+    "audience": 92260,
+    "boRank": 10,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "desc": "톱스타뉴스 보도에 따르면 쿠키 영상이 엔딩 크레딧과 함께 나온다. 영상의 구체적인 내용과 정확한 위치(크레딧 중간인지 종료 후인지)는 확인하지 못했다.",
+        "len": "",
+        "pos": "위치 미확인"
+      }
+    ],
+    "tip": "",
+    "source": "topstarnews.net (자동 조사)",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16254660"
   },
   {
     "id": "you-can-see-everything",
@@ -169,30 +175,14 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 9686,
-    "boRank": 4,
+    "audience": 15501,
+    "boRank": 6,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
-  },
-  {
-    "id": "tmdb-1653278",
-    "tmdbId": 1653278,
-    "title": "청어",
-    "meta": "드라마 · 액션",
-    "meta2": "112분",
-    "posterPath": "/xBHo4tgik9U6zozNUOj7SDfQJzV.jpg",
-    "releaseDate": "2026-12-09",
-    "audience": 3367,
-    "boRank": 10,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "mission-santa-yoyo-to-the-rescue",
@@ -422,10 +412,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "dune-part-two": {
-    "up": 0,
-    "down": 0
-  },
   "tmdb-977871": {
     "up": 0,
     "down": 0
@@ -450,11 +436,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "you-can-see-everything": {
+  "tmdb-1652642": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1653278": {
+  "you-can-see-everything": {
     "up": 0,
     "down": 0
   },
