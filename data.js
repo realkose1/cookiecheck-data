@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1196303,
+    "audience": 1196301,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -141,8 +141,8 @@ const MOVIES = [
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/"
   },
   {
     "id": "tmdb-1652642",
@@ -276,10 +276,16 @@ const MOVIES = [
     "releaseDate": "2026-12-02",
     "audience": null,
     "boRank": null,
-    "status": "no",
+    "status": "yes",
     "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "cookies": [
+      {
+        "pos": "크레딧 중간",
+        "len": "",
+        "desc": "크레딧이 올라가는 동안 흐르는 곡은 알렉스의 할아버지가 연주하던 도중 세상을 떠났다고 알려진 바로 그 곡입니다. 곡이 끝날 무렵에는 누군가 쓰러지면서 물건들을 넘어뜨리는 소리가 들리고, 이어서 놀란 오케스트라 단원들의 반응이 들립니다."
+      }
+    ],
+    "tip": "",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   },
@@ -342,18 +348,12 @@ const MOVIES = [
     "releaseDate": "2026-11-25",
     "audience": null,
     "boRank": null,
-    "status": "yes",
+    "status": "no",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/focker-in-law-2026/"
   },
   {
     "id": "la-bataille-de-gaulle-j-cris-ton",
