@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-11)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261210)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-12)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261211)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-11';
-const BOXOFFICE_DATE = "20261210";
+const DATA_UPDATED = '2026-12-12';
+const BOXOFFICE_DATE = "20261211";
 
 const MOVIES = [
   {
@@ -16,8 +16,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3245472,
-    "boRank": 4,
+    "audience": 3250159,
+    "boRank": 6,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -39,8 +39,8 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1287955,
-    "boRank": 5,
+    "audience": 1296888,
+    "boRank": 4,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1196301,
+    "audience": 1225213,
     "boRank": 1,
     "status": "no",
     "creditsLen": null,
@@ -72,7 +72,7 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 300092,
+    "audience": 309967,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -95,7 +95,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 236488,
+    "audience": 253668,
     "boRank": 2,
     "status": "yes",
     "creditsLen": null,
@@ -118,7 +118,7 @@ const MOVIES = [
     "meta2": "108분",
     "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 210887,
+    "audience": 214269,
     "boRank": 7,
     "status": "no",
     "creditsLen": null,
@@ -135,7 +135,7 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 196373,
+    "audience": 199555,
     "boRank": 8,
     "status": "no",
     "creditsLen": null,
@@ -145,27 +145,20 @@ const MOVIES = [
     "sourceUrl": "https://www.slashfilm.com/2301252/the-hunger-games-sunrise-on-the-reaping-post-credits-scene-guide/"
   },
   {
-    "id": "tmdb-1652642",
-    "tmdbId": 1652642,
-    "title": "여전히 찬란하게",
-    "meta": "드라마",
-    "meta2": "118분",
-    "posterPath": "/t9EUrwCxhppSryjEspwYi5gA7km.jpg",
-    "releaseDate": "2026-10-21",
-    "audience": 92260,
-    "boRank": 10,
-    "status": "yes",
+    "id": "tmdb-1791250",
+    "tmdbId": 1791250,
+    "title": "아기상어 크리스마스 스페셜: 산타 선발 대회",
+    "meta": "애니메이션 · 가족",
+    "meta2": "51분",
+    "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
+    "releaseDate": "2026-12-05",
+    "audience": 43821,
+    "boRank": 9,
+    "status": "unknown",
     "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "톱스타뉴스 보도에 따르면 쿠키 영상이 엔딩 크레딧과 함께 나온다. 영상의 구체적인 내용과 정확한 위치(크레딧 중간인지 종료 후인지)는 확인하지 못했다.",
-        "len": "",
-        "pos": "위치 미확인"
-      }
-    ],
-    "tip": "",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16254660"
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "you-can-see-everything",
@@ -175,8 +168,8 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 15501,
-    "boRank": 6,
+    "audience": 22965,
+    "boRank": 5,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -441,7 +434,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1652642": {
+  "tmdb-1791250": {
     "up": 0,
     "down": 0
   },
