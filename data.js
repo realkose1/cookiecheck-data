@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1310275,
+    "audience": 1310273,
     "boRank": 6,
     "status": "unknown",
     "creditsLen": null,
@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1270536,
+    "audience": 1270554,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -95,7 +95,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 301047,
+    "audience": 301043,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -151,7 +151,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 36671,
+    "audience": 36670,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
@@ -167,22 +167,6 @@ const MOVIES = [
     "meta": "드라마 · 미스터리",
     "meta2": "108분",
     "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
-    "releaseDate": "2026-12-09",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "mission-santa-yoyo-to-the-rescue",
-    "tmdbId": 1455686,
-    "title": "미션산타",
-    "meta": "애니메이션 · 가족 · 모험",
-    "meta2": "71분",
-    "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
     "releaseDate": "2026-12-09",
     "audience": null,
     "boRank": null,
@@ -385,6 +369,29 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/06/death-of-robin-hood-the-2026/"
+  },
+  {
+    "id": "other-mommy",
+    "tmdbId": 1400837,
+    "title": "아더 마미",
+    "meta": "공포",
+    "meta2": "93분",
+    "posterPath": "/2wlzy9T4jsaFAqUtPQNwBj41DYN.jpg",
+    "releaseDate": "2026-11-18",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "크레딧 종료 후",
+        "len": "",
+        "desc": "벨 담(다른 엄마)이 카메라를 내려다보며 입술에 손가락을 갖다 대고 \"쉬이이이잇\" 하고 말합니다."
+      }
+    ],
+    "tip": "",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/10/other-mommy-2026/"
   }
 ];
 
@@ -422,10 +429,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "picnic-at-hanging-rock": {
-    "up": 0,
-    "down": 0
-  },
-  "mission-santa-yoyo-to-the-rescue": {
     "up": 0,
     "down": 0
   },
@@ -470,6 +473,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "the-death-of-robin-hood": {
+    "up": 0,
+    "down": 0
+  },
+  "other-mommy": {
     "up": 0,
     "down": 0
   }
