@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-12)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261211)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-13)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261212)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-12';
-const BOXOFFICE_DATE = "20261211";
+const DATA_UPDATED = '2026-12-13';
+const BOXOFFICE_DATE = "20261212";
 
 const MOVIES = [
   {
@@ -16,8 +16,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3250159,
-    "boRank": 6,
+    "audience": 3269579,
+    "boRank": 3,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -39,8 +39,8 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1296888,
-    "boRank": 4,
+    "audience": 1310275,
+    "boRank": 6,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -55,8 +55,8 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1225218,
-    "boRank": 1,
+    "audience": 1270536,
+    "boRank": 2,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -72,8 +72,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 310143,
-    "boRank": 3,
+    "audience": 326248,
+    "boRank": 4,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -95,8 +95,8 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 253699,
-    "boRank": 2,
+    "audience": 301047,
+    "boRank": 1,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -111,23 +111,6 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
   },
   {
-    "id": "tmdb-1317410",
-    "tmdbId": 1317410,
-    "title": "슬픈 열대",
-    "meta": "액션 · 스릴러 · 범죄",
-    "meta2": "108분",
-    "posterPath": "/d7wrWKhol3cBKfDcaJFg0vgW4NF.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": 214273,
-    "boRank": 7,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16286133"
-  },
-  {
     "id": "the-hunger-games-sunrise-on-the",
     "tmdbId": 1300968,
     "title": "헝거게임 50번째 추첨의 날",
@@ -135,8 +118,8 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 199555,
-    "boRank": 8,
+    "audience": 203307,
+    "boRank": 10,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -152,8 +135,8 @@ const MOVIES = [
     "meta2": "51분",
     "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
     "releaseDate": "2026-12-05",
-    "audience": 43821,
-    "boRank": 9,
+    "audience": 53562,
+    "boRank": 7,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -168,7 +151,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 22966,
+    "audience": 36671,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
@@ -423,10 +406,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "tmdb-1598766": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1317410": {
     "up": 0,
     "down": 0
   },
