@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1308059,
+    "audience": 1308061,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -194,22 +194,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/10/klara-and-the-sun-2026/"
   },
   {
-    "id": "ray-gunn",
-    "tmdbId": 940009,
-    "title": "레이 건",
-    "meta": "애니메이션 · SF · 범죄",
-    "meta2": "120분",
-    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "the-invite",
     "tmdbId": 950028,
     "title": "완벽한 초대",
@@ -225,6 +209,22 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
+  },
+  {
+    "id": "ray-gunn",
+    "tmdbId": 940009,
+    "title": "레이 건",
+    "meta": "애니메이션 · SF · 범죄",
+    "meta2": "120분",
+    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "behemoth",
@@ -354,23 +354,6 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "the-death-of-robin-hood",
-    "tmdbId": 1284465,
-    "title": "데스 오브 로빈 후드",
-    "meta": "모험 · 드라마 · 액션",
-    "meta2": "123분",
-    "posterPath": "/a1PxMgPpqIXdtq8HEqoPY3zuUAQ.jpg",
-    "releaseDate": "2026-11-19",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/06/death-of-robin-hood-the-2026/"
-  },
-  {
     "id": "other-mommy",
     "tmdbId": 1400837,
     "title": "아더 마미",
@@ -436,11 +419,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "ray-gunn": {
+  "the-invite": {
     "up": 0,
     "down": 0
   },
-  "the-invite": {
+  "ray-gunn": {
     "up": 0,
     "down": 0
   },
@@ -469,10 +452,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "lilo-scratch": {
-    "up": 0,
-    "down": 0
-  },
-  "the-death-of-robin-hood": {
     "up": 0,
     "down": 0
   },
