@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1308061,
+    "audience": 1308070,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -72,7 +72,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 343367,
+    "audience": 343372,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -95,7 +95,7 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 340831,
+    "audience": 340837,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -118,7 +118,7 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 206429,
+    "audience": 206430,
     "boRank": 10,
     "status": "no",
     "creditsLen": null,
@@ -159,6 +159,29 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
+  },
+  {
+    "id": "the-further-mis-adventures-of-cl",
+    "tmdbId": 1457866,
+    "title": "클리프 부스의 더 뻔뻔한 모험",
+    "meta": "스릴러 · 범죄 · 코미디",
+    "meta2": "144분",
+    "posterPath": "/gDtqZNmguNwbOfCq8vPt3wD5gLf.jpg",
+    "releaseDate": "2026-12-09",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "크레딧 중간",
+        "len": "",
+        "desc": "불타는 루시스 바 안에서 클리프가 바에 기대어 앉아 있고, 라디오에서는 \"To Know Him Is To Love Him\"이 흘러나오는 장면이 나옵니다. 클리프는 잘려 나간 손가락 끝을 바라보더니 \"이딴 건 나한테 아무 의미도 없어\"라고 말합니다."
+      }
+    ],
+    "tip": "",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/further-mis-adventures-of-cliff-booth-the-2026/"
   },
   {
     "id": "picnic-at-hanging-rock",
@@ -408,6 +431,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "you-can-see-everything": {
+    "up": 0,
+    "down": 0
+  },
+  "the-further-mis-adventures-of-cl": {
     "up": 0,
     "down": 0
   },
