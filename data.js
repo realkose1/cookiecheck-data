@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-13)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261212)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-14)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261213)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-13';
-const BOXOFFICE_DATE = "20261212";
+const DATA_UPDATED = '2026-12-14';
+const BOXOFFICE_DATE = "20261213";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3269579,
+    "audience": 3289528,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -39,8 +39,8 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1310273,
-    "boRank": 6,
+    "audience": 1322990,
+    "boRank": 5,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -55,7 +55,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1270562,
+    "audience": 1308059,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -65,29 +65,6 @@ const MOVIES = [
     "sourceUrl": "https://www.ggilbo.com/news/articleView.html?idxno=1193922"
   },
   {
-    "id": "hexed",
-    "tmdbId": 1538497,
-    "title": "헥스: 마녀왕국",
-    "meta": "애니메이션 · 모험 · 판타지",
-    "meta2": "110분",
-    "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": 326247,
-    "boRank": 4,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "pos": "크레딧 중간",
-        "len": "",
-        "desc": "빌리와 앨리스가 기다리는 동안, 어리둥절한 계산원이 고양이 피규어 여러 개를 스캔하는 장면이 나옵니다. 계산원은 마지막 피규어를 든 채 봉투가 필요한지 묻습니다. 비프 로저 크럼척이 피규어를 낚아채며 괜찮다고, 자기가 직접 가져왔다고 말합니다. 빌리가 계산원에게 현금을 건네는 사이, 크럼척은 물건이 가득 찬 주전자 안으로 뛰어듭니다. 주전자는 유리문을 부수며 가게 밖으로 미끄러지듯 나갑니다. 빌리는 마법을 써서 계산원의 손에 있는 돈을 불려 파손된 문의 값을 치릅니다."
-      }
-    ],
-    "tip": "",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/11/hexed-2026/"
-  },
-  {
     "id": "tmdb-1598766",
     "tmdbId": 1598766,
     "title": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
@@ -95,7 +72,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 301062,
+    "audience": 343367,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -111,6 +88,29 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
   },
   {
+    "id": "hexed",
+    "tmdbId": 1538497,
+    "title": "헥스: 마녀왕국",
+    "meta": "애니메이션 · 모험 · 판타지",
+    "meta2": "110분",
+    "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
+    "releaseDate": "2026-11-25",
+    "audience": 340831,
+    "boRank": 4,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "크레딧 중간",
+        "len": "",
+        "desc": "빌리와 앨리스가 기다리는 동안, 어리둥절한 계산원이 고양이 피규어 여러 개를 스캔하는 장면이 나옵니다. 계산원은 마지막 피규어를 든 채 봉투가 필요한지 묻습니다. 비프 로저 크럼척이 피규어를 낚아채며 괜찮다고, 자기가 직접 가져왔다고 말합니다. 빌리가 계산원에게 현금을 건네는 사이, 크럼척은 물건이 가득 찬 주전자 안으로 뛰어듭니다. 주전자는 유리문을 부수며 가게 밖으로 미끄러지듯 나갑니다. 빌리는 마법을 써서 계산원의 손에 있는 돈을 불려 파손된 문의 값을 치릅니다."
+      }
+    ],
+    "tip": "",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/hexed-2026/"
+  },
+  {
     "id": "the-hunger-games-sunrise-on-the",
     "tmdbId": 1300968,
     "title": "헝거게임 50번째 추첨의 날",
@@ -118,7 +118,7 @@ const MOVIES = [
     "meta2": "159분",
     "posterPath": "/6ehDHRVDtwe1oMu6EMtKC3SoVER.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 203312,
+    "audience": 206429,
     "boRank": 10,
     "status": "no",
     "creditsLen": null,
@@ -135,7 +135,7 @@ const MOVIES = [
     "meta2": "51분",
     "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
     "releaseDate": "2026-12-05",
-    "audience": 53562,
+    "audience": 63422,
     "boRank": 7,
     "status": "unknown",
     "creditsLen": null,
@@ -151,8 +151,8 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 36669,
-    "boRank": 5,
+    "audience": 49205,
+    "boRank": 6,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -408,11 +408,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "hexed": {
+  "tmdb-1598766": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1598766": {
+  "hexed": {
     "up": 0,
     "down": 0
   },
