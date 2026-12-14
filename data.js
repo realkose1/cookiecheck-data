@@ -377,21 +377,27 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "the-death-of-robin-hood",
-    "tmdbId": 1284465,
-    "title": "데스 오브 로빈 후드",
-    "meta": "모험 · 드라마 · 액션",
-    "meta2": "123분",
-    "posterPath": "/a1PxMgPpqIXdtq8HEqoPY3zuUAQ.jpg",
-    "releaseDate": "2026-11-19",
+    "id": "other-mommy",
+    "tmdbId": 1400837,
+    "title": "아더 마미",
+    "meta": "공포",
+    "meta2": "93분",
+    "posterPath": "/2wlzy9T4jsaFAqUtPQNwBj41DYN.jpg",
+    "releaseDate": "2026-11-18",
     "audience": null,
     "boRank": null,
-    "status": "no",
+    "status": "yes",
     "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "cookies": [
+      {
+        "pos": "크레딧 종료 후",
+        "len": "",
+        "desc": "벨 담(다른 엄마)이 카메라를 내려다보며 입술에 손가락을 갖다 대고 \"쉬이이이잇\" 하고 말합니다."
+      }
+    ],
+    "tip": "",
     "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/06/death-of-robin-hood-the-2026/"
+    "sourceUrl": "https://aftercredits.com/2026/10/other-mommy-2026/"
   }
 ];
 
@@ -476,7 +482,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "the-death-of-robin-hood": {
+  "other-mommy": {
     "up": 0,
     "down": 0
   }
