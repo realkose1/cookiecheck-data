@@ -56,7 +56,7 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1328509,
+    "audience": 1328507,
     "boRank": 4,
     "status": "unknown",
     "creditsLen": null,
