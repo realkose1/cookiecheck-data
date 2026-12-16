@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1356317,
+    "audience": 1356323,
     "boRank": 3,
     "status": "no",
     "creditsLen": null,
@@ -72,7 +72,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 677358,
+    "audience": 677381,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -95,7 +95,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 369544,
+    "audience": 369546,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -141,7 +141,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 108372,
+    "audience": 108385,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -329,6 +329,23 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "nuremberg",
+    "tmdbId": 1214931,
+    "title": "뉘른베르크",
+    "meta": "역사 · 드라마",
+    "meta2": "149분",
+    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+  },
+  {
     "id": "histoires-parall-les",
     "tmdbId": 1157869,
     "title": "패러렐 테일즈: 데칼로그",
@@ -376,29 +393,6 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
-  },
-  {
-    "id": "focker-in-law",
-    "tmdbId": 1400336,
-    "title": "미트 페어런츠 4",
-    "meta": "코미디 · 로맨스",
-    "meta2": "106분",
-    "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": null,
-    "boRank": null,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
   }
 ];
 
@@ -471,6 +465,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "nuremberg": {
+    "up": 0,
+    "down": 0
+  },
   "histoires-parall-les": {
     "up": 0,
     "down": 0
@@ -480,10 +478,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "grotesqqque": {
-    "up": 0,
-    "down": 0
-  },
-  "focker-in-law": {
     "up": 0,
     "down": 0
   }
