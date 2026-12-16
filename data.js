@@ -201,6 +201,23 @@ const MOVIES = [
     "sourceUrl": "https://www.slashfilm.com/2333629/dune-part-three-post-credits-scene-guide/"
   },
   {
+    "id": "mouse",
+    "tmdbId": 1241052,
+    "title": "마우스",
+    "meta": "드라마 · 코미디",
+    "meta2": "121분",
+    "posterPath": "/iyKIgEH96Zm1OVdWiTzN3kJBNTC.jpg",
+    "releaseDate": "2026-12-16",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
+  },
+  {
     "id": "the-further-mis-adventures-of-cl",
     "tmdbId": 1457866,
     "title": "클리프 부스의 더 뻔뻔한 모험",
@@ -230,6 +247,22 @@ const MOVIES = [
     "meta": "드라마 · 미스터리",
     "meta2": "108분",
     "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
+    "releaseDate": "2026-12-09",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "mission-santa-yoyo-to-the-rescue",
+    "tmdbId": 1455686,
+    "title": "미션산타",
+    "meta": "애니메이션 · 가족 · 모험",
+    "meta2": "71분",
+    "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
     "releaseDate": "2026-12-09",
     "audience": null,
     "boRank": null,
@@ -346,6 +379,23 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "tmdb-1559123",
+    "tmdbId": 1559123,
+    "title": "머지않아, 이별입니다",
+    "meta": "드라마",
+    "meta2": "125분",
+    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "topstarnews.net (자동 조사)",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
+  },
+  {
     "id": "grotesqqque",
     "tmdbId": 1313587,
     "title": "그로테스크",
@@ -353,61 +403,6 @@ const MOVIES = [
     "meta2": "105분",
     "posterPath": "/32IXjbgWex06JDdXZSPQA0Hu2Q3.jpg",
     "releaseDate": "2026-11-26",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "focker-in-law",
-    "tmdbId": 1400336,
-    "title": "미트 페어런츠 4",
-    "meta": "코미디 · 로맨스",
-    "meta2": "106분",
-    "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": null,
-    "boRank": null,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
-        "len": "",
-        "pos": "크레딧 중간"
-      }
-    ],
-    "tip": "",
-    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
-    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
-  },
-  {
-    "id": "la-bataille-de-gaulle-j-cris-ton",
-    "tmdbId": 1165369,
-    "title": "드골2: 자유의 시대",
-    "meta": "드라마 · 전쟁 · 역사",
-    "meta2": "160분",
-    "posterPath": "/3wxvG7GIs3PTExEjhF4fvB0KbBO.jpg",
-    "releaseDate": "2026-11-25",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "lilo-scratch",
-    "tmdbId": 1720486,
-    "title": "Lilo & Scratch",
-    "meta": "애니메이션 · 코미디 · 가족",
-    "meta2": "6분",
-    "posterPath": "/tbGwR0B0HDPTwX9BbQEIuIHDk3z.jpg",
-    "releaseDate": "2026-11-25",
     "audience": null,
     "boRank": null,
     "status": "unknown",
@@ -459,11 +454,19 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "mouse": {
+    "up": 0,
+    "down": 0
+  },
   "the-further-mis-adventures-of-cl": {
     "up": 0,
     "down": 0
   },
   "picnic-at-hanging-rock": {
+    "up": 0,
+    "down": 0
+  },
+  "mission-santa-yoyo-to-the-rescue": {
     "up": 0,
     "down": 0
   },
@@ -491,19 +494,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-1559123": {
+    "up": 0,
+    "down": 0
+  },
   "grotesqqque": {
-    "up": 0,
-    "down": 0
-  },
-  "focker-in-law": {
-    "up": 0,
-    "down": 0
-  },
-  "la-bataille-de-gaulle-j-cris-ton": {
-    "up": 0,
-    "down": 0
-  },
-  "lilo-scratch": {
     "up": 0,
     "down": 0
   }
