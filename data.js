@@ -56,7 +56,7 @@ const MOVIES = [
     "meta2": "121분",
     "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
     "releaseDate": "2022-11-30",
-    "audience": 1335956,
+    "audience": 1335957,
     "boRank": 10,
     "status": "unknown",
     "creditsLen": null,
@@ -72,7 +72,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 677110,
+    "audience": 677358,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -141,7 +141,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 108376,
+    "audience": 108372,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -290,22 +290,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
   },
   {
-    "id": "ray-gunn",
-    "tmdbId": 940009,
-    "title": "레이 건",
-    "meta": "애니메이션 · SF · 범죄",
-    "meta2": "120분",
-    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "behemoth",
     "tmdbId": 1452168,
     "title": "베헤모스!",
@@ -329,21 +313,20 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   },
   {
-    "id": "nuremberg",
-    "tmdbId": 1214931,
-    "title": "뉘른베르크",
-    "meta": "역사 · 드라마",
-    "meta2": "149분",
-    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
+    "id": "ray-gunn",
+    "tmdbId": 940009,
+    "title": "레이 건",
+    "meta": "애니메이션 · SF · 범죄",
+    "meta2": "120분",
+    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
     "releaseDate": "2026-12-02",
     "audience": null,
     "boRank": null,
-    "status": "no",
+    "status": "unknown",
     "creditsLen": null,
     "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "histoires-parall-les",
@@ -393,6 +376,29 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
+  },
+  {
+    "id": "focker-in-law",
+    "tmdbId": 1400336,
+    "title": "미트 페어런츠 4",
+    "meta": "코미디 · 로맨스",
+    "meta2": "106분",
+    "posterPath": "/2IfBmpzSuHzjThm2RxgYjIRCU11.jpg",
+    "releaseDate": "2026-11-25",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "desc": "엔딩 크레딧이 올라가는 도중에 에두아르도(도도)가 거짓말 탐지기 테스트를 받는 장면이 나온다. 두 리뷰가 이 장면을 영화에서 가장 웃긴 대목 중 하나로 꼽았다.",
+        "len": "",
+        "pos": "크레딧 중간"
+      }
+    ],
+    "tip": "",
+    "source": "sacredwall.com · clutchpoints.com (자동 조사)",
+    "sourceUrl": "https://www.sacredwall.com/focker-in-law-review/"
   }
 ];
 
@@ -457,15 +463,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "ray-gunn": {
-    "up": 0,
-    "down": 0
-  },
   "behemoth": {
     "up": 0,
     "down": 0
   },
-  "nuremberg": {
+  "ray-gunn": {
     "up": 0,
     "down": 0
   },
@@ -478,6 +480,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "grotesqqque": {
+    "up": 0,
+    "down": 0
+  },
+  "focker-in-law": {
     "up": 0,
     "down": 0
   }
