@@ -290,6 +290,22 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
   },
   {
+    "id": "ray-gunn",
+    "tmdbId": 940009,
+    "title": "레이 건",
+    "meta": "애니메이션 · SF · 범죄",
+    "meta2": "120분",
+    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "behemoth",
     "tmdbId": 1452168,
     "title": "베헤모스!",
@@ -311,22 +327,6 @@ const MOVIES = [
     "tip": "",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
-  },
-  {
-    "id": "ray-gunn",
-    "tmdbId": 940009,
-    "title": "레이 건",
-    "meta": "애니메이션 · SF · 범죄",
-    "meta2": "120분",
-    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "nuremberg",
@@ -457,11 +457,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "behemoth": {
+  "ray-gunn": {
     "up": 0,
     "down": 0
   },
-  "ray-gunn": {
+  "behemoth": {
     "up": 0,
     "down": 0
   },
