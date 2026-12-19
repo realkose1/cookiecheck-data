@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1476556,
+    "audience": 1476669,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1365782,
+    "audience": 1365783,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -72,7 +72,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 379894,
+    "audience": 379925,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -118,7 +118,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 271640,
+    "audience": 271671,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -355,23 +355,6 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "tmdb-1559123",
-    "tmdbId": 1559123,
-    "title": "머지않아, 이별입니다",
-    "meta": "드라마",
-    "meta2": "125분",
-    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
-  },
-  {
     "id": "grotesqqque",
     "tmdbId": 1313587,
     "title": "그로테스크",
@@ -463,10 +446,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "histoires-parall-les": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1559123": {
     "up": 0,
     "down": 0
   },
