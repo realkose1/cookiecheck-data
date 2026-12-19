@@ -1,10 +1,10 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-19)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-20)
    관객수: KOBIS 일별 박스오피스 (기준일 20261218)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-19';
+const DATA_UPDATED = '2026-12-20';
 const BOXOFFICE_DATE = "20261218";
 
 const MOVIES = [
@@ -22,14 +22,19 @@ const MOVIES = [
     "creditsLen": null,
     "cookies": [
       {
-        "pos": "위치 미확인",
+        "pos": "크레딧 중간",
         "len": "",
-        "desc": "쿠키 영상이 있습니다. 자세한 내용은 출처를 확인하세요."
+        "desc": "크레딧이 끝나면 \"갓 엠페러 둠은 '어벤져스: 시크릿 워즈'에서 돌아옵니다\"라는 문구가 나옵니다."
+      },
+      {
+        "pos": "크레딧 종료 후",
+        "len": "",
+        "desc": "티라노사우루스처럼 보이는 공룡이 고삐와 안장을 착용한 모습이 클로즈업됩니다. 카메라가 뒤로 물러나면 레드 헐크가 안장에 올라타 검을 치켜들고, 다른 공룡을 탄 다른 헐크들이 그를 향해 달려옵니다."
       }
     ],
     "tip": "",
-    "source": "나무위키",
-    "sourceUrl": "https://namu.wiki/w/%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%3A%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/avengers-doomsday-2026/"
   },
   {
     "id": "tmdb-1244809",
@@ -124,8 +129,8 @@ const MOVIES = [
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com · comicbookmovie.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2333629/dune-part-three-post-credits-scene-guide/"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/dune-part-three-2026/"
   },
   {
     "id": "tmdb-1791250",
