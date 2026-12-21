@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-21)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261220)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-22)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261221)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-21';
-const BOXOFFICE_DATE = "20261220";
+const DATA_UPDATED = '2026-12-22';
+const BOXOFFICE_DATE = "20261221";
 
 const MOVIES = [
   {
@@ -16,8 +16,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3311835,
-    "boRank": 4,
+    "audience": 3313314,
+    "boRank": 9,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -39,20 +39,25 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 2778083,
+    "audience": 2963013,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
       {
-        "pos": "위치 미확인",
+        "pos": "크레딧 중간",
         "len": "",
-        "desc": "쿠키 영상이 있습니다. 자세한 내용은 출처를 확인하세요."
+        "desc": "크레딧이 끝나면 \"갓 엠페러 둠은 '어벤져스: 시크릿 워즈'에서 돌아옵니다\"라는 문구가 나옵니다."
+      },
+      {
+        "pos": "크레딧 종료 후",
+        "len": "",
+        "desc": "티라노사우루스처럼 보이는 공룡이 고삐와 안장을 착용한 모습이 클로즈업됩니다. 카메라가 뒤로 물러나면 레드 헐크가 안장에 올라타 검을 치켜들고, 다른 공룡을 탄 다른 헐크들이 그를 향해 달려옵니다."
       }
     ],
     "tip": "",
-    "source": "나무위키",
-    "sourceUrl": "https://namu.wiki/w/%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4%3A%20%EB%91%A0%EC%8A%A4%EB%8D%B0%EC%9D%B4"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/avengers-doomsday-2026/"
   },
   {
     "id": "tmdb-1244809",
@@ -62,30 +67,14 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1375336,
-    "boRank": 6,
+    "audience": 1378641,
+    "boRank": 4,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "ggilbo.com (자동 조사)",
     "sourceUrl": "https://www.ggilbo.com/news/articleView.html?idxno=1193922"
-  },
-  {
-    "id": "tmdb-977871",
-    "tmdbId": 977871,
-    "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
-    "meta": "로맨스 · 드라마",
-    "meta2": "121분",
-    "posterPath": "/5NJmR3IA7Rk3inlA4AeQy5ZC5cA.jpg",
-    "releaseDate": "2022-11-30",
-    "audience": 1341136,
-    "boRank": 10,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "dune-part-three",
@@ -95,14 +84,14 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 547776,
+    "audience": 601250,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "slashfilm.com · comicbookmovie.com (자동 조사)",
-    "sourceUrl": "https://www.slashfilm.com/2333629/dune-part-three-post-credits-scene-guide/"
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/dune-part-three-2026/"
   },
   {
     "id": "tmdb-1598766",
@@ -112,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 416334,
+    "audience": 421191,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -135,8 +124,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 369452,
-    "boRank": 8,
+    "audience": 372020,
+    "boRank": 5,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -158,8 +147,8 @@ const MOVIES = [
     "meta2": "51분",
     "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
     "releaseDate": "2026-12-05",
-    "audience": 80302,
-    "boRank": 5,
+    "audience": 81689,
+    "boRank": 10,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -174,14 +163,30 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 73040,
-    "boRank": 7,
+    "audience": 75501,
+    "boRank": 6,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
+  },
+  {
+    "id": "tmdb-1691865",
+    "tmdbId": 1691865,
+    "title": "신병 더 무비: 군병원에 귀신이 산다",
+    "meta": "코미디 · 공포",
+    "meta2": "97분",
+    "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 1812,
+    "boRank": 7,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "mouse",
@@ -408,10 +413,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-977871": {
-    "up": 0,
-    "down": 0
-  },
   "dune-part-three": {
     "up": 0,
     "down": 0
@@ -429,6 +430,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "you-can-see-everything": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1691865": {
     "up": 0,
     "down": 0
   },
