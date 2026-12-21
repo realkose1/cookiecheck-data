@@ -10,8 +10,9 @@ now_playing 이 빠뜨린 KOBIS 박스오피스 TOP 10 작품은 제목으로 /s
 다시 쳐서 보충한다 — TMDB 의 '현재 상영작' 판단과 실제 국내 상영관은 자주 어긋난다.
 
 쿠키(쿠키 영상) 정보는 TMDB에 없어서 tools/sources.py 가 따로 채운다.
-우선순위: data.overrides.json > aftercredits.com > 나무위키 색인(data/ko-index.json)
-        > 자동 조사(data/verdicts-auto.json) > 라이브 나무위키 > TMDB 키워드 > 미확인.
+aftercredits(색인 우선) · mediastinger 색인 · 나무위키 색인 · 자동 조사(data/verdicts-auto.json)
+· TMDB 키워드의 답을 모두 모아 대조하고(enrich / resolve_answers), 있음/없음이 엇갈리면
+미확인으로 둔다. 아무도 답하지 않으면 라이브 나무위키를 본다. data.overrides.json 은 항상 이긴다.
 
 나무위키는 색인을 먼저 본다. GitHub Actions 러너 IP 가 나무위키에 막혀 있어서
 라이브 조회는 러너에서 늘 실패하기 때문이다 — 색인은 나무위키가 닿는 곳(맥)에서
@@ -40,6 +41,7 @@ import sources  # noqa: E402
 API = "https://api.themoviedb.org/3"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_MOVIES = 18
+CONFLICTS_PATH = "/tmp/conflicts.md"  # 새 출처 충돌 목록 (워크플로가 이슈로 올린다)
 PAGES = (1, 2)
 
 TOKEN = os.environ.get("TMDB_READ_TOKEN", "").strip()
@@ -246,17 +248,82 @@ def auto_verdict_lookup(tmdb_id, verdicts):
     }
 
 
-def enrich(movie, ko_index=None, auto_verdicts=None):
-    """쿠키 정보를 채운다. aftercredits.com → 나무위키 색인 → 자동 조사 → 라이브 나무위키 → TMDB 키워드 순.
+# 출처 우선순위. **판정을 고르는 순서가 아니다** — 판정은 모든 출처의 답을 모아
+# 대조해서 정한다(resolve_answers). 이 순서는 답이 서로 맞을 때 화면에 보일 출처
+# (설명·위치·링크)를 고르는 데만 쓴다. 위치·설명이 구체적인 출처일수록 앞이다:
+#   ac   aftercredits — 편집자가 중간/종료 후를 각각 Yes/No 로 적고 설명을 단다.
+#   ms   mediastinger — 글마다 분류가 있지만 '종료 후' 분류만 담는다(sync_mediastinger.py).
+#   ko   나무위키 색인 — 자유 서술 휴리스틱. 위치는 서술에 있을 때만.
+#   auto 자동 조사 — 인용문 대조를 통과한 기록이지만 위치는 대개 미확인.
+#   namu 나무위키 라이브 — 색인과 같은 휴리스틱(러너에서는 막힌다).
+#   kw   TMDB 키워드 — '있음'만, 태깅이 성기다.
+# data.overrides.json 은 이 목록에 없다. 조회가 끝난 뒤 main() 이 덮어쓰므로 항상 이긴다.
+SOURCE_ORDER = ("ac", "ms", "ko", "auto", "namu", "kw")
+
+# 피드에 실을 필드. 조회 결과의 matchedTitle·scope 같은 내부 값은 싣지 않는다.
+HIT_FIELDS = ("status", "cookies", "tip", "source", "sourceUrl")
+
+
+def _has_position(hit):
+    return any(c.get("pos") in (sources.POS_DURING, sources.POS_AFTER) for c in hit.get("cookies") or [])
+
+
+def resolve_answers(answers):
+    """모은 답 [(tag, hit), ...] 을 하나로 정한다. (hit | None, 충돌 목록 | None) 을 돌려준다.
+
+    **처음 답한 출처를 쓰지 않는 이유.** 예전에는 위 순서대로 물어 처음 답한 쪽을
+    썼다. 그러면 앞 출처가 한 번 답을 못 하면(검색 순위 밖으로 밀림 등) 뒤 출처의
+    정반대 판정이 그대로 실렸고, 같은 작품이 하루에도 몇 번씩 '있음' ↔ '없음'으로
+    뒤집혔다. 이제는 모두 모아 있음/없음이 엇갈리면 어느 쪽도 싣지 않는다 —
+    틀린 판정은 없느니만 못하다. 엇갈린 작품은 미확인 + 안내 문구로 두고 사람이 본다.
+
+    mediastinger 의 '없음'(scope='after')은 '종료 후 장면이 없다'는 뜻뿐이라
+    - '종료 후' 쿠키가 있다는 답과만 충돌로 치고,
+    - 그 자체로는 '없음' 판정이 되지 않는다(중간 쿠키를 모른다).
+    """
+    yes = [(t, h) for t, h in answers if h["status"] == "yes"]
+    full_no = [(t, h) for t, h in answers if h["status"] == "no" and h.get("scope") != "after"]
+    after_no = [(t, h) for t, h in answers if h["status"] == "no" and h.get("scope") == "after"]
+
+    clash = []
+    if yes and full_no:
+        clash = yes + full_no
+    elif after_no:
+        claims_after = [(t, h) for t, h in yes if any(c.get("pos") == sources.POS_AFTER for c in h["cookies"])]
+        if claims_after:
+            clash = claims_after + after_no
+    if clash:
+        return None, clash
+
+    def rank(pair):
+        return SOURCE_ORDER.index(pair[0])
+
+    if yes:
+        # 다 '있음'이면 위치가 구체적인 출처를 고른다 — 나무위키 '위치 미확인'과
+        # aftercredits '중간·종료 후'가 같이 있으면 후자를 싣는다. 예전에는 어느 쪽이
+        # 먼저 답했느냐에 따라 회차마다 둘이 번갈아 실렸다(어벤져스: 둠스데이).
+        positioned = [p for p in yes if _has_position(p[1])]
+        return min(positioned or yes, key=rank)[1], None
+    if full_no:
+        return min(full_no, key=rank)[1], None
+    return None, None
+
+
+def enrich(movie, ko_index=None, auto_verdicts=None, ac_index=None, ms_index=None):
+    """쿠키 정보를 채운다. 출처의 답을 모두 모아 resolve_answers() 로 정한다.
 
     어느 쪽도 답하지 않으면 'unknown' 그대로 둔다 — '없음'으로 단정하지 않는다.
+    출처끼리 엇갈리면 'unknown' + sources.TIP_CONFLICT 로 두고 movie['_conflict'] 에
+    각 출처의 답을 남긴다 (main() 이 /tmp/conflicts.md 로 모은다).
 
-    **색인이 라이브보다 먼저인 이유.** GitHub Actions 러너는 나무위키에 막혀
+    **나무위키 색인이 라이브보다 먼저인 이유.** GitHub Actions 러너는 나무위키에 막혀
     있어(Cloudflare) 라이브 조회가 영원히 실패한다. data/ko-index.json 은 나무위키가
     닿는 곳에서 미리 확인해 커밋해 둔 판정이라, 러너도 이것만 있으면 한국 영화
-    쿠키를 채울 수 있다. 색인에 없을 때만 라이브를 두드린다 — 그러면 남의 서버
-    부담도 줄고(이미 아는 문서를 다시 읽지 않는다) 러너에서는 그 시도가 조용히
-    실패할 뿐 결과가 나빠지지 않는다.
+    쿠키를 채울 수 있다. 라이브 나무위키는 **다른 출처가 아무 답도 없을 때만** 두드린다
+    — 남의 서버 부담을 줄이고(문서당 1초씩 여러 변형을 연다), 러너에서는 어차피 실패한다.
+
+    나무위키 색인에는 항목별 기록 시각이 없어서, 개봉 전에 적힌 판정을 걸러내지는
+    못한다(문서가 개봉 전 예상·루머를 적었다가 고쳐지는 경우). 충돌 검사가 그 몫을 대신한다.
     """
     # aftercredits 는 영어 제목으로 색인돼 있다. ko-KR 응답의 title 은 한국어라 못 쓴다.
     try:
@@ -265,36 +332,84 @@ def enrich(movie, ko_index=None, auto_verdicts=None):
         en_title = None
 
     year = int(movie["_originalYear"]) if movie["_originalYear"] else None
-    hit = sources.aftercredits_lookup(en_title, movie["_originalTitle"], year)
+    original = movie["_originalTitle"]
 
-    # 한국·일본 로컬 영화는 영어권 소스에 없다 — 나무위키로 보강.
-    # 먼저 커밋된 색인, 없으면 라이브 문서.
-    if hit is None:
-        hit = sources.ko_index_lookup(movie["tmdbId"], ko_index)
-        if hit is not None:
-            movie["_fromKoIndex"] = True
+    answers = []
 
-    # 자동 조사 판정(tools/research.py). 라이브 나무위키보다 **앞**에 둔다 —
-    # 러너에서 라이브 조회는 어차피 차단돼 실패하고, 자동 조사는 인용문을 원문과
-    # 대조해 통과한 것만 남은 기록이라 이미 근거가 확인돼 있다. 파일 한 번 읽는
-    # 값이니 남의 서버를 두드리기 전에 먼저 본다.
-    if hit is None:
-        hit = auto_verdict_lookup(movie["tmdbId"], auto_verdicts)
-        if hit is not None:
-            movie["_fromAuto"] = True
+    def add(tag, hit):
+        if hit is not None and hit.get("status") in ("yes", "no"):
+            answers.append((tag, hit))
 
-    if hit is None:
+    add("ac", sources.aftercredits_lookup(en_title, original, year, index=ac_index))
+    add("ms", sources.ms_index_lookup(en_title, original, year, ms_index))
+    # 한국·일본 로컬 영화는 영어권 소스에 없다 — 나무위키 색인으로 보강.
+    add("ko", sources.ko_index_lookup(movie["tmdbId"], ko_index))
+    # 자동 조사 판정(tools/research.py). 인용문을 원문과 대조해 통과한 기록이다.
+    add("auto", auto_verdict_lookup(movie["tmdbId"], auto_verdicts))
+
+    kw = movie["_keywords"]
+    if kw and (sources.KW_AFTER in kw or sources.KW_DURING in kw):
+        add("kw", sources.tmdb_keyword_lookup(movie["tmdbId"], get))
+
+    if not answers:
         kr_year = int(movie["releaseDate"][:4]) if movie["releaseDate"] else year
-        hit = sources.namu_lookup(movie["title"], kr_year, movie["_directors"])
+        add("namu", sources.namu_lookup(movie["title"], kr_year, movie["_directors"]))
 
-    if hit is None and movie["_keywords"]:
-        kw = movie["_keywords"]
-        if sources.KW_AFTER in kw or sources.KW_DURING in kw:
-            hit = sources.tmdb_keyword_lookup(movie["tmdbId"], get)
+    hit, clash = resolve_answers(answers)
+    if clash:
+        movie["_conflict"] = [
+            {
+                "tag": t,
+                "status": h["status"] + (" (종료 후만)" if h.get("scope") == "after" else ""),
+                "pos": [c["pos"] for c in h.get("cookies") or []],
+                "source": h.get("source") or t,
+                "url": h.get("sourceUrl") or "",
+            }
+            for t, h in clash
+        ]
+        movie.update({"status": "unknown", "cookies": [], "tip": sources.TIP_CONFLICT, "source": "", "sourceUrl": None})
+        return movie
 
     if hit:
-        movie.update({k: v for k, v in hit.items() if k != "matchedTitle"})
+        tag = next(t for t, h in answers if h is hit)
+        if tag == "ko":
+            movie["_fromKoIndex"] = True
+        elif tag == "auto":
+            movie["_fromAuto"] = True
+        movie.update({k: hit[k] for k in HIT_FIELDS if k in hit})
     return movie
+
+
+def conflicts_markdown(movies, prev_all, overrides):
+    """이번 회차에 **새로** 엇갈린 작품을 마크다운으로. 없으면 빈 문자열.
+
+    워크플로가 이 내용을 `conflict` 라벨 이슈에 올린다. 하루 일곱 번 도는데 같은
+    충돌을 매번 올리면 알림이 쌓여 아무도 안 보므로, 직전 피드에서 이미 충돌
+    보류(TIP_CONFLICT)였던 작품은 뺀다. override 로 status 를 정해 둔 작품은
+    사람이 이미 판단한 것이라 뺀다.
+    """
+    lines = []
+    for m in movies:
+        rows = m.get("_conflict")
+        if not rows or "status" in overrides.get(str(m["tmdbId"]), {}):
+            continue
+        if (prev_all.get(m["tmdbId"]) or {}).get("tip") == sources.TIP_CONFLICT:
+            continue
+        rank = f"{m['boRank']}위 · " if m.get("boRank") else ""
+        lines.append(f"### {m['title']} ({rank}개봉 {m.get('releaseDate') or '?'} · tmdbId `{m['tmdbId']}`)")
+        lines.append("")
+        for r in rows:
+            where = f" [{', '.join(r['pos'])}]" if r["pos"] else ""
+            lines.append(f"- {r['source']}: **{r['status']}**{where} {r['url']}")
+        lines.append("")
+    if not lines:
+        return ""
+    lines += [
+        "---",
+        "출처끼리 있음/없음이 엇갈려 피드에는 미확인으로 실었습니다. 맞는 쪽을 `data.overrides.json` 에"
+        " tmdbId 를 키로 적어 주세요 — override 가 항상 이깁니다.",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def main():
@@ -369,14 +484,18 @@ def main():
     # 같은 파일(수십만 자)을 다시 파싱하게 된다.
     ko_index = sources.load_ko_index(ROOT / "data" / "ko-index.json")
     auto_verdicts = load_auto_verdicts(ROOT / "data" / "verdicts-auto.json")
+    # aftercredits·mediastinger 색인도 같은 이유로 여기서 한 번만 읽는다.
+    ac_index = sources.load_title_index(ROOT / "data" / "ac-index.json")
+    ms_index = sources.load_title_index(ROOT / "data" / "ms-index.json")
 
     # 쿠키 정보 조회. aftercredits 는 남의 서버라 동시 요청을 3개로 묶어 둔다.
     print(
-        f"쿠키 정보 조회 중… ({len(movies)}편, 나무위키 색인 {len(ko_index['entries'])}편,"
+        f"쿠키 정보 조회 중… ({len(movies)}편, aftercredits 색인 {len(ac_index['entries'])}편,"
+        f" mediastinger 색인 {len(ms_index['entries'])}편, 나무위키 색인 {len(ko_index['entries'])}편,"
         f" 자동 조사 판정 {sum(1 for v in auto_verdicts.values() if v.get('status') in ('yes', 'no'))}편)"
     )
     with ThreadPoolExecutor(3) as pool:
-        movies = list(pool.map(lambda m: enrich(m, ko_index, auto_verdicts), movies))
+        movies = list(pool.map(lambda m: enrich(m, ko_index, auto_verdicts, ac_index, ms_index), movies))
 
     # 색인/자동 조사에서 채운 작품 (아래 요약 로그에 '(색인)' '(자동)' 으로 표시).
     # 언더스코어 키는 출력 직전에 지워지므로 여기서 미리 걷어 둔다.
@@ -402,16 +521,29 @@ def main():
     # 러너 IP 를 나무위키 Cloudflare 가 차단) 이미 확정된 사실이 '미확인'으로
     # 퇴행하면 안 된다 — 쿠키 유무는 개봉 후 바뀌지 않는 사실이므로, 이번 조회가
     # 답을 못 준 작품만 이전 판정으로 채운다 (새 판정이 있으면 항상 새 것 우선).
+    # 출처끼리 엇갈려 미확인으로 둔 작품(_conflict)은 이월하지 않는다 — 이번 조회가
+    # 답을 못 한 게 아니라 '어느 쪽도 믿을 수 없다'고 답한 것이다. 이월하면 직전
+    # 회차에 실렸던 한쪽 판정이 그대로 굳는다.
     prev = {k: p for k, p in prev_all.items() if p.get("status") in ("yes", "no")}
     carried = 0
     for m in movies:
-        if m["status"] == "unknown" and m["tmdbId"] in prev:
+        if m["status"] == "unknown" and m["tmdbId"] in prev and not m.get("_conflict"):
             p = prev[m["tmdbId"]]
             m.update({k: p[k] for k in ("status", "cookies", "tip", "creditsLen", "source") if k in p})
             m["sourceUrl"] = p.get("sourceUrl")
             carried += 1
     if carried:
         print(f"  직전 피드에서 판정 이월 {carried}편")
+
+    # 출처 충돌. 워크플로가 /tmp/conflicts.md 를 `conflict` 라벨 이슈로 올린다.
+    # 새 충돌이 없으면 빈 파일을 남긴다 (워크플로는 비어 있으면 아무것도 안 한다).
+    conflicted = [m for m in movies if m.get("_conflict") and "status" not in overrides.get(str(m["tmdbId"]), {})]
+    print(f"  출처 충돌 {len(conflicted)}편"
+          + (f": {', '.join(m['title'][:18] for m in conflicted)}" if conflicted else ""))
+    try:
+        pathlib.Path(CONFLICTS_PATH).write_text(conflicts_markdown(movies, prev_all, overrides), encoding="utf-8")
+    except OSError as e:
+        print(f"  {CONFLICTS_PATH} 기록 실패: {e}")
 
     for m in movies:
         for key in [k for k in m if k.startswith("_")]:

@@ -17,8 +17,9 @@ TMDB에는 쿠키 데이터가 없어서 여러 소스를 겹쳐 쓴다.
    붙어 있으면 정확하지만 커버리지가 희박하다. 키워드가 **없다는 것은 근거가 되지
    않으므로**(태깅이 안 됐을 뿐일 수 있다) '있음' 신호로만 쓰고 '없음' 판정에는 쓰지 않는다.
 
-우선순위(fetch_movies.py 가 정한다): data.overrides.json > aftercredits > 나무위키 색인(data/ko-index.json)
-> 자동 조사(data/verdicts-auto.json) > 나무위키 라이브 조회 > TMDB 키워드 > 직전 피드 이월 > 미확인.
+fetch_movies.enrich() 가 이 소스들의 답을 **모두 모아** 대조한다 (aftercredits 색인·라이브,
+mediastinger 색인, 나무위키 색인, 자동 조사, TMDB 키워드). 있음/없음이 엇갈리면 미확인으로
+내리고 사람에게 알린다. data.overrides.json 은 그 위에서 항상 이긴다 (fetch_movies.py 참고).
 """
 
 import datetime
@@ -42,6 +43,9 @@ POS_DURING = "크레딧 중간"
 POS_AFTER = "크레딧 종료 후"
 TIP_NONE = "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다."
 TIP_UNKNOWN = "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요."
+# 출처끼리 있음/없음이 엇갈려 판정을 보류한 작품의 안내 (fetch_movies.resolve_answers).
+# research.py 가 이 문구로 '충돌 보류' 작품을 알아본다 — 바꾸면 거기도 같이 바뀐다(상수를 쓴다).
+TIP_CONFLICT = "출처끼리 쿠키 정보가 엇갈려 확인 중입니다. 관람하셨다면 알려주세요."
 
 
 def _get_json(url, timeout=25):
@@ -139,30 +143,81 @@ AC_BACKOFF = 1.5  # 초, 시도마다 2배
 AC_FAILURES = []
 
 
-def aftercredits_lookup(en_title, original_title, year, session_get=_get_json):
-    """제목+연도로 aftercredits 항목을 찾아 쿠키 정보를 반환한다. 없으면 None.
+# 라이브 검색 한 번에 받는 글 수. 예전에는 10이었는데, WP REST 검색의 기본 정렬이
+# 날짜순이라 그 영화를 언급한 **새 글**(다른 작품 리뷰·목록 글)이 앞을 채우면 정작
+# 그 영화의 글이 10위 밖으로 밀렸다. 그러면 '못 찾음'이 되고 다음 소스가 판정을
+# 가져가서, 같은 작품의 판정이 하루에도 몇 번씩 뒤집혔다(미트 페어런츠 4 는 38번).
+# 그래서 관련도순(orderby=relevance)으로 바꾸고 50편까지 본다 (WP API 상한은 100).
+# 검색 단계에서는 제목·링크만 받고(가볍다), 맞는 글 하나만 본문을 따로 받는다.
+AC_SEARCH_PER_PAGE = 50
+
+
+def _ac_get(url, query, session_get):
+    """재시도를 감싼 GET. 끝내 실패하면 None 을 돌려주고 AC_FAILURES 에 남긴다."""
+    delay = AC_BACKOFF
+    for attempt in range(1, AC_RETRIES + 1):
+        try:
+            return session_get(url)
+        except Exception as e:
+            print(f"  aftercredits 조회 실패('{query}'): {e}")
+            if attempt < AC_RETRIES:
+                time.sleep(delay)
+                delay *= 2
+    AC_FAILURES.append(query)
+    return None
+
+
+def _ac_hit_from_post(post, raw_title):
+    """글 본문(Yes/No 질문 + 스포일러 설명)으로 판정을 만든다. 판정 불가면 None."""
+    extras = _parse_extras(post["content"]["rendered"])
+    during_has, during_desc = extras["during"]
+    after_has, after_desc = extras["after"]
+
+    cookies = []
+    if during_has:
+        cookies.append({"pos": POS_DURING, "len": "", "desc": during_desc})
+    if after_has:
+        cookies.append({"pos": POS_AFTER, "len": "", "desc": after_desc})
+
+    if cookies:
+        status = "yes"
+    elif during_has is False and after_has is False:
+        status = "no"
+    else:
+        # 질문 섹션을 못 읽었다 — 카테고리로 최후 판정.
+        cats = set(post.get("categories") or [])
+        if 6 in cats:      # Non-Stingers
+            status = "no"
+        elif 7 in cats:    # Stingers
+            status = "yes"
+        else:
+            return None
+
+    return {
+        "status": status,
+        "cookies": cookies,
+        "tip": "" if status == "yes" else (TIP_NONE if status == "no" else TIP_UNKNOWN),
+        "source": "aftercredits.com",
+        "sourceUrl": post["link"],
+        "matchedTitle": raw_title,
+    }
+
+
+def aftercredits_live_lookup(en_title, original_title, year, session_get=_get_json):
+    """aftercredits WP REST 검색으로 글을 찾아 판정한다. 못 찾으면 None.
 
     연도는 반드시 대조한다 — '위커 맨' 처럼 동명 리메이크가 있는 제목에서
     엉뚱한 작품을 붙이지 않기 위해서다 (±1년 허용: 개봉일 표기 차이).
     """
     candidates = [t for t in dict.fromkeys([en_title, original_title]) if t]
     for query in candidates:
-        params = urllib.parse.urlencode(
-            {"search": query, "per_page": 10, "_fields": "title,link,content,categories"}
-        )
-        posts = None
-        delay = AC_BACKOFF
-        for attempt in range(1, AC_RETRIES + 1):
-            try:
-                posts = session_get(f"{AC_API}?{params}")
-                break
-            except Exception as e:
-                print(f"  aftercredits 조회 실패('{query}'): {e}")
-                if attempt < AC_RETRIES:
-                    time.sleep(delay)
-                    delay *= 2
-                else:
-                    AC_FAILURES.append(query)
+        params = urllib.parse.urlencode({
+            "search": query,
+            "orderby": "relevance",
+            "per_page": AC_SEARCH_PER_PAGE,
+            "_fields": "id,title,link",
+        })
+        posts = _ac_get(f"{AC_API}?{params}", query, session_get)
         if posts is None:
             continue
 
@@ -174,39 +229,148 @@ def aftercredits_lookup(en_title, original_title, year, session_get=_get_json):
             if year and post_year and abs(post_year - year) > 1:
                 continue
 
-            extras = _parse_extras(post["content"]["rendered"])
-            during_has, during_desc = extras["during"]
-            after_has, after_desc = extras["after"]
-
-            cookies = []
-            if during_has:
-                cookies.append({"pos": POS_DURING, "len": "", "desc": during_desc})
-            if after_has:
-                cookies.append({"pos": POS_AFTER, "len": "", "desc": after_desc})
-
-            if cookies:
-                status = "yes"
-            elif during_has is False and after_has is False:
-                status = "no"
-            else:
-                # 질문 섹션을 못 읽었다 — 카테고리로 최후 판정.
-                cats = set(post.get("categories") or [])
-                if 6 in cats:      # Non-Stingers
-                    status = "no"
-                elif 7 in cats:    # Stingers
-                    status = "yes"
-                else:
-                    return None
-
-            return {
-                "status": status,
-                "cookies": cookies,
-                "tip": "" if status == "yes" else (TIP_NONE if status == "no" else TIP_UNKNOWN),
-                "source": "aftercredits.com",
-                "sourceUrl": post["link"],
-                "matchedTitle": raw_title,
-            }
+            fields = urllib.parse.urlencode({"_fields": "title,link,content,categories"})
+            full = _ac_get(f"{AC_API}/{post['id']}?{fields}", query, session_get)
+            if full is None:
+                continue
+            return _ac_hit_from_post(full, raw_title)
     return None
+
+
+def aftercredits_lookup(en_title, original_title, year, session_get=_get_json, index=None):
+    """aftercredits 판정. **색인(data/ac-index.json)을 먼저 보고**, 라이브 검색은 보조로만 쓴다.
+
+    - 색인이 '없음'이면 그대로 쓴다. 라이브 검색은 부르지 않는다.
+    - 색인이 '있음'이면 라이브 글에서 위치별 설명을 받아 덧댄다. 라이브가 그 글을
+      못 찾거나 실패하면 색인 판정(위치는 카테고리 기준)을 그대로 쓴다.
+    - 색인에 없을 때만 라이브 검색 결과가 판정이 된다.
+
+    **라이브 '못 찾음'이 색인 판정을 덮으면 안 된다.** 검색 순위는 날마다 흔들려서,
+    그걸 판정으로 쓰면 같은 작품이 회차마다 aftercredits ↔ 다른 소스로 오갔다.
+    색인은 sync_aftercredits.py 가 카탈로그를 통째로(수정된 글 포함) 받아 둔 것이라
+    검색 순위와 상관없이 늘 같은 답을 준다.
+
+    라이브가 같은 글을 찾았는데 판정이 다르면 라이브를 쓴다 — 같은 글의 더 최신
+    상태다(색인은 하루 한 번만 동기화된다).
+    """
+    indexed = ac_index_lookup(en_title, original_title, year, index)
+    if indexed is not None and indexed["status"] == "no":
+        return indexed
+    live = aftercredits_live_lookup(en_title, original_title, year, session_get)
+    return live if live is not None else indexed
+
+
+# ---------------------------------------------------------------------------
+# 제목+연도 색인 (ac-index / ms-index)
+# ---------------------------------------------------------------------------
+#
+# 두 색인 모두 키가 "<normalize_title(글 제목)>|<연도>" 다. 다만 sync_aftercredits.py
+# 는 글 제목의 HTML 엔티티를 풀지 않고 정규화해서 "Ocean&#8217;s" 가 "ocean 8217 s"
+# 로 들어가 있다(약 400편). 라이브 매처는 엔티티를 푼 뒤 정규화하므로("ocean s"),
+# 읽을 때 엔티티 번호 토큰을 지워 두 규칙을 맞춘다. 색인 파일 자체는 건드리지 않는다
+# — iOS 번들·웹 검색이 같은 파일을 읽는다.
+_ENTITY_TOKENS = {"038", "039", "8211", "8212", "8213", "8216", "8217", "8220", "8221", "8230"}
+
+# 이 위치에 쿠키가 있다는 것만 알고 설명은 없을 때 (tmdb_keyword_lookup 과 같은 문장).
+_POS_FALLBACK_DESC = {
+    POS_DURING: "크레딧 중간에 장면이 있습니다.",
+    POS_AFTER: "크레딧이 끝난 뒤 장면이 있습니다.",
+}
+
+
+def load_title_index(path):
+    """ac-index / ms-index 를 읽어 제목별 목록(byTitle)을 덧붙인다. 없으면 빈 색인.
+
+    main() 에서 **한 번만** 읽는다 (ko-index 와 같은 이유 — enrich() 는 스레드 풀에서 돈다).
+    """
+    try:
+        data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        data = {}
+    entries = data.get("entries") or {}
+    by_title = {}
+    for key, entry in entries.items():
+        title, _, y = key.rpartition("|")
+        title = " ".join(t for t in title.split() if t not in _ENTITY_TOKENS)
+        by_title.setdefault(title, []).append((int(y) if y.isdigit() else None, entry))
+    return {"syncedAt": data.get("syncedAt"), "entries": entries, "byTitle": by_title}
+
+
+def _title_index_entry(en_title, original_title, year, index):
+    """라이브 매처와 같은 규칙(정규화 제목 일치 + 연도 ±1, 글에 연도가 없으면 통과)."""
+    by_title = (index or {}).get("byTitle") or {}
+    for query in [t for t in dict.fromkeys([en_title, original_title]) if t]:
+        cands = by_title.get(normalize_title(query)) or []
+        if year:
+            ok = [(abs(y - year) if y else 2, e) for y, e in cands if y is None or abs(y - year) <= 1]
+            if ok:
+                return min(ok, key=lambda c: c[0])[1]
+        elif len(cands) == 1:
+            # 연도를 모르면 동명 작품을 가릴 수 없다 — 후보가 하나일 때만 인정한다.
+            return cands[0][1]
+    return None
+
+
+def _index_cookies(entry):
+    positions = []
+    if entry.get("d") == 1:
+        positions.append(POS_DURING)
+    if entry.get("a") == 1:
+        positions.append(POS_AFTER)
+    if not positions:
+        return [{"pos": "위치 미확인", "len": "", "desc": entry.get("t") or NAMU_DESC_FALLBACK}]
+    # 색인의 t 는 글의 첫 스포일러 설명 하나뿐이라(sync_aftercredits.entry_of) 첫 위치에만 붙인다.
+    return [
+        {"pos": pos, "len": "", "desc": (entry.get("t") if i == 0 else "") or _POS_FALLBACK_DESC[pos]}
+        for i, pos in enumerate(positions)
+    ]
+
+
+def ac_index_lookup(en_title, original_title, year, index):
+    """aftercredits 색인에서 판정을 꺼낸다. 없으면 None. 모양은 aftercredits_live_lookup 과 같다."""
+    entry = _title_index_entry(en_title, original_title, year, index)
+    if not entry or entry.get("s") not in ("yes", "no"):
+        return None
+    yes = entry["s"] == "yes"
+    return {
+        "status": entry["s"],
+        "cookies": _index_cookies(entry) if yes else [],
+        "tip": "" if yes else TIP_NONE,
+        "source": "aftercredits.com",
+        "sourceUrl": entry.get("u"),
+        "matchedTitle": None,
+    }
+
+
+def ms_index_lookup(en_title, original_title, year, index):
+    """mediastinger 색인(data/ms-index.json)에서 판정을 꺼낸다. 없으면 None.
+
+    **이 색인의 '없음'은 '크레딧 종료 후 장면이 없다'는 뜻뿐이다.** sync_mediastinger.py
+    가 크레딧 중간 분류를 일부러 뺐기 때문에(장식까지 쿠키로 넣는다), 중간 쿠키는
+    이 색인으로 알 수 없다. 그래서 '없음'에는 scope='after' 를 달아 두고, enrich() 가
+    이걸 단독 '없음' 판정으로 쓰지 않고 '종료 후 쿠키 있음'과의 충돌 검사에만 쓴다.
+    """
+    entry = _title_index_entry(en_title, original_title, year, index)
+    if not entry or entry.get("s") not in ("yes", "no"):
+        return None
+    if entry["s"] == "no":
+        return {
+            "status": "no",
+            "scope": "after",
+            "cookies": [],
+            "tip": TIP_NONE,
+            "source": "mediastinger.com",
+            "sourceUrl": entry.get("u"),
+            "matchedTitle": None,
+        }
+    return {
+        "status": "yes",
+        "cookies": [{"pos": POS_AFTER, "len": "", "desc": _POS_FALLBACK_DESC[POS_AFTER]}],
+        "tip": "",
+        "source": "mediastinger.com",
+        "sourceUrl": entry.get("u"),
+        "matchedTitle": None,
+    }
 
 
 # ---------------------------------------------------------------------------

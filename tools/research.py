@@ -18,6 +18,7 @@ data/verdicts-auto.json 에 남긴다. fetch_movies.enrich() 가 다음 회차�
   python3 tools/research.py --dry-run   # 모델을 부르지 않고 대상 목록만
   python3 tools/research.py --only 607833   # 한 편만 (재조사 규칙 무시, 검증용)
   python3 tools/research.py --top-rank 10 --budget 3   # 저녁 재확인: 10위 안만, 끝나면 /tmp/top-unknown.md
+  python3 tools/research.py --recheck --budget 3       # 옛 규칙으로 기록된 yes/no 판정을 새 검증 규칙으로 다시 본다
 
 인증(ANTHROPIC_AUTH_TOKEN / ANTHROPIC_API_KEY)이 없으면 아무 것도 하지 않고
 '자동 조사 건너뜀 — 인증 없음' 만 찍고 정상 종료한다.
@@ -152,6 +153,22 @@ NEWS_DOMAINS = {
 # 운영자가 API 를 잠근 사이트다. 인용도 하지 않는다.
 BANNED_DOMAINS = {"kukiit.co.kr"}
 
+# '없음'은 '있음'보다 근거를 더 엄하게 본다. 쿠키를 본업으로 다루는 이 두 곳이 아니면
+# 서로 다른 도메인 2건이 있어야 한다. 기사 한 건짜리 '없음'은 대개 '나는 못 봤다'거나
+# '크레딧 뒤에는 없다'(중간 쿠키는 말하지 않음)였다 — 듄: 파트 3 처럼 그 한 건이 틀리면
+# 관객이 중간 쿠키를 놓친다. 나무위키도 '없음' 단독 근거에서는 뺀다(자유 서술이다).
+NO_STRONG_DOMAINS = {"aftercredits.com", "mediastinger.com"}
+
+# 인용문 주변 몇 글자 안에 작품 제목이 있어야 그 작품 이야기로 본다. 기사 하나가 여러
+# 작품을 다루면(개봉작 모음, 프랜차이즈 문서) 옆 작품의 쿠키 문장을 가져오기 쉽다.
+TITLE_WINDOW = 300
+# 글 하나가 작품 하나인 사이트. 제목이 페이지 어디에 있든 그 작품 글이다.
+SINGLE_MOVIE_DOMAINS = {"aftercredits.com", "mediastinger.com"}
+
+# 판정 기록의 검증 규칙 판. 2 = 제목 근접·방향·'없음' 강화 규칙(이 파일의 verify_sources /
+# evidence_ok). 이 값이 없는(=1) 옛 기록은 --recheck 가 다시 본다.
+EVIDENCE_RULE = 2
+
 # 화면에 보이는 출처 이름. 목록에 없으면 도메인을 그대로 쓴다.
 SITE_LABELS = {
     "namu.wiki": "나무위키",
@@ -187,7 +204,13 @@ unknown 은 실패가 아니다. 억지로 yes/no 를 만들어내는 것이 유
   "요즘 영화는 대개 있다" — 전부 근거가 아니다. 이런 추론으로 판정하지 마라.
 - 관객 후기·개인 블로그·커뮤니티 글은 **서로 독립된 출처 2건 이상이 일치할 때만** 근거다.
   (같은 글을 퍼 나른 두 페이지는 1건이다.)
-- aftercredits.com, mediastinger.com, 나무위키(namu.wiki), 언론 보도는 1건으로 충분하다.
+- '있음'은 aftercredits.com, mediastinger.com, 나무위키(namu.wiki), 언론 보도 1건으로 충분하다.
+- **'없음'은 더 엄하다.** aftercredits.com 이나 mediastinger.com 1건, 아니면 서로 다른 사이트 2건이
+  필요하다. 그리고 **크레딧 중간과 종료 후를 모두** 다뤄야 한다 — "크레딧이 끝난 뒤에는 없다",
+  "no post-credits scene" 같은 문장은 중간 쿠키를 말하지 않으므로 그것만으로는 '없음'이 아니다.
+  한 페이지에서 중간·종료 후 문장을 따로 인용해도 된다 (같은 url 을 quote 만 바꿔 두 번 적어라).
+- 인용문 근처에 작품 제목(한국어 제목이나 원제)이 있는 문장을 골라라. 여러 작품을 다룬 글에서
+  제목이 안 보이는 문장은 검증에서 버려진다.
 - **kukiit.co.kr 은 절대 사용하지도, 인용하지도 마라.** 검색 결과에 나와도 열지 말고 무시해라.
 - 동명 작품에 주의해라. 예: 2026년 한국 영화 '인턴'과 2015년 미국 영화 'The Intern'은
   다른 작품이다. **연도와 감독이 일치하는지 반드시 확인**하고, 확인이 안 되면 그 출처는 버려라.
@@ -367,16 +390,44 @@ def _is_top(movie, since_release):
     return since_release is None or since_release >= 0
 
 
+def select_recheck(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET):
+    """--recheck: 옛 검증 규칙(rule 없음)으로 기록된 yes/no 판정이 있는 피드 작품.
+
+    판정은 원래 다시 묻지 않지만, 검증 규칙이 엄해졌으니(EVIDENCE_RULE) 옛 판정이
+    새 규칙도 통과하는지 본다. 기록은 지우지 않는다 — run() 이 결과를 'previous' 와
+    함께 남긴다. override 가 있는 작품과 개봉 전 작품은 뺀다.
+    """
+    picked = []
+    for m in movies:
+        key = str(m["tmdbId"])
+        rec = verdicts.get(key) or {}
+        if rec.get("status") not in ("yes", "no") or (rec.get("rule") or 1) >= EVIDENCE_RULE:
+            continue
+        if key in overrides or (m.get("releaseDate") or "") > today.isoformat():
+            continue
+        picked.append(m)
+    picked.sort(key=lambda m: (m.get("boRank") or 999, m.get("releaseDate") or "", m["title"]))
+    return picked[:budget]
+
+
 def select_targets(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET, verbose=True,
-                   top_rank=None):
+                   top_rank=None, recheck=False):
     """조사할 작품을 고른다. 로그를 남기며 거르고, 박스오피스 순위 순으로 자른다.
 
     top_rank 가 있으면(저녁 재확인) 박스오피스 그 순위 안 작품만 후보다. 이 모드에서는
     오늘 이미 본 TOP 작품도 다시 본다 — 하루 한 번 규칙은 아침 조사용이다.
+
+    recheck=True 면 미확인 대신 옛 규칙 판정을 다시 볼 작품을 고른다 (select_recheck).
     """
+    if recheck:
+        return select_recheck(movies, verdicts, overrides, today, budget)
     picked = []
     for m in movies:
         if m.get("status") != "unknown":
+            continue
+        if _conflicted(m):
+            if verbose:
+                print(f"  건너뜀 {m['title'][:20]} — 출처끼리 엇갈려 보류 중 (사람이 override 로 정한다)")
             continue
         if top_rank is not None and not (m.get("boRank") and m["boRank"] <= top_rank):
             continue
@@ -608,14 +659,124 @@ def call_model(client, movie, ctx):
 # 결정적 검증 — 여기가 안전장치다
 # ---------------------------------------------------------------------------
 
-def verify_sources(raw_sources, log=print):
+def _compact(s):
+    """제목 대조용 — normalize_text 뒤 글자·숫자만 남긴다 ('듄: 파트 3' == '듄 파트3')."""
+    return re.sub(r"[\W_]+", "", normalize_text(s or ""))
+
+
+def title_variants(titles):
+    """페이지에서 찾을 제목 꼴들. 너무 짧아 우연히 걸릴 꼴은 뺀다.
+
+    부제가 있으면 부제만으로도 찾는다('극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스'를
+    기사는 '기기괴괴 나의 요괴 바캉스'로 줄여 쓴다). 앞 제목('어벤져스')만으로는 찾지
+    않는다 — 그건 시리즈의 다른 작품에도 붙는다.
+    """
+    out = set()
+    for t in titles:
+        if not t:
+            continue
+        t = re.sub(r"^\s*극장판\s*", "", t)
+        out.add(_compact(t))
+        if ":" in t:
+            sub = _compact(t.split(":", 1)[1])
+            # '파트 3', 'Part Three' 같은 부제는 다른 시리즈에도 붙는다 — 고유한 부제만 쓴다.
+            if len(sub) >= 5 and not re.match(r"(?:part|파트|chapter|챕터|episode|vol)", sub):
+                out.add(sub)
+    return {v for v in out if len(v) >= 2}
+
+
+def title_near(page_norm, quote_norm, url, titles):
+    """인용문(또는 앞뒤 TITLE_WINDOW 자)이나 URL 에 작품 제목이 있는가.
+
+    page_norm·quote_norm 은 normalize_text 를 거친 값이다. 글 하나가 작품 하나인
+    사이트는 페이지 전체를 본다. URL 경로(슬러그)에 제목이 있어도 인정한다 —
+    'aftercredits.com/2026/11/focker-in-law-2026/' 처럼 글이 어느 작품인지를 밝힌다.
+    """
+    variants = title_variants(titles)
+    if not variants:
+        return False
+    path = _compact(urllib.parse.unquote(urllib.parse.urlsplit(url).path))
+    if any(v in path for v in variants):
+        return True
+    if _domain_in(domain_of(url), SINGLE_MOVIE_DOMAINS):
+        window = page_norm
+    else:
+        i = page_norm.find(quote_norm)
+        window = page_norm[max(0, i - TITLE_WINDOW): i + len(quote_norm) + TITLE_WINDOW]
+    window = _compact(window)
+    return any(v in window for v in variants)
+
+
+# 인용문이 '있음'/'없음' 중 어느 쪽을 말하는지 — 키워드 휴리스틱이다. 보수적으로:
+# 두 신호가 같이 있거나 아무 신호도 없으면 판단하지 않는다(None). 그런 인용은 근거로
+# 치지 않는다. "post-credits scene" 같은 명사는 '없다' 문장에도 들어가므로 신호가 아니다.
+_DIR_YES_RE = re.compile(
+    r"있(?!는지|을지|을까|나요|는가|으면)"
+    r"|나온다|나왔|나오며|나오고|나오는(?!지)|나와"
+    r"|등장한다|등장했|등장하며|등장하고|등장하는(?!지)|등장해"
+    r"|이어진다|이어졌|이어지며|존재한다|존재했|존재하며|공개된다|공개됐|담겼|담겨"
+    r"|(?:놓치지|뜨지|일어나지|나가지)\s*(?:말|마)"
+    r"|쿠키\s*영상\s*에서"  # "쿠키 영상에서 ~한다" — 내용 서술 = 존재 (sources._NAMU_YES_NARRATIVE 와 같다)
+    r"|\byes\b|\bthere (?:is|are|'s|was|were) (?:a|an|one|two|three|\d+|several|multiple|both)\b"
+    r"|\b(?:has|have|had|includes?|features?|contains?|gets?) (?:a|an|one|two|three|\d+|both)\b"
+    r"|\bstick around\b|\bstay (?:seated|put|until|through|for|after)\b"
+    r"|\b(?:mid|post|end)[- ]?credits? (?:scene|sequence|stinger|tag|tease)s? (?:shows|reveals|teases|sets up|features|introduces)\b"
+    # 장면 내용을 서술하는 문장 ("In the mid-credits sequence, he ...", "Then we get the post-credits scene").
+    r"|\b(?:in|during) (?:the|a) (?:mid|post|end)[- ]?credits? (?:scene|sequence|stinger|tag)"
+    r"|\bwe (?:get|see) (?:the|a) (?:mid|post|end)[- ]?credits?"
+)
+# "Don't leave early" 류는 부정어가 들어 있지만 '있음' 신호다. 부정 검사 전에 지운다.
+_DIR_STAY_RE = re.compile(r"\b(?:don't|do not|doesn't|not) (?:leave|walk out|miss|skip|rush)\b")
+_DIR_NO_RE = re.compile(
+    r"(?<!빠짐)(?<!어김)(?<!틀림)(?<!끊임)(?<!거침)(?<!상관)(?<!관계)(?<!재미)(?<!문제)(?<!쓸모)(?<!어이)(?<!하염)없"
+    r"|(?:존재하|나오|등장하|포함되|제공되|붙어\s*있)지\s*않"
+    r"|\bno\b|\bnot\b|n't\b|\bnone\b|\bnothing\b|\bwithout\b|\bnope\b"
+)
+# '없음' 인용이 다루는 위치. 위치 말이 없으면("쿠키 영상은 없다") 둘 다 다룬 것으로 본다.
+_SCOPE_DURING_RE = re.compile(r"\bduring\b|\bmid(?:-|\b)|크레딧\s*(?:중간|도중|중에|사이)|미드\s*크레딧|중간\s*쿠키|중간에")
+_SCOPE_AFTER_RE = re.compile(
+    r"\bafter\b|\bpost[- ]?credits?\b|\bend[- ]?credits?\b"
+    r"|크레딧\s*(?:이\s*)?(?:이후|후|뒤|종료|끝|모두|다\s*올라)|엔딩\s*(?:후|이후)|올라간\s*(?:후|뒤)"
+)
+
+
+def quote_direction(quote):
+    """'yes' | 'no' | None(판단 안 함)."""
+    q = normalize_text(quote or "")
+    yes = bool(_DIR_YES_RE.search(q)) or bool(_DIR_STAY_RE.search(q))
+    no = bool(_DIR_NO_RE.search(_DIR_STAY_RE.sub(" ", q)))
+    if yes and not no:
+        return "yes"
+    if no and not yes:
+        return "no"
+    return None
+
+
+def quote_scope(quote):
+    """'없음' 인용이 다루는 위치: 'all' | 'after' | 'during'."""
+    q = normalize_text(quote or "")
+    during, after = bool(_SCOPE_DURING_RE.search(q)), bool(_SCOPE_AFTER_RE.search(q))
+    if during and not after:
+        return "during"
+    if after and not during:
+        return "after"
+    return "all"
+
+
+def verify_sources(raw_sources, log=print, status=None, titles=()):
     """모델이 준 출처를 하나씩 직접 받아 인용문을 대조한다.
 
     돌려주는 값: (통과한 출처 리스트, 탈락 사유 리스트)
-    통과한 출처는 {"url","quote","domain","strong"} 형태다.
+    통과한 출처는 {"url","quote","domain","strong","agrees","scope"} 형태다.
+
+    status 를 주면 두 가지를 더 본다 (EVIDENCE_RULE 2):
+      - 인용문 주변(±TITLE_WINDOW 자)이나 URL 에 작품 제목(titles)이 있는가 — 없으면 탈락.
+      - 인용문이 말하는 방향(quote_direction)이 판정과 같은가. 판단이 안 서면 탈락,
+        **반대면** agrees=False 로 남긴다 — evidence_ok 가 판정 전체를 거부한다.
     """
     kept, dropped = [], []
     seen = set()
+    pages = {}  # 같은 페이지에서 문장 두 개(중간·종료 후)를 인용하면 한 번만 받는다
     for s in raw_sources or []:
         url = (s or {}).get("url") or ""
         quote = (s or {}).get("quote") or ""
@@ -627,40 +788,73 @@ def verify_sources(raw_sources, log=print):
             log(f"      ⚠ 금지 출처 인용 시도 — 폐기: {url[:80]}")
             dropped.append(f"{domain_of(url)}: 사용 금지 사이트")
             continue
-        if url in seen:
-            continue
-        seen.add(url)
-
         norm_quote = normalize_text(quote)
+        if (url, norm_quote) in seen:
+            continue
+        seen.add((url, norm_quote))
+
         if len(norm_quote) < QUOTE_MIN_CHARS:
             dropped.append(f"{domain_of(url)}: 인용문이 {QUOTE_MIN_CHARS}자 미만")
             continue
 
-        text, err = page_text(url)
-        if text is None:
+        if url not in pages:
+            text, err = page_text(url)
+            pages[url] = (normalize_text(text) if text is not None else None, err)
+        page_norm, err = pages[url]
+        if page_norm is None:
             dropped.append(f"{domain_of(url)}: 페이지를 받지 못함 ({err})")
             continue
-        if norm_quote not in normalize_text(text):
+        if norm_quote not in page_norm:
             dropped.append(f"{domain_of(url)}: 인용문이 페이지에 없음")
             continue
 
         d = domain_of(url)
+        agrees = True
+        if status is not None:
+            if not title_near(page_norm, norm_quote, url, titles):
+                dropped.append(f"{d}: 인용문 근처에 작품 제목이 없음")
+                continue
+            direction = quote_direction(quote)
+            if direction is None:
+                dropped.append(f"{d}: 인용문이 있음/없음 중 어느 쪽인지 분명하지 않음")
+                continue
+            agrees = direction == status
         kept.append({
             "url": url,
             "quote": quote.strip(),
             "domain": d,
             "strong": _domain_in(d, STRONG_DOMAINS) or _domain_in(d, NEWS_DOMAINS),
+            "agrees": agrees,
+            "scope": quote_scope(quote),
         })
     return kept, dropped
 
 
-def evidence_ok(kept):
+def evidence_ok(kept, status=None):
     """검증을 통과한 출처가 판정을 뒷받침하기에 충분한가.
 
-    강한 출처(쿠키 전문 사이트·나무위키·언론)는 1건, 그 밖(후기·블로그·커뮤니티)은
+    '있음': 강한 출처(쿠키 전문 사이트·나무위키·언론)는 1건, 그 밖(후기·블로그·커뮤니티)은
     서로 다른 도메인 2건. 목록에 없는 언론사가 2건 규칙으로 떨어지는 건
     괜찮다 — 그 방향의 실수는 판정을 못 하는 쪽이다.
+
+    '없음'(status='no'): aftercredits/mediastinger 1건이거나 서로 다른 도메인 2건이고,
+    크레딧 중간까지 다룬 인용이 있어야 한다 ("크레딧 뒤엔 없다"만으로는 안 된다).
+
+    검증을 통과한 출처 중 하나라도 판정과 **반대** 방향이면 거부한다.
     """
+    if any(not s.get("agrees", True) for s in kept):
+        against = ", ".join(dict.fromkeys(s["domain"] for s in kept if not s.get("agrees", True)))
+        return False, f"반대 방향 근거가 있음 ({against})"
+    if status == "no":
+        domains = {s["domain"] for s in kept}
+        if not kept:
+            return False, "검증을 통과한 출처가 없음"
+        if not (any(_domain_in(d, NO_STRONG_DOMAINS) for d in domains) or len(domains) >= 2):
+            return False, f"'없음' 근거가 1곳뿐 ({', '.join(domains)}) — aftercredits/mediastinger 가 아니면 2곳 필요"
+        scopes = {s.get("scope", "all") for s in kept}
+        if "all" not in scopes and not {"during", "after"} <= scopes:
+            return False, "크레딧 종료 후만 다룬 '없음' — 크레딧 중간을 다룬 출처가 없음"
+        return True, ""
     if any(s["strong"] for s in kept):
         return True, ""
     domains = {s["domain"] for s in kept}
@@ -701,6 +895,7 @@ def make_record(result, kept, today):
         "checkedAt": today,
         "model": MODEL,
         "reason": (result.get("reason") or "").strip()[:200],
+        "rule": EVIDENCE_RULE,
     }
 
 
@@ -713,6 +908,16 @@ PATCH_FIELDS = ("status", "cookies", "tip", "source", "sourceUrl")
 
 def _patch_movie(movie, rec):
     movie.update({k: rec[k] for k in PATCH_FIELDS if k in rec})
+
+
+def _conflicted(movie):
+    """fetch_movies 가 출처 충돌로 미확인에 둔 작품인가.
+
+    그 작품은 '답이 없는' 미확인이 아니라 '답이 엇갈리는' 미확인이다. 자동 판정으로
+    덮으면 엇갈린 한쪽이 다시 실려 충돌 보류가 무의미해진다. 조사해도 출처가 하나
+    늘 뿐 충돌은 그대로라 조사 대상에서도 뺀다(돈만 쓴다). 사람이 override 로 정한다.
+    """
+    return movie.get("tip") == sources.TIP_CONFLICT
 
 
 def patch_feed(verdicts, overrides):
@@ -735,7 +940,7 @@ def patch_feed(verdicts, overrides):
     if feed and isinstance(feed.get("movies"), list):
         for m in feed["movies"]:
             key = str(m.get("tmdbId"))
-            if key in overrides or m.get("status") != "unknown" or key not in usable:
+            if key in overrides or m.get("status") != "unknown" or key not in usable or _conflicted(m):
                 continue
             _patch_movie(m, usable[key])
             patched.add(key)
@@ -756,7 +961,7 @@ def patch_feed(verdicts, overrides):
                 hit = False
                 for mv in movies:
                     key = str(mv.get("tmdbId"))
-                    if key in overrides or mv.get("status") != "unknown" or key not in usable:
+                    if key in overrides or mv.get("status") != "unknown" or key not in usable or _conflicted(mv):
                         continue
                     _patch_movie(mv, usable[key])
                     hit = True
@@ -794,11 +999,20 @@ def write_review(new_records, path=REVIEW_PATH, append=False):
         if not append and path.exists():
             path.unlink()
         return
-    mark = {"yes": "🍪 있음", "no": "🚫 없음"}
+    mark = {"yes": "🍪 있음", "no": "🚫 없음", "unknown": "↩ 재검토에서 미확인으로 내림"}
     lines = []
     for title, rec in new_records:
         lines.append(f"### {title} — {mark.get(rec['status'], rec['status'])}")
         lines.append("")
+        if rec["status"] == "unknown":
+            # --recheck 강등. 옛 판정을 보여 주고 사람이 override 로 되살릴지 정한다.
+            prev = rec.get("previous") or {}
+            lines.append(f"- 옛 판정: {prev.get('status')} · {prev.get('source')} · {prev.get('sourceUrl')}")
+            lines.append(f"- 사유: {rec['reason']}")
+            lines.append("")
+            continue
+        if rec.get("previous"):
+            lines.append(f"- 재검토 통과 (옛 판정 {rec['previous'].get('status')})")
         lines.append(f"- 출처: {rec['source']}")
         lines.append(f"- URL: {rec['sourceUrl']}")
         lines.append(f"- 인용: “{rec['quote']}”")
@@ -878,7 +1092,13 @@ def main(argv=None):
         "--top-rank", type=int, default=None, metavar="N",
         help="박스오피스 N위 안만 조사한다(저녁 재확인). 끝나면 /tmp/top-unknown.md 에 남은 미확인을 적는다",
     )
+    ap.add_argument(
+        "--recheck", action="store_true",
+        help="옛 검증 규칙으로 기록된 yes/no 판정을 새 규칙으로 다시 조사한다 (통과 못 하면 unknown 으로 내리고 옛 기록은 previous 로 남긴다)",
+    )
     args = ap.parse_args(argv)
+    if args.recheck and args.top_rank is not None:
+        ap.error("--recheck 와 --top-rank 는 같이 쓸 수 없습니다")
     if args.top_rank is not None and args.top_rank < 1:
         ap.error("--top-rank 는 1 이상이어야 합니다")
 
@@ -913,7 +1133,7 @@ def run(args):
             return 1
     else:
         targets = select_targets(movies, verdicts, overrides, datetime.date.today(),
-                                 budget=args.budget, top_rank=args.top_rank)
+                                 budget=args.budget, top_rank=args.top_rank, recheck=args.recheck)
 
     if not targets:
         print("자동 조사 대상 없음 — 미확인 작품이 없거나 모두 최근에 조사했습니다")
@@ -960,36 +1180,53 @@ def run(args):
         # 으로 남길 때마다 몇 번째 시도였는지 같이 적어 둔다.
         attempts = next_attempt_number(verdicts, key)
 
+        # --recheck 로 다시 보는 옛 판정. 결과가 무엇이든 옛 기록은 previous 로 남긴다 —
+        # 지우지 않는다. 새 규칙을 통과하지 못하면 unknown 으로 내리고 검토 목록에 올린다.
+        previous = None
+        if args.recheck:
+            previous = {k: v for k, v in (verdicts.get(key) or {}).items() if k != "previous"}
+
+        def leave_unknown(reason):
+            rec = {"status": "unknown", "checkedAt": today, "reason": reason, "attempts": attempts}
+            if previous:
+                rec["previous"] = previous
+                rec["reason"] = f"재검토 강등 (옛 판정 {previous.get('status')}) — {reason}"[:300]
+                new_records.append((m["title"], rec))
+            verdicts[key] = rec
+            tally["unknown"] += 1
+
         if not result or result.get("status") not in ("yes", "no", "unknown"):
             reason = "모델 응답을 해석하지 못함"
-            verdicts[key] = {"status": "unknown", "checkedAt": today, "reason": reason, "attempts": attempts}
-            tally["unknown"] += 1
+            leave_unknown(reason)
             print(f"    [unknown] {reason}")
             continue
 
         status = result["status"]
         if status == "unknown":
             reason = (result.get("reason") or "근거를 찾지 못함").strip()[:200]
-            verdicts[key] = {"status": "unknown", "checkedAt": today, "reason": reason, "attempts": attempts}
-            tally["unknown"] += 1
+            leave_unknown(reason)
             print(f"    [unknown] {reason}")
             continue
 
-        kept, dropped = verify_sources(result.get("sources"), log=print)
+        titles = [m.get("title"), ctx.get("originalTitle"), ctx.get("englishTitle")]
+        kept, dropped = verify_sources(result.get("sources"), log=print, status=status, titles=titles)
         for d in dropped:
             print(f"      검증 탈락 — {d}")
-        ok, why = evidence_ok(kept)
+        ok, why = evidence_ok(kept, status)
         if not ok:
             # 판정을 지우고 unknown 으로 내린다. 모델이 yes 라고 했어도,
             # 파이썬이 눈으로 확인하지 못한 판정은 기록하지 않는다.
             reason = f"'{status}' 로 답했으나 근거 부족 — {why}"
-            verdicts[key] = {"status": "unknown", "checkedAt": today, "reason": reason, "attempts": attempts}
-            tally["unknown"] += 1
+            leave_unknown(reason)
             demoted += 1
             print(f"    [강등→unknown] {reason}")
             continue
 
-        rec = make_record(result, kept, today)
+        # 판정을 뒷받침한 출처만 기록에 쓴다 (kept 에는 반대 방향 출처가 섞일 수 있다 —
+        # 그 경우는 위 evidence_ok 에서 이미 거부됐다).
+        rec = make_record(result, [s for s in kept if s.get("agrees", True)], today)
+        if previous:
+            rec["previous"] = previous
         verdicts[key] = rec
         tally[status] += 1
         new_records.append((m["title"], rec))

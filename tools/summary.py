@@ -177,6 +177,11 @@ def build(args):
     if auto_fill:
         out.append(f"- 자동 조사 판정에서 채움: {auto_fill.group(1)}편")
 
+    # 출처끼리 있음/없음이 엇갈려 미확인으로 보류한 작품 (fetch_movies.resolve_answers).
+    clash = find(log, r"출처 충돌 (\d+)편")
+    if clash and int(clash.group(1)):
+        out.append(f"- 출처 충돌로 미확인 보류: {clash.group(1)}편 (`conflict` 라벨 이슈)")
+
     # 나무위키 라이브 조회는 러너 IP 가 Cloudflare 에 막혀 **매일** 실패한다.
     # 경고로 올리면 매일 울려 아무도 안 보게 되므로 요약에만 적는다.
     out.append("- 나무위키 라이브 조회: 러너 IP 차단(Cloudflare) — 색인으로 대체 (정상 동작)")

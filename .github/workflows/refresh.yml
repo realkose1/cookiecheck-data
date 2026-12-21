@@ -46,7 +46,7 @@ on:
 permissions:
   contents: write
   id-token: write   # GitHub OIDC 토큰 발급 — ID 페더레이션에 필요
-  issues: write     # 자동 판정 검토 이슈·10위 미확인 알림 (아래 같은 이름의 단계)
+  issues: write     # 자동 판정 검토 이슈·10위 미확인 알림·출처 충돌 이슈 (아래 같은 이름의 단계)
 
 concurrency:
   group: refresh
@@ -242,6 +242,30 @@ jobs:
           else
             gh label create auto-verdict --color BFD4F2 --description "자동 조사 판정 검토" 2>/dev/null || true
             gh issue create --title "자동 판정 검토" --label auto-verdict --body-file /tmp/verdict-review.md
+          fi
+
+      # 출처 충돌 알림. fetch_movies.py 는 출처끼리 있음/없음이 엇갈린 작품을 미확인으로
+      # 보류하고, 이번 회차에 **새로** 엇갈린 작품만 /tmp/conflicts.md 에 적는다 — 직전
+      # 피드에서 이미 보류였던 작품은 빼서 같은 충돌을 하루 일곱 번 올리지 않는다.
+      # 그래서 이 단계는 회차마다 돌아도 된다 (Anthropic 인증과도 무관하다). 위 검토 이슈와
+      # 같은 방식으로 열린 이슈에 댓글로 붙이고, 없으면 연다. 사람이 맞는 쪽을
+      # data.overrides.json 에 적으면 그 작품은 다음 회차부터 목록에서 빠진다.
+      - name: 출처 충돌 이슈
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -s /tmp/conflicts.md ] || { echo "새 출처 충돌 없음 — 이슈 생략"; exit 0; }
+          NUM=$(gh issue list --label conflict --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            { echo "## $(date +%F) 회차"; echo; cat /tmp/conflicts.md; } \
+              | gh issue comment "$NUM" --body-file -
+            echo "이슈 #$NUM 에 댓글로 붙였습니다"
+          else
+            gh label create conflict --color FBCA04 --description "출처끼리 쿠키 판정이 엇갈림" 2>/dev/null || true
+            { echo "## $(date +%F) 회차"; echo; cat /tmp/conflicts.md; } \
+              | gh issue create --title "출처 충돌 검토" --label conflict --body-file -
           fi
 
       - name: 커밋
