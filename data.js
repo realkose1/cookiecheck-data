@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1378641,
+    "audience": 1378731,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 601233,
+    "audience": 601236,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 421191,
+    "audience": 421192,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -204,22 +204,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
-  },
-  {
-    "id": "tmdb-1552053",
-    "tmdbId": 1552053,
-    "title": "밤을 기다리는 사람들",
-    "meta": "SF · 드라마",
-    "meta2": "61분",
-    "posterPath": "/dZOWZKj8HjXgVSelDXfhXYTv4U0.jpg",
-    "releaseDate": "2026-12-16",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "the-further-mis-adventures-of-cl",
@@ -383,6 +367,22 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "nmixx-1st-world-tour-episode-1-z",
+    "tmdbId": 1824086,
+    "title": "엔믹스 퍼스트 월드 투어 '에피소드 1: 제로 프론티어' 피날레 인 인천 라이브 뷰잉",
+    "meta": "음악",
+    "meta2": "180분",
+    "posterPath": "/pjkFMUo2Cm4mQkveSeInd7m1Iwq.jpg",
+    "releaseDate": "2026-11-29",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "grotesqqque",
     "tmdbId": 1313587,
     "title": "그로테스크",
@@ -441,10 +441,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1552053": {
-    "up": 0,
-    "down": 0
-  },
   "the-further-mis-adventures-of-cl": {
     "up": 0,
     "down": 0
@@ -478,6 +474,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "histoires-parall-les": {
+    "up": 0,
+    "down": 0
+  },
+  "nmixx-1st-world-tour-episode-1-z": {
     "up": 0,
     "down": 0
   },
