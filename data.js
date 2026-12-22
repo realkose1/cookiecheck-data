@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-22)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261221)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-23)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261222)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-22';
-const BOXOFFICE_DATE = "20261221";
+const DATA_UPDATED = '2026-12-23';
+const BOXOFFICE_DATE = "20261222";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3313314,
+    "audience": 3314765,
     "boRank": 9,
     "status": "yes",
     "creditsLen": null,
@@ -39,7 +39,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 2962948,
+    "audience": 3117261,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1378731,
+    "audience": 1382899,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 601231,
+    "audience": 650166,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 421192,
+    "audience": 425994,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -124,7 +124,7 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 372020,
+    "audience": 375554,
     "boRank": 5,
     "status": "yes",
     "creditsLen": null,
@@ -147,8 +147,8 @@ const MOVIES = [
     "meta2": "51분",
     "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
     "releaseDate": "2026-12-05",
-    "audience": 81689,
-    "boRank": 10,
+    "audience": 83347,
+    "boRank": 8,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -163,8 +163,8 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 75502,
-    "boRank": 6,
+    "audience": 77783,
+    "boRank": 7,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -173,15 +173,31 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
   },
   {
-    "id": "tmdb-1691865",
-    "tmdbId": 1691865,
-    "title": "신병 더 무비: 군병원에 귀신이 산다",
-    "meta": "코미디 · 공포",
-    "meta2": "97분",
-    "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
+    "id": "tmdb-1294380",
+    "tmdbId": 1294380,
+    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+    "meta": "드라마 · 로맨스",
+    "meta2": "107분",
+    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 1812,
-    "boRank": 7,
+    "audience": 1209,
+    "boRank": 10,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "fatherland",
+    "tmdbId": 1437696,
+    "title": "파더랜드",
+    "meta": "드라마 · 역사",
+    "meta2": "82분",
+    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
+    "releaseDate": "2026-12-23",
+    "audience": null,
+    "boRank": null,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -204,6 +220,22 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
+  },
+  {
+    "id": "tmdb-1552053",
+    "tmdbId": 1552053,
+    "title": "밤을 기다리는 사람들",
+    "meta": "SF · 드라마",
+    "meta2": "61분",
+    "posterPath": "/dZOWZKj8HjXgVSelDXfhXYTv4U0.jpg",
+    "releaseDate": "2026-12-16",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "the-further-mis-adventures-of-cl",
@@ -235,22 +267,6 @@ const MOVIES = [
     "meta": "애니메이션 · 가족 · 모험",
     "meta2": "71분",
     "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
-    "releaseDate": "2026-12-09",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "picnic-at-hanging-rock",
-    "tmdbId": 11020,
-    "title": "행잉록에서의 소풍: 디렉터스 컷",
-    "meta": "드라마 · 미스터리",
-    "meta2": "108분",
-    "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
     "releaseDate": "2026-12-09",
     "audience": null,
     "boRank": null,
@@ -381,22 +397,6 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
-  },
-  {
-    "id": "grotesqqque",
-    "tmdbId": 1313587,
-    "title": "그로테스크",
-    "meta": "애니메이션 · SF · 액션",
-    "meta2": "105분",
-    "posterPath": "/32IXjbgWex06JDdXZSPQA0Hu2Q3.jpg",
-    "releaseDate": "2026-11-26",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   }
 ];
 
@@ -433,11 +433,19 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1691865": {
+  "tmdb-1294380": {
+    "up": 0,
+    "down": 0
+  },
+  "fatherland": {
     "up": 0,
     "down": 0
   },
   "mouse": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1552053": {
     "up": 0,
     "down": 0
   },
@@ -446,10 +454,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "mission-santa-yoyo-to-the-rescue": {
-    "up": 0,
-    "down": 0
-  },
-  "picnic-at-hanging-rock": {
     "up": 0,
     "down": 0
   },
@@ -478,10 +482,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "nmixx-1st-world-tour-episode-1-z": {
-    "up": 0,
-    "down": 0
-  },
-  "grotesqqque": {
     "up": 0,
     "down": 0
   }
