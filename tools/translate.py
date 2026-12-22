@@ -18,7 +18,7 @@ import pathlib
 
 CACHE_PATH = pathlib.Path(__file__).resolve().parent / ".translation-cache.json"
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 
 SYSTEM = """너는 영화 '쿠키 영상'(post-credits scene) 설명을 한국어로 옮기는 번역가다.
 
@@ -111,8 +111,16 @@ def _call_api(texts):
         print(f"  [번역 건너뜀] {type(exc).__name__}: {exc} — 영어 원문을 유지합니다.")
         return None
 
+    # 거절·스키마 강제 실패 응답은 번역문이 아니다 — 파싱하지 않고 원문을 유지한다.
+    if getattr(response, "stop_reason", None) in ("refusal", "schema_enforcement_failed"):
+        print(f"  [번역 건너뜀] stop_reason={response.stop_reason} — 영어 원문을 유지합니다.")
+        return None
+
     try:
-        result = json.loads(response.content[0].text)["translations"]
+        # 5.6 은 응답이 thinking 블록으로 시작할 수 있어 content[0] 이 text 가 아닐 수 있다.
+        # 앞쪽 text 블록에는 쓰다 만 JSON 이 남을 수 있으므로 마지막 text 블록만 읽는다.
+        text = [b.text for b in response.content if getattr(b, "type", "") == "text"][-1]
+        result = json.loads(text)["translations"]
     except (KeyError, IndexError, ValueError, AttributeError):
         print("  [번역 건너뜀] 응답을 해석하지 못했습니다 — 영어 원문을 유지합니다.")
         return None

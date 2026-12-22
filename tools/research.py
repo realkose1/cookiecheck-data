@@ -48,7 +48,7 @@ OVERRIDES_PATH = ROOT / "data.overrides.json"
 REVIEW_PATH = pathlib.Path("/tmp/verdict-review.md")
 TOP_UNKNOWN_PATH = pathlib.Path("/tmp/top-unknown.md")  # --top-rank 모드가 남기는 '10위 안 미확인' 목록
 
-MODEL = "claude-sonnet-5-5"  # translate.py 와 같은 모델을 쓴다
+MODEL = "claude-sonnet-5-6"  # translate.py 와 같은 모델을 쓴다
 
 # --- 예산과 재조사 주기 ------------------------------------------------------
 # 한 회차에 조사할 작품 수. 비용 상한이자 남의 서버(검색 대상 사이트)에 대한
@@ -70,12 +70,14 @@ RESEARCH_BUDGET = 6
 # 전부 unknown 이었던 실측(6편 중 6편, $5.14)에 비추어 돈만 쓰는 쪽에 가깝다.
 RETRY_SCHEDULE_DAYS = (3, 7, 14)  # N번째 시도 뒤 대기일: 1→3일, 2→7일, 3→14일, 4번째면 중단
 # 박스오피스 순위가 없는 작품(=관객이 적어 후기·보도가 나올 가능성도 낮고, 앱
-# 화면에서도 아래쪽이다)은 첫 시도 한 번으로 끝낸다. 9/19~10/1 실측에서 순위 밖
-# 해외 독립·예술영화는 재조사까지 약 20회 두드려 판정이 한 건도 나오지 않았다
-# (판정이 나온 6편은 전부 관객이 많거나 팬층이 큰 작품). 순위가 나중에 생기면 위
-# 일정으로 승격된다 — select_targets 는 매 실행 시점의 boRank 로 판단하기 때문에
-# 별도 처리가 필요 없다.
-RETRY_SCHEDULE_DAYS_UNRANKED = ()  # 첫 시도 뒤 재조사 없음
+# 화면에서도 아래쪽이다)은 짧은 일정으로 총 3회만 본다. 9/19~10/1 실측에서 순위 밖
+# 해외 독립·예술영화는 재조사까지 약 20회 두드려 판정이 한 건도 나오지 않아 한동안
+# 첫 시도 한 번으로 끝냈다. 그런데 레이 건 같은 작품이 개봉 다음 날(후기가 생기기
+# 전) 한 번 보고 영영 다시 안 보는 문제가 있어, 일정을 3·7일로 다시 열었다.
+# 순위 있는 작품의 일정(3·7·14일)보다 한 단계 짧다 — 14일 문은 닫아 둔다.
+# 순위가 나중에 생기면 위 일정으로 승격된다 — select_targets 는 매 실행 시점의
+# boRank 로 판단하기 때문에 별도 처리가 필요 없다. 예산 순서는 순위 있는 작품이 먼저다.
+RETRY_SCHEDULE_DAYS_UNRANKED = (3, 7)  # 1→3일, 2→7일, 3번째면 중단 (총 3회, 첫 시도 뒤 약 10일)
 GIVE_UP_AFTER_DAYS = 60  # 개봉 60일이 지나도록 자료가 없으면 앞으로도 안 나온다 (둘 중 먼저 오는 쪽에서 중단)
 
 # 예외 — 지금 박스오피스 TOP_RANK 위 안 작품은 위 일정(3/7/14일)·시도 횟수 상한·
@@ -111,10 +113,11 @@ MAX_FETCH_TOKENS = 20000
 MAX_TOKENS = 16000
 MAX_PAUSE_RESUMES = 3  # 서버 도구 루프가 pause_turn 으로 끊길 때 이어 붙일 횟수
 
-# 서버 도구 타입은 모델/SDK 세대마다 이름이 다르다. 최신형(동적 필터링)을 먼저
+# 서버 도구 타입은 모델/SDK 세대마다 이름이 다르다. 최신형을 먼저
 # 시도하고, API 가 모르는 타입이라고 거절하면 구형으로 한 번 물러선다. 러너의
 # `pip install anthropic` 이 어느 버전을 깔든 이 목록 중 하나는 통한다.
 TOOL_VARIANTS = [
+    ("web_search_20260318", "web_fetch_20260318"),  # Sonnet 5.6 세대
     ("web_search_20260209", "web_fetch_20260209"),
     ("web_search_20250305", "web_fetch_20250910"),
 ]
@@ -179,10 +182,10 @@ SITE_LABELS = {
 # --- 비용 추정 (대략) --------------------------------------------------------
 # 로그에 "대략"이라고 찍는 이유: 서버 도구 내부 토큰까지는 세지 않는다.
 # 단가가 바뀌면 여기만 고치면 된다.
-PRICE_IN_PER_MTOK = 2.00     # claude-sonnet-5-5 입력 $/1M tokens
-PRICE_OUT_PER_MTOK = 10.00   # claude-sonnet-5-5 출력 $/1M tokens
+PRICE_IN_PER_MTOK = 2.00     # claude-sonnet-5-6 입력 $/1M tokens (5.5 와 같다)
+PRICE_OUT_PER_MTOK = 10.00   # claude-sonnet-5-6 출력 $/1M tokens (5.5 와 같다)
 CACHE_WRITE_MULT = 1.25      # 캐시 쓰기(5분 TTL)는 입력 단가의 1.25배
-CACHE_READ_MULT = 0.10       # 캐시 적중은 입력 단가의 0.1배
+CACHE_READ_MULT = 0.05       # 캐시 적중은 입력 단가의 0.05배 (Sonnet 5.5·5.6 공통)
 PRICE_SEARCH_PER_1K = 10.00  # 웹 검색 $/1,000회 (web_fetch 는 현재 과금 없음)
 
 VALID_POS = ("크레딧 중간", "크레딧 종료 후", "위치 미확인")
@@ -614,6 +617,11 @@ def call_model(client, movie, ctx):
                     messages=messages,
                     tools=tools,
                     cache_control={"type": "ephemeral"},
+                    # 5.5 의 기본 effort 는 high 였고 5.6 은 medium 이다. 생략하면 조사 깊이가
+                    # 조용히 낮아져 unknown 이 늘 수 있으므로 high 를 명시한다.
+                    # (5.6 은 temperature·top_p·top_k, 강제 tool_choice, prefill 을 받지 않는다.
+                    # 여기서는 어느 것도 쓰지 않는다. thinking 도 생략 = 기본값.)
+                    output_config={"effort": "high"},
                 )
                 u = getattr(resp, "usage", None)
                 if u:
@@ -630,6 +638,12 @@ def call_model(client, movie, ctx):
                     break
                 messages = messages + [{"role": "assistant", "content": resp.content}]
             _tool_variant = (search_type, fetch_type)
+            # 5.6 은 거절(refusal)로 끝날 수 있다. 그 응답의 텍스트는 판정이 아니므로
+            # 파싱하지 않고 실패로 취급한다 (unknown 으로 남고 다음 일정에 다시 본다).
+            if getattr(resp, "stop_reason", None) in ("refusal", "schema_enforcement_failed"):
+                print(f"  모델 응답 거절/실패: stop_reason={resp.stop_reason}")
+                return None, usage
+            # 응답이 thinking 블록으로 시작할 수 있어 content[0] 을 읽지 않고 text 블록만 모은다.
             text = "\n".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
             parsed = _extract_json(text)
             if parsed is None:
