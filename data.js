@@ -194,6 +194,23 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "mouse",
+    "tmdbId": 1241052,
+    "title": "마우스",
+    "meta": "드라마 · 코미디",
+    "meta2": "121분",
+    "posterPath": "/iyKIgEH96Zm1OVdWiTzN3kJBNTC.jpg",
+    "releaseDate": "2026-12-16",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
+  },
+  {
     "id": "tmdb-1552053",
     "tmdbId": 1552053,
     "title": "밤을 기다리는 사람들",
@@ -339,6 +356,23 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   },
   {
+    "id": "nuremberg",
+    "tmdbId": 1214931,
+    "title": "뉘른베르크",
+    "meta": "역사 · 드라마",
+    "meta2": "149분",
+    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+  },
+  {
     "id": "histoires-parall-les",
     "tmdbId": 1157869,
     "title": "패러렐 테일즈: 데칼로그",
@@ -353,40 +387,6 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
-  },
-  {
-    "id": "tmdb-1559123",
-    "tmdbId": 1559123,
-    "title": "머지않아, 이별입니다",
-    "meta": "드라마",
-    "meta2": "125분",
-    "posterPath": "/pTQCl0um7a9FzaJLwrfsXoGbh2j.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291518"
-  },
-  {
-    "id": "tmdb-1802305",
-    "tmdbId": 1802305,
-    "title": "러브 와이파이 궁",
-    "meta": "로맨스 · 코미디 · 판타지",
-    "meta2": "110분",
-    "posterPath": "/6PatzGpxgk8uB4feFeBBugICt9Q.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "topstarnews.net (자동 조사)",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16291571"
   }
 ];
 
@@ -431,6 +431,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "mouse": {
+    "up": 0,
+    "down": 0
+  },
   "tmdb-1552053": {
     "up": 0,
     "down": 0
@@ -463,15 +467,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "nuremberg": {
+    "up": 0,
+    "down": 0
+  },
   "histoires-parall-les": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1559123": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1802305": {
     "up": 0,
     "down": 0
   }
