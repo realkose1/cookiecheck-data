@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 3267351,
+    "audience": 3267345,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -215,6 +215,22 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
+    "id": "erica",
+    "tmdbId": 1621777,
+    "title": "에리카의 은밀한 사생활",
+    "meta": "공포",
+    "meta2": "85분",
+    "posterPath": "/j655L9XXYsYM0RUslUwnQ0o9jDw.jpg",
+    "releaseDate": "2026-12-24",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "mouse",
     "tmdbId": 1241052,
     "title": "마우스",
@@ -375,23 +391,6 @@ const MOVIES = [
     "tip": "",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
-  },
-  {
-    "id": "nuremberg",
-    "tmdbId": 1214931,
-    "title": "뉘른베르크",
-    "meta": "역사 · 드라마",
-    "meta2": "149분",
-    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
   }
 ];
 
@@ -440,6 +439,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "erica": {
+    "up": 0,
+    "down": 0
+  },
   "mouse": {
     "up": 0,
     "down": 0
@@ -473,10 +476,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "behemoth": {
-    "up": 0,
-    "down": 0
-  },
-  "nuremberg": {
     "up": 0,
     "down": 0
   }
