@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-24)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261223)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-25)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261224)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-24';
-const BOXOFFICE_DATE = "20261223";
+const DATA_UPDATED = '2026-12-25';
+const BOXOFFICE_DATE = "20261224";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 3267345,
+    "audience": 3506640,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -26,6 +26,29 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/avengers-doomsday-2026/"
   },
   {
+    "id": "tmdb-1586876",
+    "tmdbId": 1586876,
+    "title": "극장판 치이카와: 인어 섬의 비밀",
+    "meta": "애니메이션 · 가족 · 모험",
+    "meta2": "99분",
+    "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
+    "releaseDate": "2026-09-30",
+    "audience": 3318587,
+    "boRank": 10,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "위치 미확인",
+        "len": "",
+        "desc": "엔딩 후 쿠키 영상이 있으며 그게 진짜 결말이므로 스태프롤이 끝나기 전에 영화관을 나가지 않는 것이 좋다."
+      }
+    ],
+    "tip": "",
+    "source": "나무위키",
+    "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
+  },
+  {
     "id": "tmdb-1244809",
     "tmdbId": 1244809,
     "title": "폭설",
@@ -33,8 +56,8 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1387269,
-    "boRank": 4,
+    "audience": 1391375,
+    "boRank": 6,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -50,7 +73,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 705049,
+    "audience": 787504,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -67,7 +90,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 433711,
+    "audience": 444781,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -90,8 +113,8 @@ const MOVIES = [
     "meta2": "110분",
     "posterPath": "/rgnSY4Yz3tm8gutVedML3d8UYWy.jpg",
     "releaseDate": "2026-11-25",
-    "audience": 379341,
-    "boRank": 5,
+    "audience": 382349,
+    "boRank": 9,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -113,24 +136,8 @@ const MOVIES = [
     "meta2": "135분",
     "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
     "releaseDate": "2003-12-05",
-    "audience": 332012,
-    "boRank": 7,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "tmdb-1791250",
-    "tmdbId": 1791250,
-    "title": "아기상어 크리스마스 스페셜: 산타 선발 대회",
-    "meta": "애니메이션 · 가족",
-    "meta2": "51분",
-    "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
-    "releaseDate": "2026-12-05",
-    "audience": 85125,
-    "boRank": 9,
+    "audience": 337396,
+    "boRank": 5,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -145,46 +152,14 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 80519,
-    "boRank": 6,
+    "audience": 84000,
+    "boRank": 7,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
-  },
-  {
-    "id": "fatherland",
-    "tmdbId": 1437696,
-    "title": "파더랜드",
-    "meta": "드라마 · 역사",
-    "meta2": "82분",
-    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
-    "releaseDate": "2026-12-23",
-    "audience": 4757,
-    "boRank": 8,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "tmdb-1511292",
-    "tmdbId": 1511292,
-    "title": "지우러 가는 길",
-    "meta": "드라마",
-    "meta2": "106분",
-    "posterPath": "/AYcXYulGwfrp1uY2zxP7KXwL8q.jpg",
-    "releaseDate": "2026-12-23",
-    "audience": 2527,
-    "boRank": 10,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "the-angry-birds-movie-3",
@@ -194,8 +169,8 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": null,
-    "boRank": null,
+    "audience": 10368,
+    "boRank": 4,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -215,6 +190,22 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
+    "id": "tmdb-1294380",
+    "tmdbId": 1294380,
+    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+    "meta": "드라마 · 로맨스",
+    "meta2": "107분",
+    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 4581,
+    "boRank": 8,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "erica",
     "tmdbId": 1621777,
     "title": "에리카의 은밀한 사생활",
@@ -222,6 +213,22 @@ const MOVIES = [
     "meta2": "85분",
     "posterPath": "/j655L9XXYsYM0RUslUwnQ0o9jDw.jpg",
     "releaseDate": "2026-12-24",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "fatherland",
+    "tmdbId": 1437696,
+    "title": "파더랜드",
+    "meta": "드라마 · 역사",
+    "meta2": "82분",
+    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
+    "releaseDate": "2026-12-23",
     "audience": null,
     "boRank": null,
     "status": "unknown",
@@ -391,11 +398,32 @@ const MOVIES = [
     "tip": "",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
+  },
+  {
+    "id": "nuremberg",
+    "tmdbId": 1214931,
+    "title": "뉘른베르크",
+    "meta": "역사 · 드라마",
+    "meta2": "149분",
+    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
   }
 ];
 
 const INITIAL_VOTES = {
   "avengers-doomsday": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-1586876": {
     "up": 0,
     "down": 0
   },
@@ -419,19 +447,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1791250": {
-    "up": 0,
-    "down": 0
-  },
   "you-can-see-everything": {
-    "up": 0,
-    "down": 0
-  },
-  "fatherland": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1511292": {
     "up": 0,
     "down": 0
   },
@@ -439,7 +455,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-1294380": {
+    "up": 0,
+    "down": 0
+  },
   "erica": {
+    "up": 0,
+    "down": 0
+  },
+  "fatherland": {
     "up": 0,
     "down": 0
   },
@@ -476,6 +500,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "behemoth": {
+    "up": 0,
+    "down": 0
+  },
+  "nuremberg": {
     "up": 0,
     "down": 0
   }
