@@ -14,7 +14,18 @@
    "boRank": 1,
    "status": "yes",
    "creditsLen": null,
-   "cookies": [],
+   "cookies": [
+    {
+     "pos": "크레딧 중간",
+     "len": "",
+     "desc": "크레딧이 끝나면 \"갓 엠페러 둠은 '어벤져스: 시크릿 워즈'에서 돌아옵니다\"라는 문구가 나옵니다."
+    },
+    {
+     "pos": "크레딧 종료 후",
+     "len": "",
+     "desc": "티라노사우루스처럼 보이는 공룡이 고삐와 안장을 착용한 모습이 클로즈업됩니다. 카메라가 뒤로 물러나면 레드 헐크가 안장에 올라타 검을 치켜들고, 다른 공룡을 탄 다른 헐크들이 그를 향해 달려옵니다."
+    }
+   ],
    "tip": "",
    "source": "aftercredits.com",
    "sourceUrl": "https://aftercredits.com/2026/12/avengers-doomsday-2026/"

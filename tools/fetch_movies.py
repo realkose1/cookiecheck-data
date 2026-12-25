@@ -377,6 +377,10 @@ def enrich(movie, ko_index=None, auto_verdicts=None, ac_index=None, ms_index=Non
         elif tag == "auto":
             movie["_fromAuto"] = True
         movie.update({k: hit[k] for k in HIT_FIELDS if k in hit})
+        if movie["status"] == "yes" and not movie["cookies"]:
+            # 어느 출처의 파서가 깨지더라도 '있음인데 0개'는 싣지 않는다.
+            print(f"  경고: {movie['title']} — '있음'인데 쿠키 목록이 비어 위치 미확인으로 채움 ({movie['source']})")
+            movie["cookies"] = [{"pos": "위치 미확인", "len": "", "desc": sources.NAMU_DESC_FALLBACK}]
     return movie
 
 

@@ -92,6 +92,10 @@ def _parse_extras(content_html):
         <div class="spoiler-body">설명</div>
       </div>
 
+    답이 <strong> 밖에 오는 글도 있다 (2026-12 의 어벤져스: 둠스데이):
+      <p><strong>Are There Any Extras During The Credits? </strong><span><strong>Yes</strong></span></p>
+    그래서 태그 짝이 아니라 '질문 뒤 문단 끝까지의 글자'에서 답을 읽는다.
+
     반환: {'during': (bool|None, desc), 'after': (bool|None, desc)}
     """
     out = {"during": (None, ""), "after": (None, "")}
@@ -100,7 +104,7 @@ def _parse_extras(content_html):
     questions = [
         (m.start(), m.group(1).lower(), _strip_tags(m.group(2)))
         for m in re.finditer(
-            r"Are There Any Extras (During|After) The Credits\?\s*(.{0,120}?)</strong>",
+            r"Are There Any Extras (During|After) The Credits\?(.{0,300}?)(?=</p>|<p\b|<div\b|Are There Any Extras|\Z)",
             content_html,
             re.I | re.S,
         )
@@ -111,13 +115,9 @@ def _parse_extras(content_html):
     ]
 
     for idx, (pos, which, answer_html) in enumerate(questions):
-        answer = _strip_tags(answer_html).lower()
-        if "yes" in answer:
-            has = True
-        elif "no" in answer:
-            has = False
-        else:
-            has = None
+        # 낱말로 본다 — 글자만 찾으면 'Unknown' 안의 'no' 가 '없음'이 된다.
+        word = re.search(r"\b(yes|no)\b", answer_html, re.I)
+        has = (word.group(1).lower() == "yes") if word else None
 
         desc = ""
         if has:
@@ -150,6 +150,9 @@ AC_FAILURES = []
 # 그래서 관련도순(orderby=relevance)으로 바꾸고 50편까지 본다 (WP API 상한은 100).
 # 검색 단계에서는 제목·링크만 받고(가볍다), 맞는 글 하나만 본문을 따로 받는다.
 AC_SEARCH_PER_PAGE = 50
+
+# 글 분류 id (sync_aftercredits.py 의 CAT_* 와 같다).
+_CATS_DURING, _CATS_AFTER = {14, 16}, {15, 16}
 
 
 def _ac_get(url, query, session_get):
@@ -190,6 +193,8 @@ def _ac_hit_from_post(post, raw_title):
             status = "no"
         elif 7 in cats:    # Stingers
             status = "yes"
+            # 위치도 분류로 채운다. '있음'인데 쿠키 목록이 비면 앱에 '0개'로 보인다.
+            cookies = _index_cookies({"d": int(bool(cats & _CATS_DURING)), "a": int(bool(cats & _CATS_AFTER))})
         else:
             return None
 
