@@ -81,7 +81,7 @@ RETRY_SCHEDULE_DAYS_UNRANKED = (3, 7)  # 1→3일, 2→7일, 3번째면 중단 (
 GIVE_UP_AFTER_DAYS = 60  # 개봉 60일이 지나도록 자료가 없으면 앞으로도 안 나온다 (둘 중 먼저 오는 쪽에서 중단)
 
 # 예외 — 지금 박스오피스 TOP_RANK 위 안 작품은 위 일정(3/7/14일)·시도 횟수 상한·
-# GIVE_UP_AFTER_DAYS 를 모두 건너뛰고 **매일** 다시 본다. 이 작품들의 '미확인'이 앱 첫
+# GIVE_UP_AFTER_DAYS 를 모두 건너뛰고 계속 다시 본다(처음 몇 번은 매일). 이 작품들의 '미확인'이 앱 첫
 # 화면에서 가장 눈에 띄기 때문이다. 쿠키 여부를 답하는 기사는 보통 개봉 다음 날 오전
 # 늦게(11시 전후) 올라와서 아침 조사(08:17)는 그보다 먼저 돌고 unknown 으로 끝난다.
 #
@@ -91,6 +91,16 @@ GIVE_UP_AFTER_DAYS = 60  # 개봉 60일이 지나도록 자료가 없으면 앞�
 # 비용은 한 회차 RESEARCH_BUDGET 이 상한이고, 10위 안 미확인은 많아야 몇 편이다.
 # 순위 밖으로 밀려나면 위 일정이 그대로 적용된다(대개 거기서 멈춘다).
 TOP_RANK = 10
+# 유료 시사회만으로 순위에 든 개봉 전 작품도 이 기간 안이면 조사한다. 예전에는 '개봉 전엔
+# 자료가 있을 수 없다'며 뺐는데, 언론 시사회 뒤에 "쿠키 영상은 없다"는 기사와 관객 답변이
+# 올라온다 (실조찬: 개봉 12/30, 시사회 12/22, 기사 12/25). 순위에 없는 작품은 여전히 뺀다.
+PREVIEW_DAYS = 14
+# 매일(아침·저녁) 다시 보는 것은 처음 몇 번까지다. 그 뒤로는 띄엄띄엄 아침에만 본다 — 글이
+# 없는 작품은 몇 번을 물어도 없다(아기상어: 19회, 약 $3 을 쓰고 0건). 개봉 전 작품도 기사가
+# 드물게 나오므로 이틀에 한 번이면 충분하다.
+TOP_EAGER_ATTEMPTS = 4
+TOP_SLOW_DAYS = 3
+PREVIEW_EVERY_DAYS = 2
 
 # --- 모델 호출 --------------------------------------------------------------
 # 첫 실제 실행에서 8회/6회를 꽉 채우고도(48회 검색, 편당 8회) 결과가 전부
@@ -220,6 +230,10 @@ unknown 은 실패가 아니다. 억지로 yes/no 를 만들어내는 것이 유
 
 ## 검색 요령
 - 국내 영화·국내 개봉 정보는 한국어로 검색해라 ("<제목> 쿠키", "<제목> 쿠키영상", "<제목> 엔딩크레딧").
+- 국내 언론 리뷰·시사회 기사는 끝부분에 "러닝타임은 N분이며 … 쿠키 영상은 없다(있다)"처럼 적는 일이
+  많다. "<제목> 러닝타임 관람 등급 쿠키 영상", "<제목> 시사회 후기 쿠키"로도 찾아라. 커뮤니티 글은 본문보다
+  댓글에 "쿠키 있나요?" — "쿠키는 없었습니다"가 있는 경우가 많다.
+- 상영관(특별관·일반관)에 따라 쿠키가 다르다는 보도가 있으면 reason 에 적어라.
 - 해외 작품은 영문 원제로도 검색해라 ("<original title> post credits scene", "<original title> after credits").
 - 근거가 될 문장을 찾으면 그 페이지를 web_fetch 로 직접 열어 문장을 **그대로** 확인해라.
 - 도구 예산이 작다: web_search 는 작품당 <<MAX_SEARCHES>>회, web_fetch 는 <<MAX_FETCHES>>회까지다.
@@ -382,15 +396,17 @@ def next_attempt_number(verdicts, key):
     prev = verdicts.get(key)
     if not prev:
         return 1
-    return (prev.get("attempts") or 1) + 1
+    done = prev.get("attempts")
+    return (1 if done is None else done) + 1
 
 
 def _is_top(movie, since_release):
-    """개봉한(개봉일을 모르면 개봉한 것으로 본다) 박스오피스 TOP_RANK 위 안 작품인가."""
+    """박스오피스 TOP_RANK 위 안이고, 개봉했거나(개봉일을 모르면 개봉한 것으로 본다)
+    개봉이 PREVIEW_DAYS 안으로 다가온 작품인가."""
     rank = movie.get("boRank")
     if not rank or rank > TOP_RANK:
         return False
-    return since_release is None or since_release >= 0
+    return since_release is None or since_release >= -PREVIEW_DAYS
 
 
 def select_recheck(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET):
@@ -444,13 +460,11 @@ def select_targets(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET, v
                 print(f"  건너뜀 {m['title'][:20]} — data.overrides.json 에 사람 판정이 있음")
             continue
 
-        # 개봉 전 작품은 아예 건드리지 않는다. 유료 시사회만으로 박스오피스
-        # 순위에 들어오는 일이 있는데, 쿠키 정보(후기·보도)는 실제 개봉일을
-        # 전후해서야 나오기 시작한다 — 지금 찾아봐야 있을 수가 없다.
-        # verdicts-auto.json 에는 기록하지 않는다: 개봉하고 나면 이 작품은
-        # '처음 조사하는' 취급을 받아야지, 시도 횟수가 미리 깎여 있으면 안 된다.
+        # 개봉 전 작품은 유료 시사회로 순위에 든 것만 본다 (PREVIEW_DAYS 옆 주석 참고).
+        # 이때의 unknown 은 시도 횟수에 넣지 않는다(run 이 attempts 0 으로 적는다) —
+        # 개봉하고 나면 '처음 조사하는' 취급을 받아야 한다.
         release_date = m.get("releaseDate") or ""
-        if release_date and release_date > today.isoformat():
+        if release_date > today.isoformat() and not _is_top(m, _days_since(release_date, today)):
             if verbose:
                 print(f"  건너뜀 {m['title'][:20]} — 개봉 전 ({release_date})")
             continue
@@ -462,12 +476,19 @@ def select_targets(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET, v
 
             since_release = _days_since(m.get("releaseDate") or "", today)
 
-            # TOP 작품: 일정·횟수 상한·개봉 경과일 없이 하루 한 번(checkedAt 이 오늘 전).
+            # TOP 작품: 횟수 상한·개봉 경과일 없이 계속 보되, TOP_EAGER_ATTEMPTS 번까지만
+            # 매일 보고 그 뒤로는 TOP_SLOW_DAYS 일에 한 번 본다.
             # 저녁 재확인(top_rank 모드)은 오늘 아침에 본 것도 다시 본다. attempts 는
             # 평소처럼 올라간다. 중단 규칙보다 먼저 본다 (상수 옆 주석 참고).
             if _is_top(m, since_release):
                 age = _days_since(rec.get("checkedAt", ""), today)
-                if top_rank is None and age is not None and age < 1:
+                if release_date > today.isoformat():
+                    wait = PREVIEW_EVERY_DAYS
+                elif (rec.get("attempts") or 1) >= TOP_EAGER_ATTEMPTS:
+                    wait = TOP_SLOW_DAYS
+                else:
+                    wait = 0 if top_rank is not None else 1  # 저녁 재확인은 아침에 본 것도 본다
+                if age is not None and age < wait:
                     continue
                 picked.append(m)
                 continue
@@ -486,7 +507,12 @@ def select_targets(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET, v
             # 그다음(=schedule 길이+1 번째) 시도는 하지 않는다 — 예를 들어
             # RETRY_SCHEDULE_DAYS 는 3개짜리라 attempts_done==4 에서 영구 중단한다.
             schedule = RETRY_SCHEDULE_DAYS if m.get("boRank") else RETRY_SCHEDULE_DAYS_UNRANKED
-            attempts_done = rec.get("attempts") or 1
+            attempts_done = rec.get("attempts")
+            if attempts_done is None:
+                attempts_done = 1
+            if attempts_done == 0:  # 개봉 전에만 본 작품 — 개봉 뒤 첫 조사다
+                picked.append(m)
+                continue
             if attempts_done > len(schedule):
                 if verbose:
                     print(f"  건너뜀 {m['title'][:20]} — {attempts_done}회 시도, 재조사 중단")
@@ -1193,6 +1219,8 @@ def run(args):
         # 재시도 간격(RETRY_SCHEDULE_DAYS)이 시도 횟수를 보고 판단하므로, unknown
         # 으로 남길 때마다 몇 번째 시도였는지 같이 적어 둔다.
         attempts = next_attempt_number(verdicts, key)
+        if (m.get("releaseDate") or "") > today:
+            attempts = 0  # 개봉 전 조사는 횟수에 넣지 않는다
 
         # --recheck 로 다시 보는 옛 판정. 결과가 무엇이든 옛 기록은 previous 로 남긴다 —
         # 지우지 않는다. 새 규칙을 통과하지 못하면 unknown 으로 내리고 검토 목록에 올린다.

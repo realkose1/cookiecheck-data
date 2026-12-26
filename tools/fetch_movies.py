@@ -539,6 +539,11 @@ def main():
     if carried:
         print(f"  직전 피드에서 판정 이월 {carried}편")
 
+    for m in movies:
+        if m["status"] == "unknown" and m["tip"] == sources.TIP_UNKNOWN and m["releaseDate"] > today:
+            y, mo, d = m["releaseDate"].split("-")
+            m["tip"] = sources.TIP_UPCOMING.format(date=f"{int(mo)}월 {int(d)}일")
+
     # 출처 충돌. 워크플로가 /tmp/conflicts.md 를 `conflict` 라벨 이슈로 올린다.
     # 새 충돌이 없으면 빈 파일을 남긴다 (워크플로는 비어 있으면 아무것도 안 한다).
     conflicted = [m for m in movies if m.get("_conflict") and "status" not in overrides.get(str(m["tmdbId"]), {})]
