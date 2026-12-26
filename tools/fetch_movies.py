@@ -36,12 +36,19 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import reports  # noqa: E402
 import sources  # noqa: E402
 
 API = "https://api.themoviedb.org/3"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_MOVIES = 18
 CONFLICTS_PATH = "/tmp/conflicts.md"  # 새 출처 충돌 목록 (워크플로가 이슈로 올린다)
+# 아래 둘은 '비어 있음 = 정상, 없음 = 확인하기 전에 죽음' 으로 읽힌다. 워크플로는 파일이
+# 없을 때 이슈를 닫지 않는다 — 모르는 채로 '해결됐다'며 닫으면 안 되기 때문이다.
+SERVER_ALERT_PATH = "/tmp/server-alert.md"  # 제보 서버에 닿지 못했을 때의 사유
+FEED_WARNINGS_PATH = "/tmp/feed-warnings.md"  # '있음인데 쿠키 목록이 비어' 경고 모음
+# 관객 제보가 다른 출처와 어긋난 작품 중 이미 알린 것. 피드를 바꾸지 않아 피드에서는 알 수 없다.
+REPORT_CONFLICTS_PATH = ROOT / "data" / "report-conflicts.json"
 PAGES = (1, 2)
 
 TOKEN = os.environ.get("TMDB_READ_TOKEN", "").strip()
@@ -380,6 +387,10 @@ def enrich(movie, ko_index=None, auto_verdicts=None, ac_index=None, ms_index=Non
         if movie["status"] == "yes" and not movie["cookies"]:
             # 어느 출처의 파서가 깨지더라도 '있음인데 0개'는 싣지 않는다.
             print(f"  경고: {movie['title']} — '있음'인데 쿠키 목록이 비어 위치 미확인으로 채움 ({movie['source']})")
+            # 스레드 풀에서 도는 함수라 파일에 직접 쓰지 않고 작품에 달아 둔다 (main 이 모은다).
+            movie.setdefault("_warnings", []).append(
+                f"- {movie['title']} (tmdbId `{movie['tmdbId']}`) — '있음'인데 쿠키 목록이 비어 위치 미확인으로 채움 ({movie['source']})"
+            )
             movie["cookies"] = [{"pos": "위치 미확인", "len": "", "desc": sources.NAMU_DESC_FALLBACK}]
     return movie
 
@@ -416,8 +427,60 @@ def conflicts_markdown(movies, prev_all, overrides):
     return "\n".join(lines) + "\n"
 
 
+def carry_over_verdicts(movies, prev_all, keep_reports):
+    """미확인인 작품에 직전 피드의 확정 판정(있음/없음)을 채운다. 채운 편수를 돌려준다.
+
+    출처 충돌(_conflict)은 이월하지 않고, 관객 제보 판정은 keep_reports 일 때만 이월한다
+    (main 의 주석 참고).
+    """
+    prev = {
+        k: p for k, p in prev_all.items()
+        if p.get("status") in ("yes", "no") and (keep_reports or not reports.is_report_source(p.get("source")))
+    }
+    carried = 0
+    for m in movies:
+        if m["status"] == "unknown" and m["tmdbId"] in prev and not m.get("_conflict"):
+            p = prev[m["tmdbId"]]
+            m.update({k: p[k] for k in ("status", "cookies", "tip", "creditsLen", "source") if k in p})
+            m["sourceUrl"] = p.get("sourceUrl")
+            carried += 1
+    return carried
+
+
+def feed_warnings_markdown(movies):
+    """enrich 가 모은 '있음인데 쿠키 목록이 비어' 경고. 없으면 빈 문자열."""
+    lines = [w for m in movies for w in m.get("_warnings", [])]
+    if not lines:
+        return ""
+    return "\n".join(
+        lines + ["", "---", "어느 출처의 파서가 쿠키 목록을 못 읽었다는 뜻일 수 있습니다. 위치 미확인으로 채워 피드는 정상 발행했습니다."]
+    ) + "\n"
+
+
+def server_alert_markdown(err):
+    if not err:
+        return ""
+    return (
+        f"제보 서버({reports.API})에 닿지 못했거나 /health 가 ok 가 아닙니다.\n\n- 사유: {err}\n\n"
+        "피드는 정상 발행했고, 직전 피드의 관객 제보 판정을 그대로 유지했습니다.\n"
+        "서버를 고치면(`cloudflare/README.md` 의 배포 순서 참고) 다음 회차에 이 이슈가 자동으로 닫힙니다.\n"
+    )
+
+
+def write_alert(path, text):
+    try:
+        pathlib.Path(path).write_text(text, encoding="utf-8")
+    except OSError as e:
+        print(f"  {path} 기록 실패: {e}")
+
+
 def main():
     today = datetime.date.today().isoformat()
+
+    # 알림 파일은 이번 회차가 확인을 끝낸 뒤에만 있어야 한다. 앞 실행(로컬 재실행 등)의
+    # 파일이 남아 있으면 확인도 못 하고 죽은 회차가 '정상'으로 읽힌다.
+    for stale in (SERVER_ALERT_PATH, FEED_WARNINGS_PATH):
+        pathlib.Path(stale).unlink(missing_ok=True)
 
     ids = []
     for page in PAGES:
@@ -504,6 +567,7 @@ def main():
     # 색인/자동 조사에서 채운 작품 (아래 요약 로그에 '(색인)' '(자동)' 으로 표시).
     # 언더스코어 키는 출력 직전에 지워지므로 여기서 미리 걷어 둔다.
     ko_filled = {m["tmdbId"] for m in movies if m.pop("_fromKoIndex", False)}
+    write_alert(FEED_WARNINGS_PATH, feed_warnings_markdown(movies))
     auto_filled = {m["tmdbId"] for m in movies if m.pop("_fromAuto", False)}
 
     # 쿠키 설명 한국어 번역 — 항상 수행한다. 캐시에 있으면 API 없이 즉시,
@@ -521,6 +585,10 @@ def main():
         if patch:
             m.update(patch)
 
+    # 관객 제보 집계. 서버가 안 닿아도 피드는 만든다 — 실패하면 빈 집계와 사유가 온다.
+    report_tallies, reports_err = reports.fetch_tallies()
+    write_alert(SERVER_ALERT_PATH, server_alert_markdown(reports_err))
+
     # 직전 피드의 확정 판정 이월. 소스가 일시적으로 막혀도(예: GitHub Actions
     # 러너 IP 를 나무위키 Cloudflare 가 차단) 이미 확정된 사실이 '미확인'으로
     # 퇴행하면 안 된다 — 쿠키 유무는 개봉 후 바뀌지 않는 사실이므로, 이번 조회가
@@ -528,16 +596,20 @@ def main():
     # 출처끼리 엇갈려 미확인으로 둔 작품(_conflict)은 이월하지 않는다 — 이번 조회가
     # 답을 못 한 게 아니라 '어느 쪽도 믿을 수 없다'고 답한 것이다. 이월하면 직전
     # 회차에 실렸던 한쪽 판정이 그대로 굳는다.
-    prev = {k: p for k, p in prev_all.items() if p.get("status") in ("yes", "no")}
-    carried = 0
-    for m in movies:
-        if m["status"] == "unknown" and m["tmdbId"] in prev and not m.get("_conflict"):
-            p = prev[m["tmdbId"]]
-            m.update({k: p[k] for k in ("status", "cookies", "tip", "creditsLen", "source") if k in p})
-            m["sourceUrl"] = p.get("sourceUrl")
-            carried += 1
+    # 관객 제보 판정은 이월하지 않는다 — 매 회차 제보 집계로 새로 계산한다. 이월하면 제보가
+    # 줄거나 갈려도 직전 판정이 굳는다. 단, 제보 서버에 닿지 못한 회차는 새로 계산할 수
+    # 없으니 이월한다 (서버 장애 한 번에 앱 전체가 '미확인'으로 뒤집히면 안 된다).
+    carried = carry_over_verdicts(movies, prev_all, keep_reports=bool(reports_err))
     if carried:
         print(f"  직전 피드에서 판정 이월 {carried}편")
+
+    # 관객 제보 판정 — 위 모든 출처를 거치고도 미확인인 작품에만. 다른 출처의 판정은 바꾸지 않는다.
+    applied, contradictions = reports.apply_to_movies(movies, report_tallies, overrides, today)
+    if reports_err:
+        print(f"  관객 제보 서버 조회 실패: {reports_err} — 직전 판정 유지")
+    else:
+        print(f"  관객 제보 집계 {len(report_tallies)}편 수신 · 판정 반영 {len(applied)}편"
+              + (f": {', '.join(m['title'][:18] for m in applied)}" if applied else ""))
 
     for m in movies:
         if m["status"] == "unknown" and m["tip"] == sources.TIP_UNKNOWN and m["releaseDate"] > today:
@@ -549,8 +621,25 @@ def main():
     conflicted = [m for m in movies if m.get("_conflict") and "status" not in overrides.get(str(m["tmdbId"]), {})]
     print(f"  출처 충돌 {len(conflicted)}편"
           + (f": {', '.join(m['title'][:18] for m in conflicted)}" if conflicted else ""))
+    # 관객 제보와 어긋난 다른 출처 판정. 피드는 그대로 두고 사람이 보게 같은 파일에 덧붙인다.
+    # 서버에 못 닿은 회차(contradictions 가 비어 있다)는 '해소됐다'는 뜻이 아니므로 상태를 건드리지 않는다.
+    fresh = []
+    if not reports_err:
+        fresh, new_state = reports.split_new(contradictions, reports.load_state(REPORT_CONFLICTS_PATH))
+        if new_state != reports.load_state(REPORT_CONFLICTS_PATH):
+            try:
+                REPORT_CONFLICTS_PATH.write_text(
+                    json.dumps(new_state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+                )
+            except OSError as e:
+                print(f"  {REPORT_CONFLICTS_PATH} 기록 실패: {e}")
+    if contradictions:
+        print(f"  관객 제보와 어긋난 판정 {len(contradictions)}편 (새로 알림 {len(fresh)}편)"
+              f": {', '.join(c['title'][:18] for c in contradictions)}")
     try:
-        pathlib.Path(CONFLICTS_PATH).write_text(conflicts_markdown(movies, prev_all, overrides), encoding="utf-8")
+        text = conflicts_markdown(movies, prev_all, overrides)
+        extra = reports.contradictions_markdown(fresh)
+        pathlib.Path(CONFLICTS_PATH).write_text(text + ("\n" if text and extra else "") + extra, encoding="utf-8")
     except OSError as e:
         print(f"  {CONFLICTS_PATH} 기록 실패: {e}")
 

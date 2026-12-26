@@ -182,6 +182,22 @@ def build(args):
     if clash and int(clash.group(1)):
         out.append(f"- 출처 충돌로 미확인 보류: {clash.group(1)}편 (`conflict` 라벨 이슈)")
 
+    # 관객 제보 (tools/reports.py). 서버 장애는 `server-down` 이슈가 따로 알리지만, 실행 요약에서도 보여야 한다.
+    rep_err = find(log, r"관객 제보 서버 조회 실패: (.+?) — 직전 판정 유지")
+    rep_ok = find(log, r"관객 제보 집계 (\d+)편 수신 · 판정 반영 (\d+)편")
+    if rep_err:
+        out.append(f"- 관객 제보 서버: **조회 실패** ({rep_err.group(1)}) — 직전 판정 유지")
+    elif rep_ok:
+        out.append(f"- 관객 제보: 집계 {rep_ok.group(1)}편 수신 · 판정 반영 **{rep_ok.group(2)}편** (가장 약한 출처 — 미확인에만)")
+    else:
+        out.append("- 관객 제보: 기록 없음")
+    rep_clash = find(log, r"관객 제보와 어긋난 판정 (\d+)편 \(새로 알림 (\d+)편\)")
+    if rep_clash:
+        out.append(f"- 관객 제보와 어긋난 다른 출처 판정: {rep_clash.group(1)}편 (새로 알림 {rep_clash.group(2)}편, `conflict` 라벨 이슈)")
+    empty_cookies = sum(1 for l in log if "'있음'인데 쿠키 목록이 비어" in l)
+    if empty_cookies:
+        out.append(f"- '있음'인데 쿠키 목록이 비어 위치 미확인으로 채움: **{empty_cookies}편** (`feed-warning` 라벨 이슈)")
+
     # 나무위키 라이브 조회는 러너 IP 가 Cloudflare 에 막혀 **매일** 실패한다.
     # 경고로 올리면 매일 울려 아무도 안 보게 되므로 요약에만 적는다.
     out.append("- 나무위키 라이브 조회: 러너 IP 차단(Cloudflare) — 색인으로 대체 (정상 동작)")
@@ -193,6 +209,10 @@ def build(args):
         warnings.append(f"KOBIS TOP {top_n} 중 {cov_n}편만 실렸습니다 (기준 {TOP10_MIN}편)")
     if ac_fail:
         warnings.append(f"aftercredits 조회가 {ac_fail}편에서 실패했습니다 — '없음'과 구분되지 않습니다")
+    if rep_err:
+        warnings.append(f"관객 제보 서버에 닿지 못했습니다 — {rep_err.group(1)}")
+    if empty_cookies:
+        warnings.append(f"'있음'인데 쿠키 목록이 비어 있던 작품이 {empty_cookies}편입니다 — 출처 파서를 확인하세요")
     if demoted:
         warnings.append(f"자동 조사 검증 탈락 {demoted}편 — 모델이 확인되지 않는 근거를 냈습니다")
 

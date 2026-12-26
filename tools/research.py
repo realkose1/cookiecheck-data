@@ -38,6 +38,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import reports  # noqa: E402  (is_report_source 만 쓴다)
 import sources  # noqa: E402  (TIP_NONE 등 상수만 쓴다)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -442,7 +443,7 @@ def select_targets(movies, verdicts, overrides, today, budget=RESEARCH_BUDGET, v
         return select_recheck(movies, verdicts, overrides, today, budget)
     picked = []
     for m in movies:
-        if m.get("status") != "unknown":
+        if not _researchable(m):
             continue
         if _conflicted(m):
             if verbose:
@@ -950,6 +951,19 @@ def _patch_movie(movie, rec):
     movie.update({k: rec[k] for k in PATCH_FIELDS if k in rec})
 
 
+def _researchable(movie):
+    """조사 대상이 될 수 있는 상태인가: 미확인이거나, 관객 제보로만 채워진 작품.
+
+    관객 제보 판정(fetch_movies 가 미확인에만 싣는다)은 가장 약한 출처다 — 위조가 쉽다.
+    그래서 제보로 채워졌다고 조사를 멈추지 않고 진짜 출처를 계속 찾는다. 조사가 판정을
+    내면 patch_feed 가 제보 판정을 덮고, 다음 fetch_movies 회차에는 자동 조사 판정이
+    출처로 잡혀 제보가 끼어들 자리가 없다.
+    """
+    return movie.get("status") == "unknown" or (
+        movie.get("status") in ("yes", "no") and reports.is_report_source(movie.get("source"))
+    )
+
+
 def _conflicted(movie):
     """fetch_movies 가 출처 충돌로 미확인에 둔 작품인가.
 
@@ -961,7 +975,7 @@ def _conflicted(movie):
 
 
 def patch_feed(verdicts, overrides):
-    """cookies.json 과 data.js 의 미확인 작품을 자동 판정으로 덮는다.
+    """cookies.json 과 data.js 의 미확인(·관객 제보로만 채운) 작품을 자동 판정으로 덮는다.
 
     research.py 는 fetch_movies.py **뒤에** 돈다 (오늘 피드의 미확인을 보고
     조사하니까). 그대로 두면 판정이 내일 피드에나 실린다. fetch_movies 를 한 번
@@ -980,7 +994,7 @@ def patch_feed(verdicts, overrides):
     if feed and isinstance(feed.get("movies"), list):
         for m in feed["movies"]:
             key = str(m.get("tmdbId"))
-            if key in overrides or m.get("status") != "unknown" or key not in usable or _conflicted(m):
+            if key in overrides or not _researchable(m) or key not in usable or _conflicted(m):
                 continue
             _patch_movie(m, usable[key])
             patched.add(key)
@@ -1001,7 +1015,7 @@ def patch_feed(verdicts, overrides):
                 hit = False
                 for mv in movies:
                     key = str(mv.get("tmdbId"))
-                    if key in overrides or mv.get("status") != "unknown" or key not in usable or _conflicted(mv):
+                    if key in overrides or not _researchable(mv) or key not in usable or _conflicted(mv):
                         continue
                     _patch_movie(mv, usable[key])
                     hit = True

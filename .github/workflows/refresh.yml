@@ -268,6 +268,63 @@ jobs:
               | gh issue create --title "출처 충돌 검토" --label conflict --body-file -
           fi
 
+      # 제보 서버 장애 알림. fetch_movies.py 는 제보 서버에 닿지 못해도(또는 /health 가 ok 가
+      # 아니어도) 피드를 정상으로 만든다 — 다만 제보 판정이 직전 것으로 굳으니 사람이 알아야 한다.
+      # /tmp/server-alert.md 는 '비어 있음 = 정상, 내용 있음 = 장애, 파일 없음 = 확인하기 전에
+      # 죽음'이다. 파일이 없을 때 이슈를 닫으면 모르는 채로 '복구됐다'고 하는 셈이라 아무것도 안 한다.
+      # 열린 이슈가 있으면 매 회차 댓글을 달지 않고 그대로 둔다 (하루 일곱 번 도는 단계다).
+      # Anthropic 인증과 무관하다.
+      - name: 제보 서버 장애 이슈
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -e /tmp/server-alert.md ] || { echo "server-alert.md 없음 — 알림 생략"; exit 0; }
+          NUM=$(gh issue list --label server-down --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -s /tmp/server-alert.md ]; then
+            if [ -n "$NUM" ]; then
+              echo "이미 열린 이슈 #$NUM 이 있습니다 — 그대로 둡니다"
+            else
+              gh label create server-down --color B60205 --description "제보 서버 응답 없음" 2>/dev/null || true
+              { echo "## $(date +%F)"; echo; cat /tmp/server-alert.md; } \
+                | gh issue create --title "제보 서버 응답 없음" --label server-down --body-file -
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "제보 서버가 다시 응답합니다."
+            gh issue close "$NUM"
+            echo "이슈 #$NUM 을 닫았습니다"
+          else
+            echo "제보 서버 정상"
+          fi
+
+      # 피드 경고 알림. '있음'인데 쿠키 목록이 비어 위치 미확인으로 채운 작품이 있으면(어느
+      # 출처의 파서가 깨졌다는 신호) /tmp/feed-warnings.md 에 모인다. 위 단계와 같은 규칙이다:
+      # 파일 없음 = 모름(아무것도 안 함), 비어 있음 = 경고 없음(열린 이슈를 닫는다).
+      - name: 피드 경고 이슈
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -e /tmp/feed-warnings.md ] || { echo "feed-warnings.md 없음 — 알림 생략"; exit 0; }
+          NUM=$(gh issue list --label feed-warning --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -s /tmp/feed-warnings.md ]; then
+            if [ -n "$NUM" ]; then
+              echo "이미 열린 이슈 #$NUM 이 있습니다 — 그대로 둡니다"
+            else
+              gh label create feed-warning --color FBCA04 --description "피드 생성 중 경고" 2>/dev/null || true
+              { echo "## $(date +%F)"; echo; cat /tmp/feed-warnings.md; } \
+                | gh issue create --title "피드 경고" --label feed-warning --body-file -
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "경고가 사라졌습니다."
+            gh issue close "$NUM"
+            echo "이슈 #$NUM 을 닫았습니다"
+          else
+            echo "피드 경고 없음"
+          fi
+
       - name: 커밋
         run: |
           git config user.name "cookiecheck-bot"
