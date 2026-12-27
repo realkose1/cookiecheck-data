@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-27)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261226)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-28)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261227)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-27';
-const BOXOFFICE_DATE = "20261226";
+const DATA_UPDATED = '2026-12-28';
+const BOXOFFICE_DATE = "20261227";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4361002,
+    "audience": 4587722,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,7 +44,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3350255,
+    "audience": 3361065,
     "boRank": 5,
     "status": "yes",
     "creditsLen": null,
@@ -67,8 +67,8 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1401680,
-    "boRank": 8,
+    "audience": 1405071,
+    "boRank": 7,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1078574,
+    "audience": 1177436,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 526074,
+    "audience": 549792,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -124,8 +124,8 @@ const MOVIES = [
     "meta2": "135분",
     "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
     "releaseDate": "2003-12-05",
-    "audience": 353101,
-    "boRank": 7,
+    "audience": 356161,
+    "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -140,7 +140,7 @@ const MOVIES = [
     "meta2": "51분",
     "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
     "releaseDate": "2026-12-05",
-    "audience": 96904,
+    "audience": 99253,
     "boRank": 10,
     "status": "unknown",
     "creditsLen": null,
@@ -156,7 +156,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 93101,
+    "audience": 97129,
     "boRank": 6,
     "status": "no",
     "creditsLen": null,
@@ -173,7 +173,7 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 65816,
+    "audience": 81576,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -201,8 +201,8 @@ const MOVIES = [
     "meta2": "79분",
     "posterPath": "/qoUCQHTo1QRU5JfKs2T9EdLQpJz.jpg",
     "releaseDate": "2027-01-01",
-    "audience": 11310,
-    "boRank": 9,
+    "audience": 14564,
+    "boRank": 8,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
