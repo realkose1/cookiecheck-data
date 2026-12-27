@@ -27,10 +27,13 @@ tools/sync_namu.py 가 채우고 tools/publish_index.sh 가 올린다.
 """
 
 import datetime
+import http.client
 import json
 import os
 import pathlib
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -51,6 +54,10 @@ FEED_WARNINGS_PATH = "/tmp/feed-warnings.md"  # '있음인데 쿠키 목록이 �
 REPORT_CONFLICTS_PATH = ROOT / "data" / "report-conflicts.json"
 PAGES = (1, 2)
 
+# TMDB 가 잠깐 끊겼을 때 다시 시도하기까지의 대기(초). 첫 목록 조회가 한 번 실패하면 그
+# 회차의 피드가 통째로 안 만들어진다 (2026-12-26 에 시작 1초 만에 죽었다).
+GET_RETRY_WAITS = (2, 5, 15)
+
 TOKEN = os.environ.get("TMDB_READ_TOKEN", "").strip()
 if not TOKEN:
     sys.exit("TMDB_READ_TOKEN 환경변수가 필요합니다. (docstring 참고)")
@@ -61,8 +68,21 @@ def get(path, **params):
     req = urllib.request.Request(
         url, headers={"Authorization": f"Bearer {TOKEN}", "accept": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)
+    for wait in (*GET_RETRY_WAITS, None):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            # 4xx 는 다시 물어도 같은 답이다 (429 만 잠깐 기다리면 풀린다).
+            if wait is None or (e.code < 500 and e.code != 429):
+                raise
+            err = e
+        except (OSError, http.client.HTTPException, ValueError) as e:  # 연결 끊김·시간 초과·잘린 응답
+            if wait is None:
+                raise
+            err = e
+        print(f"  TMDB 재시도 {wait}초 뒤 ({path}): {type(err).__name__}: {err}")
+        time.sleep(wait)
 
 
 def kr_release_date(detail):
