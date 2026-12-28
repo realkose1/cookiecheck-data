@@ -113,6 +113,12 @@ def entry_of(post):
         "u": post["link"],
     }
 
+    # 글에 걸린 IMDb 링크. 제목 표기가 달라도(Léon ↔ The Professional) 같은 작품인지 알 수 있다.
+    # 여럿이면 다른 작품 이야기가 섞인 글이라 어느 것이 주인인지 모른다.
+    imdb = set(re.findall(r"tt\d{7,8}", (post.get("content") or {}).get("rendered") or ""))
+    if len(imdb) == 1:
+        entry["i"] = imdb.pop()
+
     # 쿠키 설명. 본문의 스포일러 블록에 들어 있고, '있음' 글은 사실상 전부 갖고
     # 있다. 담아두면 검색으로 찾은 옛 영화도 "있다"에서 그치지 않는다.
     # 영어 원문이라 화면에 내보내기 전에 번역이 필요하다. 색인을 번역하는 도구는

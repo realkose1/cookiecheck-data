@@ -14,13 +14,14 @@
   data/search-extra.json      옛 영화 손 판정
   data.overrides.json         상영작 손 판정 (status 가 yes/no 로 적힌 것만)
   data/verdicts-auto.json     자동 조사 (research.py. 없을 수 있다)
+  data/imdb-tmdb.json         aftercredits 글의 IMDb 번호 → TMDB 작품 (이 도구가 채운다)
   data/tmdb-names.json        id 판정과 제목 판정을 맞춰 볼 때 쓰는 TMDB 제목 (이 도구가 채운다)
   TMDB                        TMDB_READ_TOKEN 이 있을 때만 (아래 tmdb_ids)
 
 출력: data/search-index.json
   { "version": 1, "generatedAt": ISO8601(+09:00),
     "titles": { "<정규화제목>|<연도>": E },   # ac + ms
-    "ids":    { "<TMDB id>": E } }            # 손 판정 > 나무위키 > 자동 조사 > TMDB 로 맞춘 것
+    "ids":    { "<TMDB id>": E } }            # 손 판정 > 나무위키 > 자동 조사 > IMDb 번호 > TMDB 로 맞춘 것
   E = { "s": yes|no, "d","a": 0|1, "t"?: 한국어 설명, "src": 출처 이름, "u"?: 근거 URL }
 
 내용이 이전과 같으면 파일을 건드리지 않는다 — 데이터 저장소는 바뀐 파일이 있을 때만 커밋한다.
@@ -53,6 +54,7 @@ from sources import _ENTITY_TOKENS, POS_AFTER, POS_DURING, normalize_title  # no
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "search-index.json"
 NAMES_PATH = ROOT / "data" / "tmdb-names.json"
+IMDB_PATH = ROOT / "data" / "imdb-tmdb.json"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 VERSION = 1
@@ -205,7 +207,7 @@ def override_ids(overrides):
 
 def extra_ids(extra):
     return {
-        key: entry(v["s"], v.get("d"), v.get("a"), research.site_label(v.get("u") or ""), v.get("u"), v.get("t"))
+        key: entry(v["s"], v.get("d"), v.get("a"), v.get("src") or research.site_label(v.get("u") or ""), v.get("u"), v.get("t"))
         for key, v in extra.items()
         if key.isdigit() and isinstance(v, dict) and v.get("s") in ("yes", "no")
     }
@@ -367,6 +369,66 @@ def cross_check(ids, names, titles, ms_index, previous):
 
 
 # ---------------------------------------------------------------------------
+# ids — IMDb 번호로 맞춘 것
+# ---------------------------------------------------------------------------
+#
+# aftercredits 글에는 IMDb 링크가 있다. 제목이 달라도(Léon ↔ The Professional, Philosopher's ↔
+# Sorcerer's Stone) 번호는 같으므로 가장 확실한 짝이다. 번호 → TMDB 작품은 변하지 않아
+# data/imdb-tmdb.json 에 남겨 두고 새 글만 물어본다.
+#   { "tt0110413": [TMDB id, 연도, 로마자 원제 또는 ""] }   짝이 없으면 []
+
+FIND_PER_RUN = 100
+
+
+def imdb_keys(ac_entries, titles):
+    """{IMDb 번호: titles 키}. 한 번호가 두 글에 걸리면 판정이 같을 때만 쓴다."""
+    out, bad = {}, set()
+    for key, e in ac_entries.items():
+        key, i = clean_key(key), e.get("i")
+        if not i or titles.get(key, {}).get("u") != entry("no", 0, 0, SRC_AC, e.get("u")).get("u"):
+            continue
+        if i in out and titles[out[i]]["s"] != titles[key]["s"]:
+            bad.add(i)
+        out.setdefault(i, key)
+    return {i: k for i, k in out.items() if i not in bad}
+
+
+def fetch_imdb(table, wanted, get):
+    def one(i):
+        try:
+            res = get(f"/find/{i}", external_source="imdb_id")
+        except Exception as e:
+            print(f"  IMDb 번호 조회 실패 ({i}): {type(e).__name__}")
+            return None
+        if res is None:
+            return None
+        found = res.get("movie_results") or []
+        if len(found) != 1:
+            return i, []
+        m = found[0]
+        orig = m.get("original_title") or ""
+        return i, [m["id"], year_of(m) or 0, orig if is_latin(orig) else ""]
+
+    # 새 글이 먼저 오도록 번호가 큰 쪽부터
+    todo = sorted((i for i in wanted if i not in table), reverse=True)[:FIND_PER_RUN]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        table.update(x for x in pool.map(one, todo) if x)
+
+
+def imdb_ids(keys, table, titles, known):
+    """앱이 제목으로는 못 찾거나 다른 판정을 집는 작품만 id 로 싣는다."""
+    out = {}
+    for i, key in keys.items():
+        if not table.get(i) or key not in titles:
+            continue
+        mid, year, orig = table[i]
+        hit = app_lookup(titles, [orig], year)
+        if str(mid) not in known and (not hit or titles[hit]["s"] != titles[key]["s"]):
+            out[str(mid)] = dict(titles[key])
+    return out
+
+
+# ---------------------------------------------------------------------------
 # ids — TMDB 로 맞춘 것
 # ---------------------------------------------------------------------------
 #
@@ -424,7 +486,7 @@ def match_title(s):
 def app_lookup(titles, names, year):
     """앱의 찾기 규칙 중 titles 쪽 (contract: 제목 차례로, 연도 [y, y-1, y+1, ""] 차례로)."""
     for name in names:
-        n = normalize_title(name)
+        n = match_title(name)  # '님포매니악: 볼륨 1' 은 정규화하면 '1' 만 남는다. 앱도 이런 제목은 찾지 않는다.
         if not n:
             continue
         for y in ([year, year - 1, year + 1, ""] if year else [""]):
@@ -678,7 +740,8 @@ def main(argv=None):
     previous = load(OUT_PATH, required=False)
     ms_index = load(data / "ms-index.json")
     extra = load(data / "search-extra.json")
-    titles, stats = merge_titles(load(data / "ac-index.json"), ms_index, extra)
+    ac_index = load(data / "ac-index.json")
+    titles, stats = merge_titles(ac_index, ms_index, extra)
     if len(titles) < MIN_TITLES:
         print(f"titles 가 {len(titles)}편뿐입니다(최소 {MIN_TITLES}). 입력이 깨진 것으로 보고 쓰지 않습니다.")
         return 1
@@ -693,7 +756,13 @@ def main(argv=None):
         import fetch_movies  # 토큰이 없으면 import 만으로 끝나 버리므로 여기서 부른다
         get = Budget(fetch_movies.get)
 
+    imdb, keys = load(IMDB_PATH, required=False), imdb_keys(ac_index["entries"], titles)
+    if get:
+        fetch_imdb(imdb, keys, get)
+        write_if_changed(IMDB_PATH, dump(imdb))
+
     names = load(NAMES_PATH, required=False)
+    by_number = {str(imdb[i][0]): key for i, key in keys.items() if imdb.get(i)}
     if get:
         try:
             fetch_names(names, ids, get)
@@ -701,6 +770,9 @@ def main(argv=None):
             todo = {int(k): as_movie(k, names[k]) for k in ids if k in names and names[k].get("key") not in titles}
             for mid, key in match_movies(todo, todo, titles, get)[0].items():
                 names[str(mid)]["key"] = key
+            for k in ids:
+                if k in names and k in by_number:
+                    names[k]["key"] = by_number[k]
             write_if_changed(NAMES_PATH, dump(names))
         except Exception as e:
             print(f"  TMDB 제목 대조 실패 ({type(e).__name__}: {e}) — 확인해 둔 것만 씁니다")
@@ -708,6 +780,8 @@ def main(argv=None):
     for key in drop:
         del titles[key]
     ids.update(hand)
+    numbered = imdb_ids(keys, imdb, titles, set(ids) | held)
+    ids.update(numbered)
     known, base = set(ids) | held, len(ids)
 
     report = {}
@@ -737,7 +811,7 @@ def main(argv=None):
 
     yes = sum(1 for e in titles.values() if e["s"] == "yes")
     print(f"완료 — titles {len(titles)}편 (있음 {yes} · 없음 {len(titles) - yes}), ids {len(ids)}편"
-          f" (손 판정·나무위키·자동 조사 {base} · TMDB {len(ids) - base})" + (" · 이전과 같음" if same else ""))
+          f" (손 판정·나무위키·자동 조사 {base - len(numbered)} · IMDb 번호 {len(numbered)} · TMDB {len(ids) - base})" + (" · 이전과 같음" if same else ""))
     print(f"  id 판정 중 제목 판정과 어긋나거나 다른 작품 이야기라 뺀 것 {len(clashes)}편 (그중 미확인으로 둔 것 {sum(c['shown'] == '미확인' for c in clashes)}편)")
     print(f"  뺀 mediastinger — 크레딧 중간에 무언가 있는 '없음' {stats['ms_no_during']}편 · aftercredits 와 엇갈림 {stats['ms_vs_ac']}편")
     return 0
