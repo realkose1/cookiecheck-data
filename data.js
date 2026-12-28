@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4677799,
+    "audience": 4677801,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1225060,
+    "audience": 1225063,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -260,22 +260,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
   },
   {
-    "id": "tmdb-1552053",
-    "tmdbId": 1552053,
-    "title": "밤을 기다리는 사람들",
-    "meta": "SF · 드라마",
-    "meta2": "61분",
-    "posterPath": "/dZOWZKj8HjXgVSelDXfhXYTv4U0.jpg",
-    "releaseDate": "2026-12-16",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "the-further-mis-adventures-of-cl",
     "tmdbId": 1457866,
     "title": "클리프 부스의 더 뻔뻔한 모험",
@@ -397,6 +381,29 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
+  },
+  {
+    "id": "behemoth",
+    "tmdbId": 1452168,
+    "title": "베헤모스!",
+    "meta": "음악 · 드라마",
+    "meta2": "127분",
+    "posterPath": "/2PNzqkepAbSOmFYidPpkCWLvWL8.jpg",
+    "releaseDate": "2026-12-02",
+    "audience": null,
+    "boRank": null,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "크레딧 중간",
+        "len": "",
+        "desc": "크레딧이 올라가는 동안 흐르는 곡은 알렉스의 할아버지가 연주하던 도중 세상을 떠났다고 알려진 바로 그 곡입니다. 곡이 끝날 무렵에는 누군가 쓰러지면서 물건들을 넘어뜨리는 소리가 들리고, 이어서 놀란 오케스트라 단원들의 반응이 들립니다."
+      }
+    ],
+    "tip": "",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   }
 ];
 
@@ -453,10 +460,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1552053": {
-    "up": 0,
-    "down": 0
-  },
   "the-further-mis-adventures-of-cl": {
     "up": 0,
     "down": 0
@@ -482,6 +485,10 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "nuremberg": {
+    "up": 0,
+    "down": 0
+  },
+  "behemoth": {
     "up": 0,
     "down": 0
   }
