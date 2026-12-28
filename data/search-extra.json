@@ -1,0 +1,478 @@
+{
+  "_README": "색인에 없거나 앱에서 잘못 잡히는 옛 영화의 쿠키 판정을 손으로 적는 곳. 키는 TMDB id. s=yes|no, d=크레딧 중간, a=크레딧 종료 후, t=설명(한국어), u=근거 페이지. note 는 근거 요약(발행하지 않음). 상영작은 data.overrides.json 을 쓴다. tools/build_search_index.py 가 읽는다. _titles 는 mediastinger 글을 읽고 고친 것(키는 titles 의 키, null 은 빼기): 그 사이트의 '있음'에는 소리·추모 문구뿐인 작품이 섞여 있다. _games 는 mediastinger 에 섞인 게임 글 — 같은 이름의 영화에 붙지 않게 뺀다.",
+  "155": {
+    "title": "다크 나이트",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/the-dark-knight-2008-extra-dedications-during-the-credits/",
+    "note": "During the Credits There are no extra scenes during the credits of The Dark Knight ; however, both Heath Ledger and Conway Wickliffe (a special-effects technician who was killed while performing a car stunt for the movie) have their names honored during the credits. After the Credits There are no ex"
+  },
+  "862": {
+    "title": "토이 스토리",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/toy-story-1995-extras-during-the-credits/",
+    "note": "During the Credits Simple drawings of things from the movie are shown scrolling down during the credits of Toy Story . After the Credits There are no extras after the credits of Toy Story . "
+  },
+  "122": {
+    "title": "반지의 제왕: 왕의 귀환",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/lord-of-the-rings-the-return-of-the-king-2003-extras-during-the-credits/",
+    "note": "During the Credits Throughout the credits features concept art and various drawings of Middle-earth including sketches of all the cast members when their names are shown individually. That was made as a suggestion by Ian McKellan when Alan Lee took a production still of each actor and presented them"
+  },
+  "424": {
+    "title": "쉰들러 리스트",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/schindlers-list-1993-extras-during-the-credits/",
+    "note": "During the Credits The scenes of the road made of gravestones continues during the credits of Schindler’s List . After the Credits There are no extras after the credits of Schindler’s List . "
+  },
+  "1271": {
+    "title": "300",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/300-2006-extra-animations-during-the-credits/",
+    "note": "During the Credits There are gory animated scenes of characters from the movie shown during the credits of 300 . After the Credits There are no extras after the credits of 300 . "
+  },
+  "103": {
+    "title": "택시 드라이버",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/taxi-driver-1976-extras-during-the-credits/",
+    "note": "During the Credits Video of the city streets show during the credits of Taxi Driver . After the Credits There are no extras after the credits of Taxi Driver . "
+  },
+  "4232": {
+    "title": "스크림",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/scream-1996-extras-during-the-credits/",
+    "note": "During the Credits Each character is shown along with their actor’s credit during the first part of the credits of Scream . After the Credits There are no extras after the credits of Scream . "
+  },
+  "427641": {
+    "title": "램페이지",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://mediastinger.com/rampage-2018-after-the-credits/",
+    "note": "During the Credits There is some pixel art-style animations of the characters shown at the very start of the credits of Rampage . After the Credits There is no stinger after the credits of Rampage . Special thanks to Dan Jones , Eman , midnightz , Jordon Betz , Alex Linou , John Mancuso , James Kit "
+  },
+  "2062": {
+    "title": "라따뚜이",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "크레딧이 흐르는 동안 주방과 하수구를 돌아다니는 쥐들의 그림이 이어지고, 맨 끝에는 픽사 로고 위에서 치즈를 먹던 쥐가 떨어져 절뚝이며 사라집니다.",
+    "u": "https://mediastinger.com/ratatouille-2007-extras-during-the-credits/",
+    "note": "During the Credits Rats are shown doing different things in the kitchen during the first part of the credits of Ratatouille . Sewers scroll down the screen during the second part. At the very end, there is a rat sitting on the Pixar logo eating cheese, who falls off and limps away. After the Credits"
+  },
+  "310": {
+    "title": "브루스 올마이티",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "크레딧이 올라가는 동안 배우들의 NG 장면이 나옵니다.",
+    "u": "https://mediastinger.com/bruce-almighty-2003-extra-scenes-during-the-credits/",
+    "note": "During the Credits There are many bloopers of the cast shown during the credits of Bruce Almighty , but no other extras during the credits. After the Credits There are no extras after the credits of Bruce Almighty . "
+  },
+  "423": {
+    "title": "피아니스트",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "크레딧이 올라가는 동안 마지막 장면의 쇼팽 연주가 계속 이어집니다.",
+    "u": "https://mediastinger.com/the-pianist-2002-final-scene-during-the-credits/",
+    "note": "During the Credits The credits of The Pianist roll over an extension of the final scene, a performance of Grande Polonaise Brillante by Chopin. After the Credits There are no extras after the credits of The Pianist . "
+  },
+  "598": {
+    "title": "시티 오브 갓",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "크레딧이 시작되고 30초쯤 뒤, 녹아웃 네드의 실제 뉴스 인터뷰 영상이 나옵니다.",
+    "u": "https://mediastinger.com/city-of-god-2003-extra-during-the-credits/",
+    "note": "During the Credits About half a minute into the credits of City of God , the actual news interview of Knockout Ned is shown. There is nothing else during or after the rest of the credits. After the Credits There are no extras after the credits of City of God . "
+  },
+  "766507": {
+    "title": "프레이",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "영화를 되짚는 그림이 나오고, 마지막에 코만치 마을 위로 프레데터의 우주선이 나타납니다.",
+    "u": "https://mediastinger.com/prey-2022-after-the-credits/",
+    "note": "During the Credits There’s extra imagery shown during the credits of Prey . Spoiler There’s a bit of credits with a recap of the film and at the end the Predator ship is shown above the Comanche camp. After the Credits There is no stinger after the credits of Prey . Special thanks to Jennifer and Ta"
+  },
+  "899112": {
+    "title": "바이올런트 나잇",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "크레딧이 시작될 때 추가 장면이 하나 나옵니다.",
+    "u": "https://mediastinger.com/violent-night-2022-after-the-credits/",
+    "note": "During the Credits There is an extra scene at the start of the credits of Violent Night . After the Credits There is no stinger after the credits of Violent Night . Special thanks to Mario64a , Emily , and T. Rob Brown for the stinger submissions! "
+  },
+  "1241982": {
+    "title": "모아나 2",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "마탕이 앞에서 날로가 아직 끝나지 않았다고 벼르고, 타마토아가 나타나 자기도 모아나에게 당했다고 말합니다.",
+    "u": "https://mediastinger.com/moana-2-2024-after-the-credits/",
+    "note": "There is an extra scene during the credits of Moana 2. There is no stinger after the credits of Moana 2."
+  },
+  "671": {
+    "title": "해리 포터와 마법사의 돌",
+    "s": "no",
+    "d": 0,
+    "a": 0,
+    "u": "https://aftercredits.com/2011/08/harry-potter-and-the-sorcerers-stone-2001/",
+    "note": "aftercredits 는 미국 제목(Sorcerer's Stone)으로 실어 원제와 맞지 않는다."
+  },
+  "301351": {
+    "title": "위 아 유어 프렌즈",
+    "s": "yes",
+    "d": 1,
+    "a": 0,
+    "t": "편집된 장면들이 지나간 뒤, 콜이 부동산 일로 모은 돈을 넣은 신발 상자를 로메로 부인의 집 앞에 두고 갑니다.",
+    "u": "https://mediastinger.com/we-are-your-friends-2015-after-the-credits/",
+    "note": "For the first minute of credits there are video only clips of cut footage. It is followed by an extra scene."
+  },
+  "_titles": {
+    "alice through the looking glass|2016": null,
+    "ant man and the wasp|2018": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "art of the steal|2014": {
+      "s": "yes",
+      "d": 1,
+      "a": 0
+    },
+    "black panther|2018": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "boy kills world|2024": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "bride of chucky|1998": {
+      "s": "no"
+    },
+    "cape fear|1991": {
+      "s": "no"
+    },
+    "casino royale|2006": {
+      "s": "no"
+    },
+    "children of men|2006": {
+      "s": "no"
+    },
+    "epic elvis presley in concert|2026": {
+      "s": "yes",
+      "d": 1,
+      "a": 0
+    },
+    "futurama the beast with a billion backs|2008": {
+      "s": "no"
+    },
+    "green inferno|2015": {
+      "s": "yes",
+      "d": 1,
+      "a": 0
+    },
+    "harold and kumar escape from guantanamo bay|2008": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "hoppers|2026": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "hostel|2005": {
+      "s": "no"
+    },
+    "jack|1996": {
+      "s": "no"
+    },
+    "jay and silent bob strike back|2001": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "jay silent bob reboot|2019": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "jeepers creepers 3|2017": null,
+    "milk|2008": null,
+    "mortal kombat|1995": {
+      "s": "no"
+    },
+    "paddington in peru|2025": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "ralph breaks the internet|2018": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "reno 911 miami|2007": {
+      "s": "yes",
+      "d": 1,
+      "a": 0
+    },
+    "resident evil the final chapter|2017": {
+      "s": "no"
+    },
+    "rocky iii|1982": {
+      "s": "no"
+    },
+    "rocky ii|1979": {
+      "s": "no"
+    },
+    "rocky iv|1985": {
+      "s": "no"
+    },
+    "rocky v|1990": {
+      "s": "no"
+    },
+    "scary movie|2000": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "seed of chucky|2004": {
+      "s": "no"
+    },
+    "spongebob squarepants movie|2004": {
+      "s": "yes",
+      "d": 1,
+      "a": 1
+    },
+    "we are marshall|2006": null,
+    "wonder park|2018": {
+      "s": "yes",
+      "d": 1,
+      "a": 0
+    }
+  },
+  "_games": [
+    "007 blood stone|2010",
+    "alien isolation|2014",
+    "aliens colonial marines|2013",
+    "assassin s creed brotherhood|2010",
+    "assassin s creed iii|2012",
+    "assassin s creed revelations|2011",
+    "attack on titan|2016",
+    "batman arkham asylum|2009",
+    "batman arkham city|2011",
+    "batman arkham knight|2015",
+    "batman arkham origins|2013",
+    "battlefield 1|2016",
+    "battlefield 3|2011",
+    "battlefield 4|2013",
+    "battlefield hardline|2015",
+    "binary domain|2012",
+    "biomutant|2021",
+    "bioshock infinite|2013",
+    "bioshock|2007",
+    "bloodborne|2015",
+    "borderlands 2|2012",
+    "borderlands 3|2019",
+    "borderlands the pre sequel|2014",
+    "brink|2011",
+    "bulletstorm|2011",
+    "bureau xcom declassified|2013",
+    "call of duty advanced warfare|2014",
+    "call of duty black ops ii|2012",
+    "call of duty black ops|2010",
+    "call of duty ghosts|2013",
+    "call of duty modern warfare 2|2009",
+    "call of duty modern warfare 3|2011",
+    "castlevania lords of shadow 2|2014",
+    "castlevania lords of shadow|2010",
+    "control|2019",
+    "crackdown 3|2019",
+    "crysis 3|2013",
+    "dark souls iii|2016",
+    "dark souls ii|2014",
+    "dark souls|2011",
+    "darkness ii|2012",
+    "darksiders ii|2012",
+    "days gone|2019",
+    "dead island riptide|2013",
+    "dead island|2011",
+    "dead rising 2 case zero|2010",
+    "dead rising 2|2010",
+    "dead rising 4|2016",
+    "dead rising|2006",
+    "dead space 2|2011",
+    "dead space 3|2013",
+    "dead space mobile|2011",
+    "dead space|2008",
+    "death stranding|2019",
+    "destiny 2|2017",
+    "deus ex human revolution|2011",
+    "diablo iii|2012",
+    "dishonored 2|2016",
+    "doom eternal|2019",
+    "dragon age inquisition|2014",
+    "driver san francisco|2011",
+    "duke nukem forever|2011",
+    "dying light|2015",
+    "elder scrolls v skyrim|2011",
+    "evil within 2|2017",
+    "evil within|2014",
+    "evolve|2015",
+    "f e a r 2 project origin|2009",
+    "f e a r 3|2011",
+    "f e a r first encounter assault recon|2005",
+    "far cry 3|2012",
+    "far cry 4|2014",
+    "far cry primal|",
+    "fast furious showdown|2013",
+    "final fantasy xv|2016",
+    "for honor|2017",
+    "fuse|2013",
+    "gears of war 2|2008",
+    "gears of war 4|2016",
+    "gears of war judgment|2013",
+    "god of war chains of olympus|2008",
+    "god of war iii|2010",
+    "god of war ii|2007",
+    "god of war|2005",
+    "god of war|2018",
+    "grand theft auto iv|2008",
+    "grand theft auto v|2013",
+    "halo 2|2004",
+    "halo 3 odst|2009",
+    "halo 3|2007",
+    "halo 4|2012",
+    "halo 5 guardians|2015",
+    "halo combat evolved anniversary|2011",
+    "halo reach|2010",
+    "halo wars 2|2017",
+    "hitman absolution|2012",
+    "homefront the revolution|2016",
+    "homefront|2011",
+    "horizon zero dawn|2017",
+    "infamous 2|2011",
+    "infamous second son|2014",
+    "infamous|2009",
+    "inversion|2012",
+    "journey|2012",
+    "jurassic park trespasser|1998",
+    "killzone 2|2009",
+    "killzone 3|2011",
+    "l a noire|2011",
+    "last of us remastered|2014",
+    "last of us|2013",
+    "legend of zelda breath of the wild|2017",
+    "legend of zelda skyward sword|2011",
+    "lego the hobbit|2014",
+    "lego the lord of the rings|2012",
+    "limbo|2010",
+    "lollipop chainsaw|2012",
+    "lost planet 2|2010",
+    "mario kart 8|2014",
+    "marvel vs capcom 3 fate of two worlds|2011",
+    "mass effect 2|2010",
+    "mass effect 3|2012",
+    "mass effect andromeda|2017",
+    "mass effect|2007",
+    "max payne 3|2012",
+    "medal of honor warfighter|2012",
+    "metal gear rising revengeance|2013",
+    "metal gear solid v ground zeroes|2014",
+    "middle earth shadow of mordor|2014",
+    "mortal kombat x|2015",
+    "mortal kombat|2011",
+    "murdered soul suspect|2014",
+    "need for speed most wanted|2012",
+    "neverdead|2012",
+    "new super mario bros wii|2009",
+    "ninja gaiden 3|2012",
+    "overwatch|2016",
+    "paper mario color splash|2016",
+    "playstation all stars battle royale|2012",
+    "portal 2|2011",
+    "portal|2007",
+    "prey|2017",
+    "prototype 2|2012",
+    "prototype|2009",
+    "quantum break|2016",
+    "quantum of solace vg|2008",
+    "rage|2011",
+    "ratchet clank all 4 one|2011",
+    "ratchet clank game|2016",
+    "recore|2016",
+    "red faction armageddon|2011",
+    "resident evil 6|2012",
+    "resident evil 7 biohazard|2017",
+    "resident evil operation raccoon city|2012",
+    "resident evil revelations|2013",
+    "resident evil village|2021",
+    "resistance 2|2008",
+    "resistance fall of man|2006",
+    "saints row iv|2013",
+    "shellshock 2 blood trails|2009",
+    "silent hill downpour|2012",
+    "singularity|2010",
+    "sleeping dogs|2012",
+    "socom 4 u s navy seals|2011",
+    "south park the fractured but whole|2017",
+    "south park the stick of truth|2014",
+    "spec ops the line|2012",
+    "ssx|2012",
+    "star trek video game|2013",
+    "star wars the old republic|2011",
+    "starcraft ii wings of liberty|2010",
+    "starhawk|2012",
+    "street fighter x tekken|2012",
+    "sunset overdrive|2014",
+    "super mario 3d world|2013",
+    "super mario galaxy 2|2010",
+    "swapper|2013",
+    "syndicate|2012",
+    "terminator salvation vg|2009",
+    "titanfall 2|2016",
+    "titanfall|2014",
+    "tom clancy s ghost recon future soldier|2012",
+    "tom clancy s ghost recon wildlands|2017",
+    "tom clancy s splinter cell blacklist|2013",
+    "transformers revenge of the fallen vg|2009",
+    "twisted metal|2012",
+    "uncharted 4 a thief s end|2016",
+    "uncharted drake s fortune|2007",
+    "until dawn|2015",
+    "walking dead a house divided|2014",
+    "walking dead all that remains|2013",
+    "walking dead amid the ruins|2014",
+    "walking dead in harm s way|2014",
+    "walking dead no going back|2014",
+    "walking dead|2012",
+    "wanted weapons of fate|2009",
+    "watch dogs 2|2016",
+    "watch dogs|2014",
+    "wildstar|2014",
+    "witcher 2 assassins of kings|2011",
+    "witcher 3 wild hunt|2015",
+    "wolfenstein the new order|2014"
+  ]
+}

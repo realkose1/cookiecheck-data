@@ -184,6 +184,14 @@ jobs:
           python3 tools/research.py --top-rank 10 --budget 3 2>&1 | tee -a /tmp/research.log
           cp ios/data/cookies.json cookies.json
 
+      # 앱의 옛 영화 검색이 읽는 목록(data/search-index.json). 위에서 갱신한 색인 세 벌과
+      # 손 판정·자동 조사를 합치므로 조사 단계 뒤에 둔다. 색인과 같은 이유로 하루 한 번이면
+      # 충분하다 — TMDB 도 900번쯤 부른다. 실패해도 어제 목록이 그대로 남으니 피드 발행을 막지 않는다.
+      - name: 검색 목록 만들기
+        if: github.event.schedule == '17 23 * * *' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python3 tools/build_search_index.py
+
       # 저녁 재확인 뒤에도 10위 안에 미확인이 남아 있으면 이슈로 알린다. 앱 첫 화면에
       # 보이는 구멍이라 사람이 data.overrides.json 으로 채울 수 있어야 한다. 이슈를 매번
       # 새로 열면 알림이 쌓이므로 열린 이슈에 댓글로 붙이고, 다 채워지면 닫는다.

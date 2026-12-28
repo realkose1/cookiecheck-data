@@ -14,7 +14,8 @@ robots.txt 가 Crawl-delay: 10 을 요구하므로 요청 사이를 그만큼 �
 카테고리 앞쪽 몇 페이지만 보는 증분으로 돈다 (새 글이 앞에 쌓이는 구조).
 
 출력: data/ms-index.json  (형식은 ac-index.json 과 동일)
-  { "syncedAt": ISO8601, "entries": { "<정규화제목>|<연도>": {"s","d","a","u"} } }
+  { "syncedAt": ISO8601, "entries": { "<정규화제목>|<연도>": {"s","d","a","u"} },
+    "during": { "<정규화제목>|<연도>": "extras"|"scene" } }   # 판정이 아니다 (DURING_CATEGORIES)
 
 사용법:
   python3 tools/sync_mediastinger.py            # 증분 (카테고리별 앞 3페이지)
@@ -59,6 +60,15 @@ CATEGORIES = {
     "post-credits-extra": ("yes", 0, 1),
 }
 
+# 크레딧 중간 분류. 위의 이유로 판정(entries)에는 섞지 않고 '여기에도 실려 있다'는 사실만 따로
+# 모은다. entries 의 '없음'은 '크레딧 뒤에 없다'는 뜻뿐이라, 모아나 2 처럼 중간에만 쿠키가 있는
+# 작품도 '없음'이다. tools/build_search_index.py 가 이 표를 보고 그런 '없음'을 검색 목록에서 뺀다.
+# 둘 다에 실린 작품은 scene 으로 적는다 — 뒤에 훑는 쪽이 이긴다.
+DURING_CATEGORIES = {
+    "extras-during-credits": "extras",
+    "scene-during-credits": "scene",
+}
+
 ITEM_RE = re.compile(r'class="title" ><a href="([^"]+)">([^<]+)</a>')
 PAGE_RE = re.compile(r"/page/(\d+)/")
 
@@ -74,10 +84,8 @@ def year_of(title):
     return m.group(0)[1:-1] if m else ""
 
 
-def crawl(slug, verdict, limit, entries):
-    """카테고리 목록을 페이지 단위로 훑는다. 새로 담은 편수를 돌려준다."""
-    status, during, after = verdict
-    added = 0
+def pages(slug, limit):
+    """카테고리 목록을 한 쪽씩 받아 [(키, 링크), ...] 로 넘긴다. 쪽 사이에는 DELAY 만큼 쉰다."""
     page, last = 1, None
     while True:
         url = f"{BASE}/{slug}/" if page == 1 else f"{BASE}/{slug}/page/{page}/"
@@ -91,8 +99,24 @@ def crawl(slug, verdict, limit, entries):
         items = ITEM_RE.findall(html)
         if not items:
             break
-        for link, raw in items:
-            key = f"{normalize_title(raw)}|{year_of(raw)}"
+        if last is None:
+            nums = [int(n) for n in PAGE_RE.findall(html)]
+            last = max(nums) if nums else 1
+        print(f"  {slug} {page}/{last if limit is None else min(last, limit)}")
+        yield [(f"{normalize_title(raw)}|{year_of(raw)}", link) for link, raw in items]
+
+        page += 1
+        if page > last or (limit is not None and page > limit):
+            break
+        time.sleep(DELAY)
+
+
+def crawl(slug, verdict, limit, entries):
+    """판정 카테고리를 훑어 entries 에 담는다. 새로 담은 편수를 돌려준다."""
+    status, during, after = verdict
+    added = 0
+    for items in pages(slug, limit):
+        for key, link in items:
             # 같은 영화가 여러 카테고리에 걸리면 '있음' 을 이긴 것으로 둔다 —
             # 중간/종료 후가 각각 다른 카테고리라 둘 다 달릴 수 있기 때문.
             old = entries.get(key)
@@ -102,17 +126,16 @@ def crawl(slug, verdict, limit, entries):
                 continue
             entries[key] = {"s": status, "d": during, "a": after, "u": link}
             added += 1
-
-        if last is None:
-            nums = [int(n) for n in PAGE_RE.findall(html)]
-            last = max(nums) if nums else 1
-        print(f"  {slug} {page}/{last if limit is None else min(last, limit)} · 누적 {added}편")
-
-        page += 1
-        if page > last or (limit is not None and page > limit):
-            break
-        time.sleep(DELAY)
+    print(f"  {slug} · {added}편")
     return added
+
+
+def crawl_during(slug, kind, limit, during):
+    """크레딧 중간 카테고리를 훑어 during 에 담는다. 한 번 scene 이면 extras 로 내리지 않는다."""
+    for items in pages(slug, limit):
+        for key, _ in items:
+            if during.get(key) != "scene":
+                during[key] = kind
 
 
 def main():
@@ -130,6 +153,10 @@ def main():
     for slug, verdict in CATEGORIES.items():
         total += crawl(slug, verdict, limit, index["entries"])
         time.sleep(DELAY)
+    during = index.setdefault("during", {})
+    for slug, kind in DURING_CATEGORIES.items():
+        crawl_during(slug, kind, limit, during)
+        time.sleep(DELAY)
 
     index["syncedAt"] = datetime.datetime.now().isoformat(timespec="seconds")
     INDEX_PATH.parent.mkdir(exist_ok=True)
@@ -137,7 +164,8 @@ def main():
 
     yes = sum(1 for e in index["entries"].values() if e["s"] == "yes")
     no = len(index["entries"]) - yes
-    print(f"완료 — 색인 {len(index['entries'])}편 (있음 {yes} · 없음 {no}) · 이번에 {total}편 → {INDEX_PATH}")
+    print(f"완료 — 색인 {len(index['entries'])}편 (있음 {yes} · 없음 {no}) · 이번에 {total}편"
+          f" · 크레딧 중간 분류 {len(during)}편 → {INDEX_PATH}")
 
 
 if __name__ == "__main__":
