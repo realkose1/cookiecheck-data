@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-28)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261227)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-29)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261228)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-28';
-const BOXOFFICE_DATE = "20261227";
+const DATA_UPDATED = '2026-12-29';
+const BOXOFFICE_DATE = "20261228";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4587767,
+    "audience": 4677795,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,8 +44,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3361067,
-    "boRank": 5,
+    "audience": 3363852,
+    "boRank": 7,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -67,8 +67,8 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1405071,
-    "boRank": 7,
+    "audience": 1407931,
+    "boRank": 6,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1177427,
+    "audience": 1225060,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 549806,
+    "audience": 557238,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -124,24 +124,8 @@ const MOVIES = [
     "meta2": "135분",
     "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
     "releaseDate": "2003-12-05",
-    "audience": 356161,
+    "audience": 358174,
     "boRank": 9,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "tmdb-1791250",
-    "tmdbId": 1791250,
-    "title": "아기상어 크리스마스 스페셜: 산타 선발 대회",
-    "meta": "애니메이션 · 가족",
-    "meta2": "51분",
-    "posterPath": "/v4ooi34gtZuFywI4O6hk41PfTKu.jpg",
-    "releaseDate": "2026-12-05",
-    "audience": 99253,
-    "boRank": 10,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -156,8 +140,8 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 97127,
-    "boRank": 6,
+    "audience": 100343,
+    "boRank": 5,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -173,7 +157,7 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 81582,
+    "audience": 86476,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -194,19 +178,52 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
-    "id": "tmdb-1803870",
-    "tmdbId": 1803870,
-    "title": "뽀로로 극장판 하늘도시 대모험",
-    "meta": "애니메이션 · 가족 · 모험",
-    "meta2": "79분",
-    "posterPath": "/qoUCQHTo1QRU5JfKs2T9EdLQpJz.jpg",
-    "releaseDate": "2027-01-01",
-    "audience": 14564,
+    "id": "tmdb-1294380",
+    "tmdbId": 1294380,
+    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+    "meta": "드라마 · 로맨스",
+    "meta2": "107분",
+    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 14321,
     "boRank": 8,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "언론 보도 (톱스타뉴스) · 시사회 관객 후기",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
+  },
+  {
+    "id": "tmdb-750334",
+    "tmdbId": 750334,
+    "title": "정가네",
+    "meta": "드라마",
+    "meta2": "111분",
+    "posterPath": "/mLRpzoFih55V3UZNWTmp6qC6yE1.jpg",
+    "releaseDate": "2027-01-13",
+    "audience": 1478,
+    "boRank": 10,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
-    "tip": "아직 개봉 전입니다(1월 1일 개봉). 확인되는 대로 알려 드립니다.",
+    "tip": "아직 개봉 전입니다(1월 13일 개봉). 확인되는 대로 알려 드립니다.",
+    "source": ""
+  },
+  {
+    "id": "bts-world-tour-arirang-in-jakart",
+    "tmdbId": 1820088,
+    "title": "BTS WORLD TOUR [ARIRANG] in Jakarta",
+    "meta": "음악",
+    "meta2": "180분",
+    "posterPath": "/gEMCs6RPDJFSAFkc9JXxhaL0AGV.jpg",
+    "releaseDate": "2026-12-29",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
   },
   {
@@ -380,29 +397,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
-  },
-  {
-    "id": "behemoth",
-    "tmdbId": 1452168,
-    "title": "베헤모스!",
-    "meta": "음악 · 드라마",
-    "meta2": "127분",
-    "posterPath": "/2PNzqkepAbSOmFYidPpkCWLvWL8.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "pos": "크레딧 중간",
-        "len": "",
-        "desc": "크레딧이 올라가는 동안 흐르는 곡은 알렉스의 할아버지가 연주하던 도중 세상을 떠났다고 알려진 바로 그 곡입니다. 곡이 끝날 무렵에는 누군가 쓰러지면서 물건들을 넘어뜨리는 소리가 들리고, 이어서 놀란 오케스트라 단원들의 반응이 들립니다."
-      }
-    ],
-    "tip": "",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   }
 ];
 
@@ -431,10 +425,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1791250": {
-    "up": 0,
-    "down": 0
-  },
   "you-can-see-everything": {
     "up": 0,
     "down": 0
@@ -443,7 +433,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1803870": {
+  "tmdb-1294380": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-750334": {
+    "up": 0,
+    "down": 0
+  },
+  "bts-world-tour-arirang-in-jakart": {
     "up": 0,
     "down": 0
   },
@@ -484,10 +482,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "nuremberg": {
-    "up": 0,
-    "down": 0
-  },
-  "behemoth": {
     "up": 0,
     "down": 0
   }
