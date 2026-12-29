@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-29)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261228)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-30)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261229)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-29';
-const BOXOFFICE_DATE = "20261228";
+const DATA_UPDATED = '2026-12-30';
+const BOXOFFICE_DATE = "20261229";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4677805,
+    "audience": 4766724,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,8 +44,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3363852,
-    "boRank": 7,
+    "audience": 3367348,
+    "boRank": 6,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -67,8 +67,8 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1407909,
-    "boRank": 6,
+    "audience": 1411000,
+    "boRank": 7,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1225061,
+    "audience": 1273146,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 557238,
+    "audience": 566467,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -124,7 +124,7 @@ const MOVIES = [
     "meta2": "135분",
     "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
     "releaseDate": "2003-12-05",
-    "audience": 358171,
+    "audience": 360443,
     "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
@@ -140,7 +140,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 100342,
+    "audience": 104042,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
@@ -157,7 +157,7 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 86587,
+    "audience": 92213,
     "boRank": 4,
     "status": "yes",
     "creditsLen": null,
@@ -178,6 +178,61 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
+    "id": "fatherland",
+    "tmdbId": 1437696,
+    "title": "파더랜드",
+    "meta": "드라마 · 역사",
+    "meta2": "82분",
+    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
+    "releaseDate": "2026-12-23",
+    "audience": 17078,
+    "boRank": 8,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "wildwood",
+    "tmdbId": 791523,
+    "title": "와일드우드",
+    "meta": "애니메이션 · 판타지 · 모험",
+    "meta2": "131분",
+    "posterPath": "/31ZIoqUppTo6k0TVCxTJ5k701LU.jpg",
+    "releaseDate": "2027-01-06",
+    "audience": 4649,
+    "boRank": 10,
+    "status": "yes",
+    "creditsLen": null,
+    "cookies": [
+      {
+        "pos": "크레딧 중간",
+        "len": "",
+        "desc": "영화의 마지막 프레임을 제작하는 비하인드 영상이 나옵니다."
+      }
+    ],
+    "tip": "",
+    "source": "aftercredits.com",
+    "sourceUrl": "https://aftercredits.com/2026/10/wildwood-2026/"
+  },
+  {
+    "id": "tmdb-15916",
+    "tmdbId": 15916,
+    "title": "천사의 알",
+    "meta": "애니메이션 · 판타지 · 미스터리",
+    "meta2": "72분",
+    "posterPath": "/ri1r3kXeB8th5TyeNL6rEfg9iiW.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "tmdb-1294380",
     "tmdbId": 1294380,
     "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
@@ -185,8 +240,8 @@ const MOVIES = [
     "meta2": "107분",
     "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 14321,
-    "boRank": 8,
+    "audience": null,
+    "boRank": null,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -195,19 +250,35 @@ const MOVIES = [
     "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
   },
   {
-    "id": "tmdb-750334",
-    "tmdbId": 750334,
-    "title": "정가네",
-    "meta": "드라마",
-    "meta2": "111분",
-    "posterPath": "/mLRpzoFih55V3UZNWTmp6qC6yE1.jpg",
-    "releaseDate": "2027-01-13",
-    "audience": 1478,
-    "boRank": 10,
+    "id": "mysteriepakken",
+    "tmdbId": 1561848,
+    "title": "미스터리 택배",
+    "meta": "다큐멘터리 · 모험 · 가족",
+    "meta2": "76분",
+    "posterPath": "/58jFoLdYBxRcAAaJZAD9oUudAYA.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": null,
+    "boRank": null,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
-    "tip": "아직 개봉 전입니다(1월 13일 개봉). 확인되는 대로 알려 드립니다.",
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "electric-dreams",
+    "tmdbId": 19596,
+    "title": "로맨틱 컴퓨터",
+    "meta": "로맨스 · SF · 코미디",
+    "meta2": "96분",
+    "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
   },
   {
@@ -218,22 +289,6 @@ const MOVIES = [
     "meta2": "180분",
     "posterPath": "/gEMCs6RPDJFSAFkc9JXxhaL0AGV.jpg",
     "releaseDate": "2026-12-29",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "fatherland",
-    "tmdbId": 1437696,
-    "title": "파더랜드",
-    "meta": "드라마 · 역사",
-    "meta2": "82분",
-    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
-    "releaseDate": "2026-12-23",
     "audience": null,
     "boRank": null,
     "status": "unknown",
@@ -347,63 +402,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "postcredits.mov · topstarnews.net (자동 조사)",
     "sourceUrl": "https://postcredits.mov/film/ray-gunn-2026/"
-  },
-  {
-    "id": "the-invite",
-    "tmdbId": 950028,
-    "title": "완벽한 초대",
-    "meta": "코미디 · 드라마 · 로맨스",
-    "meta2": "108분",
-    "posterPath": "/ijAmyoALwXsz4Rbd5YIK5hM6ROn.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/07/invite-the-2026/"
-  },
-  {
-    "id": "nuremberg",
-    "tmdbId": 1214931,
-    "title": "뉘른베르크",
-    "meta": "역사 · 드라마",
-    "meta2": "149분",
-    "posterPath": "/4XrWoXmU0uiZyFugItApkHh4htD.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2025/11/nuremberg-2025/"
-  },
-  {
-    "id": "behemoth",
-    "tmdbId": 1452168,
-    "title": "베헤모스!",
-    "meta": "음악 · 드라마",
-    "meta2": "127분",
-    "posterPath": "/2PNzqkepAbSOmFYidPpkCWLvWL8.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "yes",
-    "creditsLen": null,
-    "cookies": [
-      {
-        "pos": "크레딧 중간",
-        "len": "",
-        "desc": "크레딧이 올라가는 동안 흐르는 곡은 알렉스의 할아버지가 연주하던 도중 세상을 떠났다고 알려진 바로 그 곡입니다. 곡이 끝날 무렵에는 누군가 쓰러지면서 물건들을 넘어뜨리는 소리가 들리고, 이어서 놀란 오케스트라 단원들의 반응이 들립니다."
-      }
-    ],
-    "tip": "",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/12/behemoth-2026/"
   }
 ];
 
@@ -440,19 +438,31 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "fatherland": {
+    "up": 0,
+    "down": 0
+  },
+  "wildwood": {
+    "up": 0,
+    "down": 0
+  },
+  "tmdb-15916": {
+    "up": 0,
+    "down": 0
+  },
   "tmdb-1294380": {
     "up": 0,
     "down": 0
   },
-  "tmdb-750334": {
+  "mysteriepakken": {
+    "up": 0,
+    "down": 0
+  },
+  "electric-dreams": {
     "up": 0,
     "down": 0
   },
   "bts-world-tour-arirang-in-jakart": {
-    "up": 0,
-    "down": 0
-  },
-  "fatherland": {
     "up": 0,
     "down": 0
   },
@@ -477,18 +487,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "ray-gunn": {
-    "up": 0,
-    "down": 0
-  },
-  "the-invite": {
-    "up": 0,
-    "down": 0
-  },
-  "nuremberg": {
-    "up": 0,
-    "down": 0
-  },
-  "behemoth": {
     "up": 0,
     "down": 0
   }
