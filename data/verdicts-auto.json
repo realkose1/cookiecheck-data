@@ -286,9 +286,9 @@
   "status": "unknown"
  },
  "1437696": {
-  "attempts": 2,
-  "checkedAt": "2026-12-24",
-  "reason": "Spoiler Town(https://spoilertown.com/fatherland-2026/) 한 곳에서만 크레딧 중간·종료 후 장면이 모두 없다는 문장을 확인했고, '없음' 판정에 필요한 두 번째 독립 출처나 aftercredits.com·mediastinger.com 근거는 찾지 못함",
+  "attempts": 3,
+  "checkedAt": "2026-12-30",
+  "reason": "'no' 로 답했으나 근거 부족 — '없음' 근거가 1곳뿐 (spoilertown.com) — aftercredits/mediastinger 가 아니면 2곳 필요",
   "status": "unknown"
  },
  "1443": {
@@ -709,9 +709,9 @@
   "status": "unknown"
  },
  "508": {
-  "attempts": 4,
-  "checkedAt": "2026-12-27",
-  "reason": "일부 페이지와 기사에 '크레딧 이후 장면 없음'이라는 취지의 문장은 있으나 추정 표현이거나 크레딧 중간까지 분명히 다루지 않음. 한 팬 위키 목록은 크레딧 사이에 공항 재회 장면이 나온다고 적었지만 페이지를 직접 열어 확인하지 못했고, aftercredits·mediastinger의 해당 작품 판정도 찾지 못해 확정하지 않음.",
+  "attempts": 5,
+  "checkedAt": "2026-12-30",
+  "reason": "'no' 로 답했으나 근거 부족 — 검증을 통과한 출처가 없음",
   "status": "unknown"
  },
  "75571": {
