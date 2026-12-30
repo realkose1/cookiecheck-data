@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4766767,
+    "audience": 4766782,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "89분",
     "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
     "releaseDate": "2026-11-18",
-    "audience": 1411001,
+    "audience": 1411008,
     "boRank": 7,
     "status": "no",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1273132,
+    "audience": 1273136,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,7 +101,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 566467,
+    "audience": 566468,
     "boRank": 3,
     "status": "yes",
     "creditsLen": null,
@@ -124,7 +124,7 @@ const MOVIES = [
     "meta2": "135분",
     "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
     "releaseDate": "2003-12-05",
-    "audience": 360448,
+    "audience": 360449,
     "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
@@ -140,7 +140,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 104045,
+    "audience": 104048,
     "boRank": 5,
     "status": "no",
     "creditsLen": null,
@@ -282,6 +282,22 @@ const MOVIES = [
     "source": ""
   },
   {
+    "id": "tmdb-1691865",
+    "tmdbId": 1691865,
+    "title": "신병 더 무비: 군병원에 귀신이 산다",
+    "meta": "코미디 · 공포",
+    "meta2": "97분",
+    "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "bts-world-tour-arirang-in-jakart",
     "tmdbId": 1820088,
     "title": "BTS WORLD TOUR [ARIRANG] in Jakarta",
@@ -385,23 +401,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/10/klara-and-the-sun-2026/"
-  },
-  {
-    "id": "ray-gunn",
-    "tmdbId": 940009,
-    "title": "레이 건",
-    "meta": "애니메이션 · SF · 범죄",
-    "meta2": "120분",
-    "posterPath": "/cYnxwYJjtHp1wPUlQncGElz47PO.jpg",
-    "releaseDate": "2026-12-02",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "postcredits.mov · topstarnews.net (자동 조사)",
-    "sourceUrl": "https://postcredits.mov/film/ray-gunn-2026/"
   }
 ];
 
@@ -462,6 +461,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-1691865": {
+    "up": 0,
+    "down": 0
+  },
   "bts-world-tour-arirang-in-jakart": {
     "up": 0,
     "down": 0
@@ -483,10 +486,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "klara-and-the-sun": {
-    "up": 0,
-    "down": 0
-  },
-  "ray-gunn": {
     "up": 0,
     "down": 0
   }
