@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-30)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261229)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-31)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261230)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-30';
-const BOXOFFICE_DATE = "20261229";
+const DATA_UPDATED = '2026-12-31';
+const BOXOFFICE_DATE = "20261230";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4766788,
+    "audience": 4866594,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,8 +44,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3367348,
-    "boRank": 6,
+    "audience": 3371556,
+    "boRank": 7,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -60,23 +60,6 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%3A%20%EC%9D%B8%EC%96%B4%20%EC%84%AC%EC%9D%98%20%EB%B9%84%EB%B0%80"
   },
   {
-    "id": "tmdb-1244809",
-    "tmdbId": 1244809,
-    "title": "폭설",
-    "meta": "스릴러 · 미스터리 · 드라마",
-    "meta2": "89분",
-    "posterPath": "/xiBYIFWBrLD7Z7jWrt0e7YLLmfC.jpg",
-    "releaseDate": "2026-11-18",
-    "audience": 1411008,
-    "boRank": 7,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "ggilbo.com (자동 조사)",
-    "sourceUrl": "https://www.ggilbo.com/news/articleView.html?idxno=1193922"
-  },
-  {
     "id": "dune-part-three",
     "tmdbId": 1170608,
     "title": "듄: 파트 3",
@@ -84,7 +67,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1273134,
+    "audience": 1332707,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -101,8 +84,8 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 566468,
-    "boRank": 3,
+    "audience": 575614,
+    "boRank": 5,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -117,22 +100,6 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
   },
   {
-    "id": "love-actually",
-    "tmdbId": 508,
-    "title": "러브 액츄얼리",
-    "meta": "코미디 · 로맨스 · 드라마",
-    "meta2": "135분",
-    "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
-    "releaseDate": "2003-12-05",
-    "audience": 360449,
-    "boRank": 9,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
     "id": "you-can-see-everything",
     "tmdbId": 1765072,
     "title": "유 캔 씨 에브리씽",
@@ -140,8 +107,8 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 104048,
-    "boRank": 5,
+    "audience": 107632,
+    "boRank": 8,
     "status": "no",
     "creditsLen": null,
     "cookies": [],
@@ -157,8 +124,8 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 92213,
-    "boRank": 4,
+    "audience": 97340,
+    "boRank": 6,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -178,15 +145,32 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
-    "id": "fatherland",
-    "tmdbId": 1437696,
-    "title": "파더랜드",
-    "meta": "드라마 · 역사",
-    "meta2": "82분",
-    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
-    "releaseDate": "2026-12-23",
-    "audience": 17079,
-    "boRank": 8,
+    "id": "tmdb-1294380",
+    "tmdbId": 1294380,
+    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+    "meta": "드라마 · 로맨스",
+    "meta2": "107분",
+    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 64518,
+    "boRank": 3,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "언론 보도 (톱스타뉴스) · 시사회 관객 후기",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
+  },
+  {
+    "id": "tmdb-1691865",
+    "tmdbId": 1691865,
+    "title": "신병 더 무비: 군병원에 귀신이 산다",
+    "meta": "코미디 · 공포",
+    "meta2": "97분",
+    "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 46590,
+    "boRank": 4,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -194,27 +178,20 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "wildwood",
-    "tmdbId": 791523,
-    "title": "와일드우드",
-    "meta": "애니메이션 · 판타지 · 모험",
-    "meta2": "131분",
-    "posterPath": "/31ZIoqUppTo6k0TVCxTJ5k701LU.jpg",
-    "releaseDate": "2027-01-06",
-    "audience": 4649,
+    "id": "fatherland",
+    "tmdbId": 1437696,
+    "title": "파더랜드",
+    "meta": "드라마 · 역사",
+    "meta2": "82분",
+    "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
+    "releaseDate": "2026-12-23",
+    "audience": 19397,
     "boRank": 10,
-    "status": "yes",
+    "status": "unknown",
     "creditsLen": null,
-    "cookies": [
-      {
-        "pos": "크레딧 중간",
-        "len": "",
-        "desc": "영화의 마지막 프레임을 제작하는 비하인드 영상이 나옵니다."
-      }
-    ],
-    "tip": "",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/10/wildwood-2026/"
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "tmdb-15916",
@@ -224,8 +201,8 @@ const MOVIES = [
     "meta2": "72분",
     "posterPath": "/ri1r3kXeB8th5TyeNL6rEfg9iiW.jpg",
     "releaseDate": "2026-12-30",
-    "audience": null,
-    "boRank": null,
+    "audience": 2726,
+    "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -233,21 +210,20 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "tmdb-1294380",
-    "tmdbId": 1294380,
-    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
-    "meta": "드라마 · 로맨스",
-    "meta2": "107분",
-    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
-    "releaseDate": "2026-12-30",
+    "id": "tmdb-1136837",
+    "tmdbId": 1136837,
+    "title": "풍류일대",
+    "meta": "드라마",
+    "meta2": "112분",
+    "posterPath": "/27pwsYTYpOsgg0v87kejO5d585g.jpg",
+    "releaseDate": "2026-12-31",
     "audience": null,
     "boRank": null,
-    "status": "no",
+    "status": "unknown",
     "creditsLen": null,
     "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "언론 보도 (톱스타뉴스) · 시사회 관객 후기",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
   },
   {
     "id": "mysteriepakken",
@@ -272,22 +248,6 @@ const MOVIES = [
     "meta": "로맨스 · SF · 코미디",
     "meta2": "96분",
     "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
-    "releaseDate": "2026-12-30",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "tmdb-1691865",
-    "tmdbId": 1691865,
-    "title": "신병 더 무비: 군병원에 귀신이 산다",
-    "meta": "코미디 · 공포",
-    "meta2": "97분",
-    "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
     "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
@@ -331,6 +291,22 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
   },
   {
+    "id": "tmdb-1552053",
+    "tmdbId": 1552053,
+    "title": "밤을 기다리는 사람들",
+    "meta": "SF · 드라마",
+    "meta2": "61분",
+    "posterPath": "/dZOWZKj8HjXgVSelDXfhXYTv4U0.jpg",
+    "releaseDate": "2026-12-16",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "the-further-mis-adventures-of-cl",
     "tmdbId": 1457866,
     "title": "클리프 부스의 더 뻔뻔한 모험",
@@ -354,12 +330,12 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/further-mis-adventures-of-cliff-booth-the-2026/"
   },
   {
-    "id": "mission-santa-yoyo-to-the-rescue",
-    "tmdbId": 1455686,
-    "title": "미션산타",
-    "meta": "애니메이션 · 가족 · 모험",
-    "meta2": "71분",
-    "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
+    "id": "picnic-at-hanging-rock",
+    "tmdbId": 11020,
+    "title": "행잉록에서의 소풍: 디렉터스 컷",
+    "meta": "드라마 · 미스터리",
+    "meta2": "108분",
+    "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
     "releaseDate": "2026-12-09",
     "audience": null,
     "boRank": null,
@@ -370,12 +346,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "picnic-at-hanging-rock",
-    "tmdbId": 11020,
-    "title": "행잉록에서의 소풍: 디렉터스 컷",
-    "meta": "드라마 · 미스터리",
-    "meta2": "108분",
-    "posterPath": "/s1UPktvKIqELzOdUpTAPSGfJFQT.jpg",
+    "id": "mission-santa-yoyo-to-the-rescue",
+    "tmdbId": 1455686,
+    "title": "미션산타",
+    "meta": "애니메이션 · 가족 · 모험",
+    "meta2": "71분",
+    "posterPath": "/yPjVZf1mlB4fGclHwFByGNlWarW.jpg",
     "releaseDate": "2026-12-09",
     "audience": null,
     "boRank": null,
@@ -413,19 +389,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1244809": {
-    "up": 0,
-    "down": 0
-  },
   "dune-part-three": {
     "up": 0,
     "down": 0
   },
   "tmdb-1598766": {
-    "up": 0,
-    "down": 0
-  },
-  "love-actually": {
     "up": 0,
     "down": 0
   },
@@ -437,11 +405,15 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "fatherland": {
+  "tmdb-1294380": {
     "up": 0,
     "down": 0
   },
-  "wildwood": {
+  "tmdb-1691865": {
+    "up": 0,
+    "down": 0
+  },
+  "fatherland": {
     "up": 0,
     "down": 0
   },
@@ -449,7 +421,7 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1294380": {
+  "tmdb-1136837": {
     "up": 0,
     "down": 0
   },
@@ -461,10 +433,6 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-1691865": {
-    "up": 0,
-    "down": 0
-  },
   "bts-world-tour-arirang-in-jakart": {
     "up": 0,
     "down": 0
@@ -473,15 +441,19 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-1552053": {
+    "up": 0,
+    "down": 0
+  },
   "the-further-mis-adventures-of-cl": {
     "up": 0,
     "down": 0
   },
-  "mission-santa-yoyo-to-the-rescue": {
+  "picnic-at-hanging-rock": {
     "up": 0,
     "down": 0
   },
-  "picnic-at-hanging-rock": {
+  "mission-santa-yoyo-to-the-rescue": {
     "up": 0,
     "down": 0
   },
