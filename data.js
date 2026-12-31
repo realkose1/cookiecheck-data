@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4983794,
+    "audience": 4983813,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1404149,
+    "audience": 1404158,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -140,7 +140,7 @@ const MOVIES = [
     "meta2": "107분",
     "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 110640,
+    "audience": 110654,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -153,7 +153,7 @@ const MOVIES = [
     "id": "the-angry-birds-movie-3",
     "tmdbId": 1300926,
     "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
-    "meta": "모험 · 애니메이션 · 코미디",
+    "meta": "애니메이션 · 모험 · 코미디",
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
@@ -185,7 +185,7 @@ const MOVIES = [
     "meta2": "97분",
     "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 95103,
+    "audience": 95108,
     "boRank": 3,
     "status": "unknown",
     "creditsLen": null,
@@ -242,12 +242,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "electric-dreams",
-    "tmdbId": 19596,
-    "title": "로맨틱 컴퓨터",
-    "meta": "로맨스 · SF · 코미디",
-    "meta2": "96분",
-    "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
+    "id": "mysteriepakken",
+    "tmdbId": 1561848,
+    "title": "미스터리 택배",
+    "meta": "다큐멘터리 · 모험 · 가족",
+    "meta2": "76분",
+    "posterPath": "/58jFoLdYBxRcAAaJZAD9oUudAYA.jpg",
     "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
@@ -258,12 +258,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "mysteriepakken",
-    "tmdbId": 1561848,
-    "title": "미스터리 택배",
-    "meta": "다큐멘터리 · 모험 · 가족",
-    "meta2": "76분",
-    "posterPath": "/58jFoLdYBxRcAAaJZAD9oUudAYA.jpg",
+    "id": "electric-dreams",
+    "tmdbId": 19596,
+    "title": "로맨틱 컴퓨터",
+    "meta": "로맨스 · SF · 코미디",
+    "meta2": "96분",
+    "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
     "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
@@ -305,22 +305,6 @@ const MOVIES = [
     "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
     "source": "aftercredits.com",
     "sourceUrl": "https://aftercredits.com/2026/11/mouse-2026/"
-  },
-  {
-    "id": "tmdb-1552053",
-    "tmdbId": 1552053,
-    "title": "밤을 기다리는 사람들",
-    "meta": "SF · 드라마",
-    "meta2": "61분",
-    "posterPath": "/dZOWZKj8HjXgVSelDXfhXYTv4U0.jpg",
-    "releaseDate": "2026-12-16",
-    "audience": null,
-    "boRank": null,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
   },
   {
     "id": "the-further-mis-adventures-of-cl",
@@ -445,11 +429,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "electric-dreams": {
+  "mysteriepakken": {
     "up": 0,
     "down": 0
   },
-  "mysteriepakken": {
+  "electric-dreams": {
     "up": 0,
     "down": 0
   },
@@ -458,10 +442,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "mouse": {
-    "up": 0,
-    "down": 0
-  },
-  "tmdb-1552053": {
     "up": 0,
     "down": 0
   },
