@@ -226,12 +226,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "mysteriepakken",
-    "tmdbId": 1561848,
-    "title": "미스터리 택배",
-    "meta": "다큐멘터리 · 모험 · 가족",
-    "meta2": "76분",
-    "posterPath": "/58jFoLdYBxRcAAaJZAD9oUudAYA.jpg",
+    "id": "electric-dreams",
+    "tmdbId": 19596,
+    "title": "로맨틱 컴퓨터",
+    "meta": "로맨스 · SF · 코미디",
+    "meta2": "96분",
+    "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
     "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
@@ -242,12 +242,12 @@ const MOVIES = [
     "source": ""
   },
   {
-    "id": "electric-dreams",
-    "tmdbId": 19596,
-    "title": "로맨틱 컴퓨터",
-    "meta": "로맨스 · SF · 코미디",
-    "meta2": "96분",
-    "posterPath": "/b50Q5KIyddzT6IxuiaZubMmKtfv.jpg",
+    "id": "mysteriepakken",
+    "tmdbId": 1561848,
+    "title": "미스터리 택배",
+    "meta": "다큐멘터리 · 모험 · 가족",
+    "meta2": "76분",
+    "posterPath": "/58jFoLdYBxRcAAaJZAD9oUudAYA.jpg",
     "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
@@ -425,11 +425,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "mysteriepakken": {
+  "electric-dreams": {
     "up": 0,
     "down": 0
   },
-  "electric-dreams": {
+  "mysteriepakken": {
     "up": 0,
     "down": 0
   },
