@@ -1,11 +1,11 @@
 /* 쿠키이써 — 현재 상영작.
    자동 생성 파일입니다. 직접 고치지 말고 `python3 tools/fetch_movies.py` 를 실행하세요.
-   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2026-12-31)
-   관객수: KOBIS 일별 박스오피스 (기준일 20261230)
+   작품 정보: TMDB /movie/now_playing?region=KR (조회일 2027-01-01)
+   관객수: KOBIS 일별 박스오피스 (기준일 20261231)
    쿠키 정보: aftercredits.com + 나무위키 + 자동 조사 + TMDB 키워드 + data.overrides.json */
 
-const DATA_UPDATED = '2026-12-31';
-const BOXOFFICE_DATE = "20261230";
+const DATA_UPDATED = '2027-01-01';
+const BOXOFFICE_DATE = "20261231";
 
 const MOVIES = [
   {
@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 4866673,
+    "audience": 4983794,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,8 +44,8 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3371554,
-    "boRank": 7,
+    "audience": 3377958,
+    "boRank": 6,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1332722,
+    "audience": 1404149,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 575617,
+    "audience": 586805,
     "boRank": 5,
     "status": "yes",
     "creditsLen": null,
@@ -100,6 +100,22 @@ const MOVIES = [
     "sourceUrl": "https://namu.wiki/w/%EA%B7%B9%EC%9E%A5%ED%8C%90%20%EC%A7%B1%EA%B5%AC%EB%8A%94%20%EB%AA%BB%EB%A7%90%EB%A0%A4%3A%20%EA%B8%B0%EA%B8%B0%EA%B4%B4%EA%B4%B4%21%20%EB%82%98%EC%9D%98%20%EC%9A%94%EA%B4%B4%20%EB%B2%A0%EC%BC%80%EC%9D%B4%EC%85%98"
   },
   {
+    "id": "love-actually",
+    "tmdbId": 508,
+    "title": "러브 액츄얼리",
+    "meta": "코미디 · 로맨스 · 드라마",
+    "meta2": "135분",
+    "posterPath": "/tvaPe5kPoJCLn0xycctkHUaph7w.jpg",
+    "releaseDate": "2003-12-05",
+    "audience": 363062,
+    "boRank": 10,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
     "id": "you-can-see-everything",
     "tmdbId": 1765072,
     "title": "유 캔 씨 에브리씽",
@@ -107,7 +123,7 @@ const MOVIES = [
     "meta2": "175분",
     "posterPath": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
     "releaseDate": "2026-12-09",
-    "audience": 107632,
+    "audience": 111766,
     "boRank": 8,
     "status": "no",
     "creditsLen": null,
@@ -117,6 +133,23 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/10/you-can-see-everything-2026/"
   },
   {
+    "id": "tmdb-1294380",
+    "tmdbId": 1294380,
+    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+    "meta": "드라마 · 로맨스",
+    "meta2": "107분",
+    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
+    "releaseDate": "2026-12-30",
+    "audience": 110640,
+    "boRank": 4,
+    "status": "no",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
+    "source": "언론 보도 (톱스타뉴스) · 시사회 관객 후기",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
+  },
+  {
     "id": "the-angry-birds-movie-3",
     "tmdbId": 1300926,
     "title": "앵그리버드 3: 버드 아일랜드를 지켜라!",
@@ -124,8 +157,8 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 97342,
-    "boRank": 6,
+    "audience": 102639,
+    "boRank": 7,
     "status": "yes",
     "creditsLen": null,
     "cookies": [
@@ -145,23 +178,6 @@ const MOVIES = [
     "sourceUrl": "https://aftercredits.com/2026/12/angry-birds-movie-3-the-2026/"
   },
   {
-    "id": "tmdb-1294380",
-    "tmdbId": 1294380,
-    "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
-    "meta": "드라마 · 로맨스",
-    "meta2": "107분",
-    "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
-    "releaseDate": "2026-12-30",
-    "audience": 64529,
-    "boRank": 3,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "언론 보도 (톱스타뉴스) · 시사회 관객 후기",
-    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=16308013"
-  },
-  {
     "id": "tmdb-1691865",
     "tmdbId": 1691865,
     "title": "신병 더 무비: 군병원에 귀신이 산다",
@@ -169,8 +185,8 @@ const MOVIES = [
     "meta2": "97분",
     "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 46614,
-    "boRank": 4,
+    "audience": 95103,
+    "boRank": 3,
     "status": "unknown",
     "creditsLen": null,
     "cookies": [],
@@ -185,23 +201,7 @@ const MOVIES = [
     "meta2": "82분",
     "posterPath": "/rRf5c8zMvRjJpwCkvzOIC4tfRhB.jpg",
     "releaseDate": "2026-12-23",
-    "audience": 19397,
-    "boRank": 10,
-    "status": "unknown",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
-    "source": ""
-  },
-  {
-    "id": "tmdb-15916",
-    "tmdbId": 15916,
-    "title": "천사의 알",
-    "meta": "애니메이션 · 판타지 · 미스터리",
-    "meta2": "72분",
-    "posterPath": "/ri1r3kXeB8th5TyeNL6rEfg9iiW.jpg",
-    "releaseDate": "2026-12-30",
-    "audience": 2725,
+    "audience": 21668,
     "boRank": 9,
     "status": "unknown",
     "creditsLen": null,
@@ -217,6 +217,22 @@ const MOVIES = [
     "meta2": "112분",
     "posterPath": "/27pwsYTYpOsgg0v87kejO5d585g.jpg",
     "releaseDate": "2026-12-31",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "tmdb-15916",
+    "tmdbId": 15916,
+    "title": "천사의 알",
+    "meta": "애니메이션 · 판타지 · 미스터리",
+    "meta2": "72분",
+    "posterPath": "/ri1r3kXeB8th5TyeNL6rEfg9iiW.jpg",
+    "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
     "status": "unknown",
@@ -397,15 +413,19 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "love-actually": {
+    "up": 0,
+    "down": 0
+  },
   "you-can-see-everything": {
     "up": 0,
     "down": 0
   },
-  "the-angry-birds-movie-3": {
+  "tmdb-1294380": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1294380": {
+  "the-angry-birds-movie-3": {
     "up": 0,
     "down": 0
   },
@@ -417,11 +437,11 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
-  "tmdb-15916": {
+  "tmdb-1136837": {
     "up": 0,
     "down": 0
   },
-  "tmdb-1136837": {
+  "tmdb-15916": {
     "up": 0,
     "down": 0
   },
