@@ -16,7 +16,7 @@ const MOVIES = [
     "meta2": "150분",
     "posterPath": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 5143139,
+    "audience": 5143223,
     "boRank": 1,
     "status": "yes",
     "creditsLen": null,
@@ -44,7 +44,7 @@ const MOVIES = [
     "meta2": "99분",
     "posterPath": "/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg",
     "releaseDate": "2026-09-30",
-    "audience": 3390251,
+    "audience": 3390254,
     "boRank": 7,
     "status": "yes",
     "creditsLen": null,
@@ -67,7 +67,7 @@ const MOVIES = [
     "meta2": "151분",
     "posterPath": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
     "releaseDate": "2026-12-16",
-    "audience": 1510134,
+    "audience": 1510140,
     "boRank": 2,
     "status": "no",
     "creditsLen": null,
@@ -84,7 +84,7 @@ const MOVIES = [
     "meta2": "101분",
     "posterPath": "/dwckQ3MRINSYzP9BAGLqy67rB2Q.jpg",
     "releaseDate": "2026-12-03",
-    "audience": 601723,
+    "audience": 601726,
     "boRank": 6,
     "status": "yes",
     "creditsLen": null,
@@ -107,7 +107,7 @@ const MOVIES = [
     "meta2": "97분",
     "posterPath": "/e3ILyJriYL2jYsrasMKJhGAolyJ.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 168267,
+    "audience": 168321,
     "boRank": 3,
     "status": "unknown",
     "creditsLen": null,
@@ -123,7 +123,7 @@ const MOVIES = [
     "meta2": "107분",
     "posterPath": "/oujBpMDvIG1sF2kvtblSd0ds96S.jpg",
     "releaseDate": "2026-12-30",
-    "audience": 157011,
+    "audience": 157097,
     "boRank": 4,
     "status": "no",
     "creditsLen": null,
@@ -157,7 +157,7 @@ const MOVIES = [
     "meta2": "98분",
     "posterPath": "/oXZy3zaifDN9x8Tl0qXNTTN7Uc5.jpg",
     "releaseDate": "2026-12-24",
-    "audience": 108807,
+    "audience": 108814,
     "boRank": 8,
     "status": "yes",
     "creditsLen": null,
@@ -185,7 +185,7 @@ const MOVIES = [
     "meta2": "79분",
     "posterPath": "/qoUCQHTo1QRU5JfKs2T9EdLQpJz.jpg",
     "releaseDate": "2027-01-01",
-    "audience": 59312,
+    "audience": 59317,
     "boRank": 5,
     "status": "unknown",
     "creditsLen": null,
@@ -217,6 +217,22 @@ const MOVIES = [
     "meta2": "112분",
     "posterPath": "/27pwsYTYpOsgg0v87kejO5d585g.jpg",
     "releaseDate": "2026-12-31",
+    "audience": null,
+    "boRank": null,
+    "status": "unknown",
+    "creditsLen": null,
+    "cookies": [],
+    "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
+    "source": ""
+  },
+  {
+    "id": "tmdb-15916",
+    "tmdbId": 15916,
+    "title": "천사의 알",
+    "meta": "애니메이션 · 판타지 · 미스터리",
+    "meta2": "72분",
+    "posterPath": "/ri1r3kXeB8th5TyeNL6rEfg9iiW.jpg",
+    "releaseDate": "2026-12-30",
     "audience": null,
     "boRank": null,
     "status": "unknown",
@@ -360,23 +376,6 @@ const MOVIES = [
     "cookies": [],
     "tip": "아직 확인된 제보가 없습니다. 관람하셨다면 알려주세요.",
     "source": ""
-  },
-  {
-    "id": "klara-and-the-sun",
-    "tmdbId": 858035,
-    "title": "클라라와 태양",
-    "meta": "SF · 드라마",
-    "meta2": "117분",
-    "posterPath": "/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
-    "releaseDate": "2026-12-08",
-    "audience": null,
-    "boRank": null,
-    "status": "no",
-    "creditsLen": null,
-    "cookies": [],
-    "tip": "쿠키가 없습니다. 크레딧이 시작되면 바로 나가셔도 됩니다.",
-    "source": "aftercredits.com",
-    "sourceUrl": "https://aftercredits.com/2026/10/klara-and-the-sun-2026/"
   }
 ];
 
@@ -425,6 +424,10 @@ const INITIAL_VOTES = {
     "up": 0,
     "down": 0
   },
+  "tmdb-15916": {
+    "up": 0,
+    "down": 0
+  },
   "electric-dreams": {
     "up": 0,
     "down": 0
@@ -454,10 +457,6 @@ const INITIAL_VOTES = {
     "down": 0
   },
   "mission-santa-yoyo-to-the-rescue": {
-    "up": 0,
-    "down": 0
-  },
-  "klara-and-the-sun": {
     "up": 0,
     "down": 0
   }
